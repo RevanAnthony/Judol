@@ -12,7 +12,13 @@ Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan tek
 - Setiap pengambilan disimpan di SQLite. Jika sesi Kaggle berakhir sebelum ekspor, simpan folder `hasil_crawling_3000` dengan **Save Version**. Saat pindah sesi, isi `PULIHKAN_DARI` dengan paket ZIP hasil atau `checkpoint.sqlite` yang telah disimpan. Batas sesi dan kuota indeks ditampilkan di ringkasan.
 - Untuk membuat diagram dari data baru, buka [notebook analisis](Pola_Promosi_Judi_Online_Lintas_Situs.ipynb), pilih `MODE = "csv"`, lalu isi `CSV_LAMA` dengan lokasi `halaman_unik.csv` keluaran notebook pengumpulan.
 
-## Hasil terbaru per 28 November 2026
+### Hasil eksekusi pada 28 November 2026
+
+Target tercapai pada CPU. Ekspor berisi **3.000 URL akhir unik**, masing-masing dengan sedikitnya 15 kata isi. Sebanyak **823** halaman berasal dari checkpoint dan **2.177** ditambahkan lewat pembacaan notebook baru. Sebanyak **754** URL akhir belum pernah ditemukan pada gabungan arsip sebelumnya. Pengambilan lanjutan membutuhkan 3.176 percobaan HTTP tingkat halaman dan 23 permintaan pencarian indeks. Angka percobaan tingkat halaman tidak mencakup permintaan robots.txt atau langkah pengalihan. [Data CSV](hasil_crawling_3000/lanjut/halaman_unik.csv) · [Ringkasan pengambilan](hasil_crawling_3000/lanjut/ringkasan.json) · [Paket data dan checkpoint siap dilanjutkan](hasil_crawling_3000/hasil_crawling_3000_lanjut.zip)
+
+Dari 2.418 halaman berindikasi promosi, 1.528 memuat klaim tepercaya, 1.202 memuat bonus atau hadiah, dan 922 memuat kemudahan pembayaran. Satu halaman dapat memuat beberapa pola. Sebanyak 306 dari 2.329 halaman yang layak dibandingkan memiliki pasangan teks serupa lintas situs. Pemeriksaan dua salinan halaman kampus dan rujukan afiliasinya tersimpan di tabel studi kasus. Kesimpulan tersebut melekat pada konten yang diamati saat pengambilan. [Diagram dan tabel hasil untuk sampel 3.000](hasil_pola_promosi/csv_1779a15145d8/eksplorasi)
+
+## Hasil gabungan sebelum pengambilan 3.000 halaman
 
 Notebook utama sudah dijalankan pada CPU dalam mode `gabungan`. Ada **2.915 URL akhir unik**, termasuk **1.894 halaman yang masuk analisis promosi**. Aturan menemukan klaim tepercaya pada 1.219 halaman, bonus atau hadiah pada 870, serta janji atau kemudahan menang pada 610. Dari 1.720 halaman yang isinya cukup untuk dibandingkan, 113 memiliki pasangan lintas situs. Ada 168 pasangan teks serupa, termasuk 76 pasangan dengan potongan penawaran yang sama. Satu halaman kampus telah ditelaah. [Tabel, diagram dan ringkasan gabungan](hasil_pola_promosi/gabungan_lanjutan_19/eksplorasi)
 

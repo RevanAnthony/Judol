@@ -1,0 +1,52 @@
+{
+  "mode": "csv",
+  "sumber_input": "halaman_unik.csv",
+  "cakupan_sumber": [],
+  "progres_crawl": {},
+  "waktu_analisis": "2026-11-28T15:15:06+00:00",
+  "hanya_terverifikasi": false,
+  "ambang_jaccard": 0.75,
+  "kandidat": 3000,
+  "rekaman_dicoba": 3000,
+  "hasil_pengambilan": {
+    "ok": 3000
+  },
+  "url_akhir_berhasil": 3000,
+  "host_berhasil": 2497,
+  "situs_berhasil": 2480,
+  "halaman_promosi_analisis": 2418,
+  "label_promosi_ditelaah": 2,
+  "halaman_bermerek": 1997,
+  "nama_merek_utama": 1168,
+  "halaman_layak_dibandingkan": 2329,
+  "halaman_punya_pasangan": 306,
+  "pasangan_teks": 1101,
+  "pasangan_merek_berbeda": 647,
+  "pasangan_dengan_frasa_penawaran": 386,
+  "kasus_kampus_ditelaah": 2,
+  "kueri_asal": {
+    "page.title:(gacor OR togel OR judol OR maxwin)": 1273,
+    "(page.title:(\"situs taruhan\" OR \"judi bola\" OR \"agen sbobet\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 91,
+    "page.title:(\"berita olahraga\" OR \"berita ekonomi\") AND page.language:id": 5,
+    "(page.title:(\"bandar slot\" OR \"slot qris\" OR \"slot dana\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 59,
+    "(page.title:(\"slot online\" OR \"bonus deposit\" OR \"situs toto\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 251,
+    "(page.title:(gacor OR maxwin OR jackpot)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 235,
+    "(page.title:(togel OR judol OR taruhan)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 443,
+    "page.title:(\"permainan online\" OR \"taruhan online\" OR \"kasino online\") AND page.language:id": 55,
+    "(page.title:(\"depo pulsa\" OR \"bonus new member\" OR \"bonus cashback\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 167,
+    "(page.title:(\"link alternatif\" OR \"bandar bola\" OR \"agen togel\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 257,
+    "page.title:(\"judi online\" OR \"perjudian\") AND page.language:id": 42,
+    "page.title:(\"deposit\" OR \"jackpot\" OR \"freebet\") AND page.language:id": 12,
+    "(page.title:(\"agen slot\" OR \"judi slot\" OR \"slot deposit\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 58,
+    "page.title:(\"situs resmi\" OR \"agen bola\" OR \"bandar bola\") AND page.language:id": 35,
+    "page.title:(\"link alternatif\" OR \"modal receh\" OR \"langsung cair\" OR \"situs terpercaya\") AND page.language:id": 6,
+    "page.title:(\"promosi judi\" OR \"iklan judi\" OR \"perjudian daring\")": 1,
+    "site:www.antaranews.com \"judi online\"": 10
+  },
+  "versi_pustaka": {
+    "tldextract": "5.4.0",
+    "beautifulsoup4": "4.12.3",
+    "urllib3": "2.8.0",
+    "matplotlib": "3.8.0"
+  }
+}
