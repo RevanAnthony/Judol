@@ -2,6 +2,16 @@
 
 Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan teks lintas situs, dan sebaran nama merek. Halaman pada domain perguruan tinggi Indonesia dibahas sebagai studi kasus jika isi dan afiliasi domainnya dapat diperiksa.
 
+## Notebook khusus crawling 3.000 halaman
+
+[Buka notebook pengumpulan 3.000 halaman di Kaggle atau Jupyter](Crawling_3000_Halaman_Unik_Kaggle.ipynb). Jalankan **Run All** dengan CPU dan internet aktif. Target awal dihitung dari **URL akhir berbeda** dengan respons HTML berhasil dan sekurangnya 15 kata pada isi. Jumlah percobaan, halaman valid, indikasi promosi, dan URL yang benar-benar baru bagi penelitian dicatat terpisah.
+
+- `AWAL = "lanjut"` memakai kembali halaman valid dari checkpoint results (19) beserta delapan pembacaan lanjutannya. Dua CSV historis menyediakan alamat untuk dikunjungi kembali. Teks dari kedua CSV tersebut tidak ditambahkan ke target.
+- `AWAL = "nol"` memulai pengukuran dengan nol halaman dan tetap menggunakan alamat awal yang sama. Antrean untuk kedua mode disimpan di folder berbeda.
+- Untuk mengumpulkan **3.000 halaman berindikasi promosi**, pilih `SATUAN = "indikasi_promosi"`. Label ini adalah hasil aturan otomatis. Target bawaan `SATUAN = "halaman"` mencakup semua halaman yang memenuhi syarat teknis.
+- Setiap pengambilan disimpan di SQLite. Jika sesi Kaggle berakhir sebelum ekspor, simpan folder `hasil_crawling_3000` dengan **Save Version**. Saat pindah sesi, isi `PULIHKAN_DARI` dengan paket ZIP hasil atau `checkpoint.sqlite` yang telah disimpan. Batas sesi dan kuota indeks ditampilkan di ringkasan.
+- Untuk membuat diagram dari data baru, buka [notebook analisis](Pola_Promosi_Judi_Online_Lintas_Situs.ipynb), pilih `MODE = "csv"`, lalu isi `CSV_LAMA` dengan lokasi `halaman_unik.csv` keluaran notebook pengumpulan.
+
 ## Hasil terbaru per 28 November 2026
 
 Notebook utama sudah dijalankan pada CPU dalam mode `gabungan`. Ada **2.915 URL akhir unik**, termasuk **1.894 halaman yang masuk analisis promosi**. Aturan menemukan klaim tepercaya pada 1.219 halaman, bonus atau hadiah pada 870, serta janji atau kemudahan menang pada 610. Dari 1.720 halaman yang isinya cukup untuk dibandingkan, 113 memiliki pasangan lintas situs. Ada 168 pasangan teks serupa, termasuk 76 pasangan dengan potongan penawaran yang sama. Satu halaman kampus telah ditelaah. [Tabel, diagram dan ringkasan gabungan](hasil_pola_promosi/gabungan_lanjutan_19/eksplorasi)
