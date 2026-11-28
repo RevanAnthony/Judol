@@ -10,6 +10,12 @@ Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan tek
 
 Evaluasi awal membandingkan keputusan aturan dengan pembacaan berbantuan AI atas sampel acak tetap 40 halaman. Satu halaman kurang konteks. Pada 39 halaman yang dapat dinilai, aturan menandai 32 dari 38 halaman promosi dan melewatkan enam. Satu halaman nonpromosi tidak ditandai. Dukungan kelas nonpromosi hanya satu halaman. Notebook menyediakan template tanpa prediksi dan pilihan `REFERENSI_MANUSIA` untuk penilaian peneliti secara terpisah. [Tabel audit dan alasan](terpadu_judol/analisis_1779a15145d8/audit_deteksi.csv)
 
+### Revisi aturan deteksi
+
+Enam contoh promosi yang terlewat menunjukkan empat pola. Judul atau deskripsi memakai sebutan *situs toto* tanpa kata yang dikenali aturan lama. Halaman lain memperlihatkan permainan dan transaksi di isi, sementara judul hanya menawarkan akses login. Ada halaman bermerek yang menonjolkan jackpot dan menyediakan menu akun, serta halaman hasil undian yang mengarahkan pembaca ke bandar. Aturan baru mensyaratkan gabungan bukti yang saling menguatkan. [Tabel perubahan label dengan alasan](terpadu_judol/analisis_1779a15145d8/perubahan_deteksi.csv)
+
+Pada 3.000 halaman yang sama, **79** label berubah menjadi indikasi promosi sehingga totalnya **2.497**. Pada 39 contoh evaluasi awal, keputusan aturan berubah dari 32 benar positif, enam terlewat, nol salah positif, satu benar negatif menjadi 38 benar positif, nol terlewat, nol salah positif, satu benar negatif. **Macro-F1 naik dari 0,582 menjadi 1,000 pada contoh yang dipakai untuk memperbaiki aturan**. Angka setelah revisi adalah pemeriksaan perubahan kode pada sampel pengembangan, bukan ukuran kinerja pada data independen. Kelas nonpromosi hanya memiliki satu contoh dan satu contoh kurang konteks dikeluarkan dari metrik. [Perbandingan evaluasi](terpadu_judol/analisis_1779a15145d8/perbandingan_evaluasi.csv)
+
 ## Notebook khusus crawling 3.000 halaman
 
 [Buka notebook pengumpulan 3.000 halaman di Kaggle atau Jupyter](Crawling_3000_Halaman_Unik_Kaggle.ipynb). Jalankan **Run All** dengan CPU dan internet aktif. Target awal dihitung dari **URL akhir berbeda** dengan respons HTML berhasil dan sekurangnya 15 kata pada isi. Jumlah percobaan, halaman valid, indikasi promosi, dan URL yang benar-benar baru bagi penelitian dicatat terpisah.
