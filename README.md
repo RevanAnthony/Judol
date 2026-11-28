@@ -2,13 +2,30 @@
 
 Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan teks lintas situs, dan sebaran nama merek. Halaman pada domain perguruan tinggi Indonesia dibahas sebagai studi kasus jika isi dan afiliasi domainnya dapat diperiksa.
 
+## Arah jurnal yang disepakati
+
+**Judul:** Analisis Pola Promosi Judi Online Lintas Situs Web Berdasarkan Isi Pesan dan Nama Merek
+
+**Tujuan utama:** Menggambarkan bagaimana halaman web dalam sampel menawarkan judi online, bagaimana pesan promosi berulang pada situs berbeda, dan seberapa luas nama merek yang sama muncul lintas situs.
+
+Pertanyaan yang dijawab dalam hasil penelitian:
+
+1. Penawaran apa yang paling sering ditonjolkan, seperti bonus, kemudahan pembayaran, klaim kemenangan, atau akses alternatif? Ukur jumlah dan proporsi halaman untuk tiap pola.
+2. Berapa halaman dan pasangan lintas situs memuat teks penawaran yang identik atau mirip? Periksa cuplikan isi agar pengulangan menu tidak disimpulkan sebagai pengulangan pesan promosi.
+3. Nama merek apa yang muncul pada beberapa situs, dan bagaimana hubungan antara nama merek dan kemiripan teks promosi?
+4. Jika ada temuan pada domain perguruan tinggi, apa yang terlihat pada salinan halaman bertanggal tersebut? Jelaskan afiliasi domain dari sumber institusi dan bahas kasusnya secara terpisah.
+
+**Bahan artikel:** tabel jumlah halaman, diagram pola promosi, diagram pengulangan teks, diagram sebaran merek, contoh pasangan yang sudah dibaca, studi kasus kampus, serta evaluasi aturan dengan label acuan yang jelas asalnya. Penyebut setiap angka adalah halaman atau pasangan dalam sampel hasil crawling. Jumlah situs dan nama merek tidak menunjukkan jumlah pengelola atau jumlah seluruh situs judi di Indonesia.
+
+**Status:** 3.000 halaman unik berhasil dikumpulkan. Aturan deteksi revisi menandai 2.497 halaman sebagai indikasi promosi. Penelaahan manusia untuk sampel evaluasi yang lebih berimbang masih diperlukan sebelum melaporkan kinerja deteksi sebagai hasil jurnal. [Ringkasan analisis terkini](terpadu_judol/analisis_1779a15145d8/ringkasan.json)
+
 ## Mulai dengan satu notebook di Kaggle
 
 [Notebook terpadu](Judol_Terpadu_Crawling_Preprocessing_Analisis_Evaluasi.ipynb) memuat crawling opsional, preprocessing, tabel penelitian, diagram dan evaluasi aturan. Untuk mengulang analisis 3.000 halaman yang sudah tersedia, pilih CPU, biarkan `MODE = "tersimpan"`, dan klik **Run All**. Di Kaggle, lampirkan [ZIP sumber](hasil_crawling_3000/hasil_crawling_3000_lanjut.zip) melalui **Add Input**, atau aktifkan internet untuk satu unduhan sumber dari GitHub. Preprocessing berjalan otomatis. Untuk menambah data, ganti mode menjadi `"crawl"` dan naikkan target di atas 3.000.
 
-[Paket hasil siap diunduh](terpadu_judol/analisis_1779a15145d8_hasil.zip) memuat 21 berkas, termasuk teks hasil preprocessing, tabel pola penawaran, pasangan teks, sebaran merek, studi kasus kampus, dan empat diagram. [Ringkasan hasil](terpadu_judol/analisis_1779a15145d8/ringkasan.json)
+[Paket hasil siap diunduh](terpadu_judol/analisis_1779a15145d8_hasil.zip) memuat 23 berkas, termasuk teks hasil preprocessing, tabel pola penawaran, pasangan teks, sebaran merek, studi kasus kampus, dan empat diagram. [Ringkasan hasil](terpadu_judol/analisis_1779a15145d8/ringkasan.json)
 
-Evaluasi awal membandingkan keputusan aturan dengan pembacaan berbantuan AI atas sampel acak tetap 40 halaman. Satu halaman kurang konteks. Pada 39 halaman yang dapat dinilai, aturan menandai 32 dari 38 halaman promosi dan melewatkan enam. Satu halaman nonpromosi tidak ditandai. Dukungan kelas nonpromosi hanya satu halaman. Notebook menyediakan template tanpa prediksi dan pilihan `REFERENSI_MANUSIA` untuk penilaian peneliti secara terpisah. [Tabel audit dan alasan](terpadu_judol/analisis_1779a15145d8/audit_deteksi.csv)
+Evaluasi awal membandingkan keputusan aturan dengan pembacaan berbantuan AI atas sampel acak tetap 40 halaman. Satu halaman kurang konteks. Pada 39 halaman yang dapat dinilai, aturan revisi menandai 38 halaman promosi dan satu halaman nonpromosi tidak ditandai. Dukungan kelas nonpromosi hanya satu halaman. Notebook menyediakan template tanpa prediksi dan pilihan `REFERENSI_MANUSIA` untuk penilaian peneliti secara terpisah. [Tabel audit dan alasan](terpadu_judol/analisis_1779a15145d8/audit_deteksi.csv)
 
 ### Revisi aturan deteksi
 
@@ -30,7 +47,7 @@ Pada 3.000 halaman yang sama, **79** label berubah menjadi indikasi promosi sehi
 
 Target tercapai pada CPU. Ekspor berisi **3.000 URL akhir unik**, masing-masing dengan sedikitnya 15 kata isi. Sebanyak **823** halaman berasal dari checkpoint dan **2.177** ditambahkan lewat pembacaan notebook baru. Sebanyak **754** URL akhir belum pernah ditemukan pada gabungan arsip sebelumnya. Pengambilan lanjutan membutuhkan 3.176 percobaan HTTP tingkat halaman dan 23 permintaan pencarian indeks. Angka percobaan tingkat halaman tidak mencakup permintaan robots.txt atau langkah pengalihan. [Data CSV](hasil_crawling_3000/lanjut/halaman_unik.csv) · [Ringkasan pengambilan](hasil_crawling_3000/lanjut/ringkasan.json) · [Paket data dan checkpoint siap dilanjutkan](hasil_crawling_3000/hasil_crawling_3000_lanjut.zip)
 
-Dari 2.418 halaman berindikasi promosi, 1.528 memuat klaim tepercaya, 1.202 memuat bonus atau hadiah, dan 922 memuat kemudahan pembayaran. Satu halaman dapat memuat beberapa pola. Sebanyak 306 dari 2.329 halaman yang layak dibandingkan memiliki pasangan teks serupa lintas situs. Pemeriksaan dua salinan halaman kampus dan rujukan afiliasinya tersimpan di tabel studi kasus. Kesimpulan tersebut melekat pada konten yang diamati saat pengambilan. [Diagram dan tabel hasil untuk sampel 3.000](hasil_pola_promosi/csv_1779a15145d8/eksplorasi)
+Pada perhitungan awal sebelum revisi aturan, 2.418 halaman berindikasi promosi. Dari jumlah itu, 1.528 memuat klaim tepercaya, 1.202 memuat bonus atau hadiah, dan 922 memuat kemudahan pembayaran. Satu halaman dapat memuat beberapa pola. Sebanyak 306 dari 2.329 halaman yang layak dibandingkan memiliki pasangan teks serupa lintas situs. Pemeriksaan dua salinan halaman kampus dan rujukan afiliasinya tersimpan di tabel studi kasus. Angka penelitian terkini ada pada ringkasan notebook terpadu di bagian atas. [Arsip perhitungan awal](hasil_pola_promosi/csv_1779a15145d8/eksplorasi)
 
 ## Hasil gabungan sebelum pengambilan 3.000 halaman
 
