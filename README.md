@@ -2,6 +2,14 @@
 
 Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan teks lintas situs, dan sebaran nama merek. Halaman pada domain perguruan tinggi Indonesia dibahas sebagai studi kasus jika isi dan afiliasi domainnya dapat diperiksa.
 
+## Mulai dengan satu notebook di Kaggle
+
+[Notebook terpadu](Judol_Terpadu_Crawling_Preprocessing_Analisis_Evaluasi.ipynb) memuat crawling opsional, preprocessing, tabel penelitian, diagram dan evaluasi aturan. Untuk mengulang analisis 3.000 halaman yang sudah tersedia, pilih CPU, biarkan `MODE = "tersimpan"`, dan klik **Run All**. Di Kaggle, lampirkan [ZIP sumber](hasil_crawling_3000/hasil_crawling_3000_lanjut.zip) melalui **Add Input**, atau aktifkan internet untuk satu unduhan sumber dari GitHub. Preprocessing berjalan otomatis. Untuk menambah data, ganti mode menjadi `"crawl"` dan naikkan target di atas 3.000.
+
+[Paket hasil siap diunduh](terpadu_judol/analisis_1779a15145d8_hasil.zip) memuat 21 berkas, termasuk teks hasil preprocessing, tabel pola penawaran, pasangan teks, sebaran merek, studi kasus kampus, dan empat diagram. [Ringkasan hasil](terpadu_judol/analisis_1779a15145d8/ringkasan.json)
+
+Evaluasi awal membandingkan keputusan aturan dengan pembacaan berbantuan AI atas sampel acak tetap 40 halaman. Satu halaman kurang konteks. Pada 39 halaman yang dapat dinilai, aturan menandai 32 dari 38 halaman promosi dan melewatkan enam. Satu halaman nonpromosi tidak ditandai. Dukungan kelas nonpromosi hanya satu halaman. Notebook menyediakan template tanpa prediksi dan pilihan `REFERENSI_MANUSIA` untuk penilaian peneliti secara terpisah. [Tabel audit dan alasan](terpadu_judol/analisis_1779a15145d8/audit_deteksi.csv)
+
 ## Notebook khusus crawling 3.000 halaman
 
 [Buka notebook pengumpulan 3.000 halaman di Kaggle atau Jupyter](Crawling_3000_Halaman_Unik_Kaggle.ipynb). Jalankan **Run All** dengan CPU dan internet aktif. Target awal dihitung dari **URL akhir berbeda** dengan respons HTML berhasil dan sekurangnya 15 kata pada isi. Jumlah percobaan, halaman valid, indikasi promosi, dan URL yang benar-benar baru bagi penelitian dicatat terpisah.
