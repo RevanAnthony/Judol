@@ -1,0 +1,89 @@
+{
+  "mode": "gabungan",
+  "sumber_input": "gabungan_lanjutan_19",
+  "cakupan_sumber": [
+    {
+      "berkas": "hasil_deteksi_web.csv",
+      "rekaman_input": 2000,
+      "rekaman_dipakai": 2000,
+      "url_akhir_ok": 2000,
+      "sudah_ada": 0,
+      "tambahan_unik": 2000
+    },
+    {
+      "berkas": "dataset_web_valid.csv",
+      "rekaman_input": 2000,
+      "rekaman_dipakai": 2000,
+      "url_akhir_ok": 2000,
+      "sudah_ada": 1865,
+      "tambahan_unik": 135
+    },
+    {
+      "berkas": "checkpoint terlampir",
+      "rekaman_input": 966,
+      "rekaman_dipakai": 966,
+      "url_akhir_ok": 921,
+      "sudah_ada": 149,
+      "tambahan_unik": 772
+    },
+    {
+      "berkas": "lanjutan lanjutan_19",
+      "rekaman_input": 974,
+      "rekaman_dipakai": 8,
+      "url_akhir_ok": 929,
+      "sudah_ada": 921,
+      "tambahan_unik": 8
+    }
+  ],
+  "progres_crawl": {},
+  "waktu_analisis": "2026-11-28T11:26:16+00:00",
+  "hanya_terverifikasi": false,
+  "ambang_jaccard": 0.75,
+  "kandidat": 2954,
+  "rekaman_dicoba": 4974,
+  "hasil_pengambilan": {
+    "ok": 4931,
+    "bukan_html": 2,
+    "http_404": 2,
+    "robots_http_403": 20,
+    "robots_menolak": 2,
+    "respons_terlalu_besar": 13,
+    "http_403": 1,
+    "robots_redirect_limit": 1,
+    "SSLError": 2
+  },
+  "url_akhir_berhasil": 2915,
+  "host_berhasil": 2324,
+  "situs_berhasil": 2316,
+  "halaman_promosi_analisis": 1894,
+  "label_promosi_ditelaah": 1,
+  "halaman_bermerek": 1600,
+  "nama_merek_utama": 973,
+  "halaman_layak_dibandingkan": 1720,
+  "halaman_punya_pasangan": 113,
+  "pasangan_teks": 168,
+  "pasangan_merek_berbeda": 100,
+  "pasangan_dengan_frasa_penawaran": 76,
+  "kasus_kampus_ditelaah": 1,
+  "kueri_asal": {
+    "site:www.antaranews.com \"judi online\"": 19,
+    "page.title:(\"link alternatif\" OR \"modal receh\" OR \"langsung cair\" OR \"situs terpercaya\") AND page.language:id": 84,
+    "page.title:(\"situs resmi\" OR \"agen bola\" OR \"bandar bola\") AND page.language:id": 89,
+    "page.title:(\"berita olahraga\" OR \"berita ekonomi\") AND page.language:id": 14,
+    "page.title:(\"judi online\" OR \"perjudian\") AND page.language:id": 101,
+    "page.title:(gacor OR togel OR judol OR maxwin)": 3567,
+    "page.title:(\"promosi judi\" OR \"iklan judi\" OR \"perjudian daring\")": 1,
+    "page.title:(\"permainan online\" OR \"taruhan online\" OR \"kasino online\") AND page.language:id": 87,
+    "page.title:(\"deposit\" OR \"jackpot\" OR \"freebet\") AND page.language:id": 38,
+    "(page.title:(togel OR judol OR taruhan)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 349,
+    "(page.title:(gacor OR maxwin OR jackpot)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 158,
+    "(page.title:(\"link alternatif\" OR \"bandar bola\" OR \"agen togel\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 263,
+    "(page.title:(\"slot online\" OR \"bonus deposit\" OR \"situs toto\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 204
+  },
+  "versi_pustaka": {
+    "tldextract": "5.4.0",
+    "beautifulsoup4": "4.12.3",
+    "urllib3": "2.8.0",
+    "matplotlib": "3.8.0"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "crawl",
+  "sumber_input": "crawl_lanjutan_19",
+  "cakupan_sumber": [],
+  "progres_crawl": {
+    "kandidat": 994,
+    "percobaan_baru": 8,
+    "sudah_dicoba": 974,
+    "tersisa": 20,
+    "panggilan_indeks": 1,
+    "alasan": "antrean cukup"
+  },
+  "waktu_analisis": "2026-11-28T11:24:37+00:00",
+  "hanya_terverifikasi": false,
+  "ambang_jaccard": 0.75,
+  "kandidat": 994,
+  "rekaman_dicoba": 974,
+  "hasil_pengambilan": {
+    "ok": 931,
+    "bukan_html": 2,
+    "http_404": 2,
+    "robots_http_403": 20,
+    "robots_menolak": 2,
+    "respons_terlalu_besar": 13,
+    "http_403": 1,
+    "robots_redirect_limit": 1,
+    "SSLError": 2
+  },
+  "url_akhir_berhasil": 929,
+  "host_berhasil": 683,
+  "situs_berhasil": 676,
+  "halaman_promosi_analisis": 735,
+  "label_promosi_ditelaah": 0,
+  "halaman_bermerek": 634,
+  "nama_merek_utama": 400,
+  "halaman_layak_dibandingkan": 616,
+  "halaman_punya_pasangan": 50,
+  "pasangan_teks": 98,
+  "pasangan_merek_berbeda": 42,
+  "pasangan_dengan_frasa_penawaran": 23,
+  "kasus_kampus_ditelaah": 0,
+  "kueri_asal": {
+    "(page.title:(togel OR judol OR taruhan)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 349,
+    "(page.title:(gacor OR maxwin OR jackpot)) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 158,
+    "(page.title:(\"link alternatif\" OR \"bandar bola\" OR \"agen togel\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 263,
+    "(page.title:(\"slot online\" OR \"bonus deposit\" OR \"situs toto\")) AND task.visibility:public AND date:[2026-10-28T22:53:26Z TO 2026-11-27T22:53:26Z]": 204
+  },
+  "versi_pustaka": {
+    "tldextract": "5.4.0",
+    "beautifulsoup4": "4.12.3",
+    "urllib3": "2.8.0",
+    "matplotlib": "3.8.0"
+  }
+}

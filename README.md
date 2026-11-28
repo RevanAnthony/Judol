@@ -2,7 +2,27 @@
 
 Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan teks lintas situs, dan sebaran nama merek. Halaman pada domain perguruan tinggi Indonesia dibahas sebagai studi kasus jika isi dan afiliasi domainnya dapat diperiksa.
 
-## Posisi penelitian per 28 November 2026
+## Hasil terbaru per 28 November 2026
+
+Notebook utama sudah dijalankan pada CPU dalam mode `gabungan`. Ada **2.915 URL akhir unik**, termasuk **1.894 halaman yang masuk analisis promosi**. Aturan menemukan klaim tepercaya pada 1.219 halaman, bonus atau hadiah pada 870, serta janji atau kemudahan menang pada 610. Dari 1.720 halaman yang isinya cukup untuk dibandingkan, 113 memiliki pasangan lintas situs. Ada 168 pasangan teks serupa, termasuk 76 pasangan dengan potongan penawaran yang sama. Satu halaman kampus telah ditelaah. [Tabel, diagram dan ringkasan gabungan](hasil_pola_promosi/gabungan_lanjutan_19/eksplorasi)
+
+| Sumber sesuai urutan penggabungan | URL akhir unik dalam sumber | Tambahan terhadap sumber sebelumnya |
+|---|---:|---:|
+| CSV utama | 2.000 | 2.000 |
+| CSV web historis | 2.000 | 135 |
+| Arsip results (19) | 921 | 772 |
+| Checkpoint setelah uji lanjutan | 929 | 8 |
+| **Total URL unik** | | **2.915** |
+
+Penggabungan memilih salinan berhasil paling baru per URL akhir. Semua asal rekaman tetap tercatat. Nama merek otomatis tersedia pada 1.600 halaman, dengan 973 usulan nama berbeda. OLXTOTO muncul pada 35 situs. Seluruh angka mencerminkan cakupan kueri dan periode masing-masing sumber. [Rincian irisan sumber](hasil_pola_promosi/gabungan_lanjutan_19/cakupan_sumber.csv)
+
+### Diagnosis results (19)
+
+Seluruh 966 kandidat dalam antrean sempat dicoba. Ada 923 respons berhasil, 921 URL akhir unik, 728 halaman terindikasi promosi, dan 610 halaman layak untuk perbandingan teks. Dari 43 kegagalan, 20 tercatat sebagai HTTP 403 saat membaca robots.txt dan 13 respons melebihi batas ukuran. Keempat kursor pencarian tersimpan dalam keadaan belum selesai. Arsip tidak merekam alasan terakhir indeks berhenti, sehingga kemungkinan pembatasan kuota saat itu belum dapat dipastikan. Di sampel ini, 481 dari 728 halaman memuat klaim tepercaya, 351 memuat bonus atau hadiah. Belum ditemukan host akhir berakhiran .ac.id. [Arsip pengambilan asli](arsip/results%20%2819%29.zip)
+
+Notebook revisi memulihkan checkpoint, melewati alamat historis yang sudah berhasil dibaca saat menemukan kandidat di indeks, dan mengutamakan antrean tersimpan sebelum meminta hasil pencarian tambahan. Uji langsung membutuhkan satu pencarian indeks, menemukan 28 kandidat tambahan dan berhasil membaca delapan dari delapan alamat yang dicoba. Antrean lanjutan berisi 994 kandidat, 974 sudah dicoba, dan 20 menunggu. [Progres dan alasan berhenti](hasil_pola_promosi/crawl_lanjutan_19/progres_crawl.json)
+
+## Acuan awal dari CSV utama
 
 Analisis awal menggunakan 2.000 URL akhir unik dari CSV pengambilan lama. Sebanyak 1.991 rekaman berasal dari indeks urlscan dan sembilan dari Google News serta penerbit. Satu kueri menyumbang 1.848 rekaman. Angka berikut menggambarkan sampel dengan cara pengumpulan tersebut.
 
@@ -13,7 +33,7 @@ Analisis awal menggunakan 2.000 URL akhir unik dari CSV pengambilan lama. Sebany
 | Bagaimana sebaran nama merek? | Notebook mengenali 643 usulan nama utama pada 968 halaman. OLXTOTO muncul di 23 situs dan ALEXISTOGEL di 14 situs. Identitas pengelola memerlukan bukti tersendiri. |
 | Apa yang ditemukan di domain kampus? | Satu rekaman ditelaah. Isi salinan halaman menonjolkan kemudahan deposit dan bonus. Tanggal pemeriksaan, ringkasan bukti, dan rujukan institusi tersimpan di tabel studi kasus. |
 
-Sebagian besar label dan nama merek masih berasal dari aturan otomatis. Baru **satu halaman** yang diberi label promosi melalui pembacaan khusus pada notebook aktif. Uji crawler baru sudah berhasil mengambil **empat halaman**. Hasil uji kecil ini disimpan terpisah dari analisis 2.000 URL.
+Sebagian besar label dan nama merek berasal dari aturan otomatis. Baru **satu halaman** yang diberi label promosi melalui pembacaan khusus pada notebook aktif. Uji crawler pertama mengambil empat halaman dan disimpan tersendiri.
 
 ## Berkas yang dipakai
 
@@ -33,8 +53,8 @@ Kedua ekspor web historis saling berkaitan. Seluruh 2.000 baris pada `dataset_we
 ## Melanjutkan dari workspace baru
 
 1. Jalankan `git clone https://github.com/RevanAnthony/Judol.git`, lalu masuk ke folder `Judol`. Tabel dan gambar tersimpan dapat langsung dibuka.
-2. Untuk menjalankan ulang analisis, gunakan Python 3.11 dan jalankan `python -m pip install -r requirements.txt`. Buka notebook utama melalui `jupyter lab`. Dengan `MODE = "csv"`, **Run All** membaca CSV di folder `data` dan membuat kembali hasil eksplorasi. Diagram khusus hasil pembacaan dapat dibuat kembali dengan `HANYA_TERVERIFIKASI = True`.
-3. Untuk mengambil halaman baru, gunakan `MODE = "crawl"`. Nama `sampel_01` melanjutkan antrean uji yang tersimpan. Untuk memulai periode pengamatan baru, ganti `NAMA_PENGAMBILAN`, misalnya menjadi `sampel_02`. Batas awal 300 alamat kandidat, maksimal 30 pembacaan baru per eksekusi. Tanggal dan kueri tersimpan bersama hasil.
+2. Gunakan Python 3.11, jalankan `python -m pip install -r requirements.txt`, lalu buka notebook utama melalui `jupyter lab`. **Run All** dalam mode awal `gabungan` membaca sumber yang ada, termasuk pembaruan antrean lanjutan. `MODE = "csv"` menjalankan ulang CSV utama saja. Untuk hasil halaman yang sudah ditelaah, pilih `HANYA_TERVERIFIKASI = True`.
+3. Untuk mengambil halaman berikutnya, gunakan `MODE = "crawl"` dan `NAMA_PENGAMBILAN = "lanjutan_19"`. SQLite menyimpan kemajuan per halaman. Batas awal adalah 3.000 kandidat termasuk isi checkpoint, maksimal 100 percobaan baru dan empat permintaan pencarian per eksekusi. Untuk periode baru, ganti nama pengambilan dan setel `PULIHKAN_CHECKPOINT = False`. Setelah crawling, jalankan mode `gabungan` lagi untuk memperbarui diagram.
 4. Untuk melanjutkan penelaahan, pilih halaman pada tabel penelaahan, isi ID, versi, dan koreksinya di `koreksi.csv`, lalu jalankan ulang bagian koreksi hingga diagram. Simpan perubahan tabel koreksi dan hasil pengambilan ke Git agar tersedia di workspace berikutnya.
 
-**Pekerjaan yang masih terbuka** adalah memperluas pengambilan di luar empat halaman uji, memeriksa sampel nama merek dan label promosi, serta membaca pasangan teks untuk membedakan pengulangan isi penawaran dari pengulangan menu. Saat melaporkan hasil, bedakan jumlah halaman, pasangan halaman, host, dan situs.
+**Pekerjaan yang masih terbuka** adalah melanjutkan antrean secara bertahap, memeriksa sampel nama merek dan label promosi, serta membaca pasangan teks untuk membedakan pengulangan isi penawaran dari pengulangan menu. Saat melaporkan hasil, bedakan jumlah halaman, pasangan halaman, host, dan situs.
