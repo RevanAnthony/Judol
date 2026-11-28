@@ -1,0 +1,9 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.env.*
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.tmp

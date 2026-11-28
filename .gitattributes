@@ -1,0 +1,9 @@
+* text=auto
+*.md text eol=lf
+*.txt text eol=lf
+*.csv -text
+*.ipynb -text
+*.json -text
+*.png binary
+*.zip binary
+*.sqlite binary

@@ -1,0 +1,10 @@
+# Lingkungan CPU untuk notebook utama, Python 3.11
+jupyterlab>=4,<5
+ipykernel>=6,<8
+numpy>=1.24,<2
+matplotlib==3.8.0
+beautifulsoup4==4.12.3
+tldextract==5.4.0
+urllib3==2.8.0
+requests>=2.31,<3
+certifi

@@ -1,0 +1,39 @@
+{
+  "mode": "csv",
+  "sumber_input": "hasil_deteksi_web.csv",
+  "waktu_analisis": "2026-11-27T22:40:04+00:00",
+  "hanya_terverifikasi": true,
+  "ambang_jaccard": 0.75,
+  "kandidat": 2000,
+  "rekaman_dicoba": 2000,
+  "hasil_pengambilan": {
+    "ok": 2000
+  },
+  "url_akhir_berhasil": 2000,
+  "host_berhasil": 1651,
+  "situs_berhasil": 1649,
+  "halaman_promosi_analisis": 1,
+  "label_promosi_ditelaah": 1,
+  "halaman_bermerek": 1,
+  "nama_merek_utama": 1,
+  "halaman_layak_dibandingkan": 1,
+  "halaman_punya_pasangan": 0,
+  "pasangan_teks": 0,
+  "pasangan_merek_berbeda": 0,
+  "pasangan_dengan_frasa_penawaran": 0,
+  "kasus_kampus_ditelaah": 1,
+  "kueri_asal": {
+    "site:www.antaranews.com \"judi online\"": 9,
+    "page.title:(\"link alternatif\" OR \"modal receh\" OR \"langsung cair\" OR \"situs terpercaya\") AND page.language:id": 42,
+    "page.title:(\"situs resmi\" OR \"agen bola\" OR \"bandar bola\") AND page.language:id": 44,
+    "page.title:(\"berita olahraga\" OR \"berita ekonomi\") AND page.language:id": 7,
+    "page.title:(\"judi online\" OR \"perjudian\") AND page.language:id": 50,
+    "page.title:(gacor OR togel OR judol OR maxwin)": 1848
+  },
+  "versi_pustaka": {
+    "tldextract": "5.4.0",
+    "beautifulsoup4": "4.12.3",
+    "urllib3": "2.8.0",
+    "matplotlib": "3.8.0"
+  }
+}

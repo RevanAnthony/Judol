@@ -1,0 +1,37 @@
+{
+  "mode": "crawl",
+  "sumber_input": "sampel_01",
+  "waktu_analisis": "2026-11-27T22:40:00+00:00",
+  "hanya_terverifikasi": false,
+  "ambang_jaccard": 0.75,
+  "kandidat": 4,
+  "rekaman_dicoba": 4,
+  "hasil_pengambilan": {
+    "ok": 4
+  },
+  "url_akhir_berhasil": 4,
+  "host_berhasil": 4,
+  "situs_berhasil": 4,
+  "halaman_promosi_analisis": 3,
+  "label_promosi_ditelaah": 0,
+  "halaman_bermerek": 3,
+  "nama_merek_utama": 3,
+  "halaman_layak_dibandingkan": 3,
+  "halaman_punya_pasangan": 0,
+  "pasangan_teks": 0,
+  "pasangan_merek_berbeda": 0,
+  "pasangan_dengan_frasa_penawaran": 0,
+  "kasus_kampus_ditelaah": 0,
+  "kueri_asal": {
+    "(page.title:(togel OR judol OR taruhan)) AND task.visibility:public AND date:[2026-10-28T22:35:51Z TO 2026-11-27T22:35:51Z]": 1,
+    "(page.title:(gacor OR maxwin OR jackpot)) AND task.visibility:public AND date:[2026-10-28T22:35:51Z TO 2026-11-27T22:35:51Z]": 1,
+    "(page.title:(\"link alternatif\" OR \"bandar bola\" OR \"agen togel\")) AND task.visibility:public AND date:[2026-10-28T22:35:51Z TO 2026-11-27T22:35:51Z]": 1,
+    "(page.title:(\"slot online\" OR \"bonus deposit\" OR \"situs toto\")) AND task.visibility:public AND date:[2026-10-28T22:35:51Z TO 2026-11-27T22:35:51Z]": 1
+  },
+  "versi_pustaka": {
+    "tldextract": "5.4.0",
+    "beautifulsoup4": "4.12.3",
+    "urllib3": "2.8.0",
+    "matplotlib": "3.8.0"
+  }
+}
