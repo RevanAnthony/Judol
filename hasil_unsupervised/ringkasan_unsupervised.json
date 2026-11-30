@@ -1,0 +1,55 @@
+{
+  "quality": {
+    "halaman": 3000,
+    "situs": 2480,
+    "url_unik": 3000,
+    "teks_unik": 2718,
+    "kata_median": 215,
+    "label_aturan": {
+      "indikasi promosi": 2497,
+      "perlu ditinjau": 292,
+      "tanpa indikasi": 176,
+      "tinjau konteks berita": 35
+    },
+    "sha256_zip": "659e90a3ea977e58dbf2d7c8886def5ad7819abd5f424d3e17137573dbe52a6e"
+  },
+  "jaccard_profile": {
+    "pasangan": 1109,
+    "cluster_sama": 1090,
+    "proporsi_cluster_sama": 0.9828674481514879,
+    "pasangan_frasa_bersama": 394,
+    "frasa_bersama_cluster_sama": 391
+  },
+  "model_utama": {
+    "model": "teks_KMeans_04",
+    "representasi": "teks",
+    "algoritma": "KMeans",
+    "parameter": "{\"n_clusters\": 24}",
+    "cluster": 24,
+    "noise": 0,
+    "coverage": 1,
+    "silhouette": 0.2519420087337494,
+    "davies_bouldin": 1.8368420112279178,
+    "cluster_terbesar": 352,
+    "skor": 0.2519420087337494
+  },
+  "stability": {
+    "ari_dedup_semua": 0.7200467868088831,
+    "ari_dedup_nonnoise": 0.7200467868088831,
+    "n_nonnoise_bersama": 2718,
+    "dedup_cluster": 24,
+    "dedup_coverage": 1,
+    "ari_seed_43": 0.7403570871303226
+  },
+  "n_experiments": 26,
+  "n_rules_primary": 27,
+  "tfidf_features": 50000,
+  "svd_explained_variance": 0.23923355340957642,
+  "limitations": [
+    "Sampel terarah; bukan prevalensi internet.",
+    "Indikator aturan belum tervalidasi independen.",
+    "Metrik internal bukan akurasi deteksi.",
+    "Pemilihan eksploratif, bukan evaluasi generalisasi."
+  ],
+  "sklearn": "1.8.0"
+}
