@@ -1,5 +1,10 @@
 # Analisis Pola Promosi Judi Online Lintas Situs Web Berdasarkan Isi Pesan dan Nama Merek
 
+## Pengembangan pascalaporan final — audit bias dan model supervised (30 November 2026)
+
+[Lihat bukti kasus, kandidat crawling, notebook ML dan metrik pilot](pengembangan_2026_11_30/README.md). Korpus final laporan (3.814 halaman) tetap dibekukan; 17 kandidat baru belum diunduh sebagai snapshot HTML. Model supervised pilot pada arsip awal menghasilkan macro-F1 0,7648 terhadap label aturan; target 0,90 belum tercapai dan evaluasi pada 805 halaman dengan acuan AI belum dijalankan. Tidak ada perubahan terhadap laporan final atau eksperimen clustering sebelumnya.
+
+
 ## Pengembangan terbaru: Unsupervised Learning dan Association Rule Mining (30 November 2026)
 
 **Judul pengembangan:** Analisis Pola Promosi Judi Online Lintas Situs Web Menggunakan Unsupervised Learning dan Association Rule Mining.
