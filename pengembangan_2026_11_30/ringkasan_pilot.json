@@ -1,0 +1,36 @@
+{
+  "label": "aturan otomatis; negatif = tidak ditandai, bukan ground truth",
+  "source_sha256": "659e90a3ea977e58dbf2d7c8886def5ad7819abd5f424d3e17137573dbe52a6e",
+  "n_source": 3000,
+  "n_excluded_group": 578,
+  "n_train_dev": 1938,
+  "n_test": 484,
+  "n_train_tuning": 1453,
+  "n_validation": 485,
+  "groups_test": 447,
+  "largest_test_group": 8,
+  "selected": {
+    "rep": "word",
+    "alg": "LR"
+  },
+  "pilot": {
+    "n": 484,
+    "macro_f1": 0.7648149394095705,
+    "accuracy": 0.8657024793388429,
+    "precision_promosi": 0.913151364764268,
+    "recall_promosi": 0.9246231155778895,
+    "f1_nonpromosi": 0.6107784431137725,
+    "f1_promosi": 0.9188514357053683,
+    "confusion_matrix": [
+      [
+        51,
+        35
+      ],
+      [
+        30,
+        368
+      ]
+    ]
+  },
+  "external_status": "belum dijalankan"
+}
