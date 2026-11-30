@@ -28,6 +28,7 @@ Fokus saat ini adalah penemuan struktur dan pola konten, bukan klaim peningkatan
 | Berkas | Kegunaan |
 |---|---|
 | [Metrik clustering](hasil_unsupervised/metrik_clustering.csv) | Hasil 26 konfigurasi |
+| [27 aturan Apriori utama](hasil_unsupervised/aturan_apriori_utama.csv) | Hasil subset indikasi promosi; tabel lengkap semua subset dihasilkan notebook |
 | [Sensitivitas Apriori](hasil_unsupervised/sensitivitas_apriori.csv) | Pengaruh ambang support dan deduplikasi |
 | [Hubungan Jaccard dan cluster](hasil_unsupervised/hubungan_jaccard_cluster.json) | Ringkasan pasangan teks |
 | [Ringkasan hasil](hasil_unsupervised/ringkasan_unsupervised.json) | Metrik utama dan jejak sumber |
