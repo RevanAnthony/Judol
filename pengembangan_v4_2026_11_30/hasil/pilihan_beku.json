@@ -1,0 +1,14 @@
+{
+  "config": {
+    "rep": "word",
+    "algo": "LR",
+    "C": 0.5,
+    "threshold": -0.3
+  },
+  "split_sha256": "460a71a20e29c415d299146efa414c5e80047fdee28b29dafdc7f064221616e6",
+  "sklearn": "1.8.0",
+  "seed": 42,
+  "n_train": 2011,
+  "n_validation_selection": 279,
+  "n_config": 36
+}

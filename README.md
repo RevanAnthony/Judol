@@ -1,5 +1,7 @@
 # Analisis Pola Promosi Judi Online Lintas Situs Web Berdasarkan Isi Pesan dan Nama Merek
 
+**Pembaruan V4, 30 November 2026.** Sebanyak 550 snapshot nonpromosi baru lolos telaah AI. Pada panel uji V4 (224 halaman), macro-F1 mencapai 0,8057. Rincian bias sumber dan hasil historis tersedia dalam [evaluasi V4 dan notebook Kaggle](pengembangan_v4_2026_11_30/README.md).
+
 **Kelanjutan Codex:** [HANDOFF_CODEX.md](pengembangan_2026_11_30/HANDOFF_CODEX.md) — Hard Negative V3, notebook, target evaluasi independen, dan daftar pekerjaan tersisa.
 
 ## Pengembangan pascalaporan final — audit bias dan model supervised (30 November 2026)

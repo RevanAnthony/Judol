@@ -1,0 +1,18 @@
+{
+  "antrian": 1354,
+  "host_antrian": 734,
+  "percobaan": 1248,
+  "tertunda": 106,
+  "snapshot_terverifikasi": 720,
+  "ditelaah": 555,
+  "keputusan": {
+    "nonpromosi": 550,
+    "di_luar_konteks_sulit": 2,
+    "duplikat": 2,
+    "kurang konteks": 1
+  },
+  "negatif_baru": 550,
+  "host_negatif": 375,
+  "domain_negatif": 347,
+  "maks_per_host": 5
+}

@@ -1,0 +1,322 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audit korpus V4</title><style>
+ *{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;max-width:920px;padding:32px 20px;margin:auto;color:#181818;background:white}h1{font-size:2.3rem}h2{margin:1.8rem 0 .5rem;font-size:1.32rem}p{max-width:75ch}table{border-collapse:collapse;min-width:55%;font-variant-numeric:tabular-nums}td,th{padding:.4em .65em;text-align:left;border-bottom:1px solid #aaa}th{color:#161616;background:#eee}.scroll{overflow-x:auto}.row{display:grid;grid-template-columns:minmax(135px,1fr) 2fr 3em;align-items:center;gap:.6em}meter{width:100%;accent-color:#383838}select{padding:.4em;font:inherit}section{overflow:auto}summary{cursor:pointer;font-weight:650}details{margin:1em 0}footer{margin:2rem 0;color:#333}
+ </style><main><h1>Audit promosi judi online</h1><p>Panel uji utama terdiri atas 224 halaman. Macro-F1 per halaman sebesar <b>0.8057</b>. Acuan berasal dari penilaian AI.</p><label for="panel">Pilih panel evaluasi </label><select id="panel"><option value="uji_panel">Uji V4</option><option value="audit_lama">Audit historis 805</option></select><section data-panel="uji_panel"><h2>Matriks kesalahan</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Acuan AI</th>
+      <th>Prediksi nonpromosi</th>
+      <th>Prediksi promosi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nonpromosi</td>
+      <td>112</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>Promosi</td>
+      <td>2</td>
+      <td>70</td>
+    </tr>
+  </tbody>
+</table><h2>Hasil per sumber</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sumber</th>
+      <th>n</th>
+      <th>tn</th>
+      <th>fp</th>
+      <th>fn</th>
+      <th>tp</th>
+      <th>macro_f1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>arsip web urlscan</td>
+      <td>114</td>
+      <td>2</td>
+      <td>40</td>
+      <td>2</td>
+      <td>70</td>
+      <td>0,4281</td>
+    </tr>
+    <tr>
+      <td>indeks ilmiah</td>
+      <td>110</td>
+      <td>110</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table><p>Tanda — menunjukkan bahwa panel hanya memuat satu kelas.</p></section><section data-panel="audit_lama"><h2>Matriks kesalahan</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Acuan AI</th>
+      <th>Prediksi nonpromosi</th>
+      <th>Prediksi promosi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nonpromosi</td>
+      <td>340</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Promosi</td>
+      <td>10</td>
+      <td>452</td>
+    </tr>
+  </tbody>
+</table><h2>Hasil per sumber</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sumber</th>
+      <th>n</th>
+      <th>tn</th>
+      <th>fp</th>
+      <th>fn</th>
+      <th>tp</th>
+      <th>macro_f1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ANTARA</td>
+      <td>220</td>
+      <td>220</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>detik</td>
+      <td>118</td>
+      <td>118</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>urlscan</td>
+      <td>467</td>
+      <td>2</td>
+      <td>3</td>
+      <td>10</td>
+      <td>452</td>
+      <td>0,6106</td>
+    </tr>
+  </tbody>
+</table><p>Tanda — menunjukkan bahwa panel hanya memuat satu kelas.</p></section><h2>Hasil pengumpulan halaman</h2><p>1248 percobaan menghasilkan 720 snapshot HTML. Dari 555 halaman yang ditelaah, 550 memenuhi definisi nonpromosi dengan kosakata serupa.</p><div class="row"><span>jurnal</span><meter min="0" max="515" value="515">515</meter><b>515</b></div><div class="row"><span>kampus</span><meter min="0" max="515" value="6">6</meter><b>6</b></div><div class="row"><span>promosi_nonjudi</span><meter min="0" max="515" value="6">6</meter><b>6</b></div><div class="row"><span>hosting_bersama</span><meter min="0" max="515" value="5">5</meter><b>5</b></div><div class="row"><span>edukasi</span><meter min="0" max="515" value="4">4</meter><b>4</b></div><div class="row"><span>pemberitaan</span><meter min="0" max="515" value="4">4</meter><b>4</b></div><div class="row"><span>kajian_hukum</span><meter min="0" max="515" value="4">4</meter><b>4</b></div><div class="row"><span>blog</span><meter min="0" max="515" value="2">2</meter><b>2</b></div><div class="row"><span>penegakan_hukum</span><meter min="0" max="515" value="2">2</meter><b>2</b></div><div class="row"><span>kesehatan</span><meter min="0" max="515" value="1">1</meter><b>1</b></div><div class="row"><span>pemerintah</span><meter min="0" max="515" value="1">1</meter><b>1</b></div><h2>Optimasi pada data pengembangan</h2><p>Setiap varian di bawah diukur pada 154 contoh validasi arsip yang sama.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>varian</th>
+      <th>fitur</th>
+      <th>bobot</th>
+      <th>n</th>
+      <th>macro_f1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>beku</td>
+      <td>word</td>
+      <td>1,0000</td>
+      <td>154</td>
+      <td>0,6639</td>
+    </tr>
+    <tr>
+      <td>telaah</td>
+      <td>word</td>
+      <td>1,0000</td>
+      <td>154</td>
+      <td>0,6639</td>
+    </tr>
+    <tr>
+      <td>bobot_2</td>
+      <td>word</td>
+      <td>2,0000</td>
+      <td>154</td>
+      <td>0,6416</td>
+    </tr>
+    <tr>
+      <td>bobot_5</td>
+      <td>word</td>
+      <td>5,0000</td>
+      <td>154</td>
+      <td>0,6747</td>
+    </tr>
+    <tr>
+      <td>konteks</td>
+      <td>masked_word_char_cues</td>
+      <td>5,0000</td>
+      <td>154</td>
+      <td>0,6140</td>
+    </tr>
+    <tr>
+      <td>konteks_ambang</td>
+      <td>masked_word_char_cues</td>
+      <td>5,0000</td>
+      <td>154</td>
+      <td>0,5604</td>
+    </tr>
+  </tbody>
+</table></div><h2>Eksplorasi seluruh korpus</h2><p>4484 halaman membentuk 24 klaster. Sebanyak 3194 dari 3322 pasangan judul serupa berada dalam klaster yang sama. Apriori menghasilkan 20 aturan.</p><details><summary>Aturan asosiasi</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>jika</th>
+      <th>maka</th>
+      <th>support</th>
+      <th>confidence</th>
+      <th>lift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>penjelasan + transaksi_bonus</td>
+      <td>penelitian</td>
+      <td>0,0803</td>
+      <td>0,7302</td>
+      <td>2,3900</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + penelitian</td>
+      <td>transaksi_bonus</td>
+      <td>0,1256</td>
+      <td>0,9399</td>
+      <td>2,0905</td>
+    </tr>
+    <tr>
+      <td>janji_akses + penelitian</td>
+      <td>transaksi_bonus</td>
+      <td>0,0531</td>
+      <td>0,8380</td>
+      <td>1,8639</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + penjelasan</td>
+      <td>transaksi_bonus</td>
+      <td>0,0789</td>
+      <td>0,8252</td>
+      <td>1,8354</td>
+    </tr>
+    <tr>
+      <td>kosakata_taruhan + penelitian</td>
+      <td>transaksi_bonus</td>
+      <td>0,1724</td>
+      <td>0,8189</td>
+      <td>1,8213</td>
+    </tr>
+    <tr>
+      <td>penelitian + penjelasan</td>
+      <td>transaksi_bonus</td>
+      <td>0,0803</td>
+      <td>0,7965</td>
+      <td>1,7715</td>
+    </tr>
+    <tr>
+      <td>penelitian + transaksi_bonus</td>
+      <td>ajakan_akses</td>
+      <td>0,1256</td>
+      <td>0,7181</td>
+      <td>1,5777</td>
+    </tr>
+    <tr>
+      <td>penjelasan + transaksi_bonus</td>
+      <td>ajakan_akses</td>
+      <td>0,0789</td>
+      <td>0,7181</td>
+      <td>1,5775</td>
+    </tr>
+    <tr>
+      <td>kosakata_taruhan + penjelasan</td>
+      <td>transaksi_bonus</td>
+      <td>0,1077</td>
+      <td>0,7093</td>
+      <td>1,5775</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + penelitian</td>
+      <td>kosakata_taruhan</td>
+      <td>0,1318</td>
+      <td>0,9866</td>
+      <td>1,2494</td>
+    </tr>
+    <tr>
+      <td>penelitian + transaksi_bonus</td>
+      <td>kosakata_taruhan</td>
+      <td>0,1724</td>
+      <td>0,9860</td>
+      <td>1,2485</td>
+    </tr>
+    <tr>
+      <td>janji_akses + penelitian</td>
+      <td>kosakata_taruhan</td>
+      <td>0,0624</td>
+      <td>0,9859</td>
+      <td>1,2485</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + transaksi_bonus</td>
+      <td>kosakata_taruhan</td>
+      <td>0,2772</td>
+      <td>0,9803</td>
+      <td>1,2413</td>
+    </tr>
+    <tr>
+      <td>penjelasan + transaksi_bonus</td>
+      <td>kosakata_taruhan</td>
+      <td>0,1077</td>
+      <td>0,9797</td>
+      <td>1,2406</td>
+    </tr>
+    <tr>
+      <td>janji_akses + transaksi_bonus</td>
+      <td>kosakata_taruhan</td>
+      <td>0,1675</td>
+      <td>0,9779</td>
+      <td>1,2383</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + penjelasan</td>
+      <td>kosakata_taruhan</td>
+      <td>0,0932</td>
+      <td>0,9744</td>
+      <td>1,2338</td>
+    </tr>
+    <tr>
+      <td>transaksi_bonus</td>
+      <td>kosakata_taruhan</td>
+      <td>0,4338</td>
+      <td>0,9648</td>
+      <td>1,2217</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses</td>
+      <td>kosakata_taruhan</td>
+      <td>0,4389</td>
+      <td>0,9642</td>
+      <td>1,2210</td>
+    </tr>
+    <tr>
+      <td>ajakan_akses + janji_akses</td>
+      <td>kosakata_taruhan</td>
+      <td>0,1637</td>
+      <td>0,9545</td>
+      <td>1,2087</td>
+    </tr>
+    <tr>
+      <td>janji_akses</td>
+      <td>kosakata_taruhan</td>
+      <td>0,2772</td>
+      <td>0,9532</td>
+      <td>1,2071</td>
+    </tr>
+  </tbody>
+</table></div></details><footer>Snapshot penelitian V4 · Analisis terarah · 30 November 2026</footer></main><script>const s=document.querySelector("select");function show(){document.querySelectorAll("[data-panel]").forEach(e=>e.hidden=e.dataset.panel!==s.value)}s.addEventListener("change",show);show()</script></html>

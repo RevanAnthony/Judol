@@ -1,0 +1,19 @@
+split,wave,tipe_acuan,ref,n
+audit_lama,audit814,AI lama,nonpromosi,343
+audit_lama,audit814,AI lama,promosi,462
+bukan_uji,audit814,AI lama,kurang konteks,4
+bukan_uji,audit814,AI lama,nonpromosi,5
+bukan_uji,panel_arsip,AI panel,kurang konteks,5
+bukan_uji,panel_arsip,AI panel,promosi,1
+latih,arsip3000,aturan lemah,nonpromosi,306
+latih,arsip3000,aturan lemah,promosi,1530
+latih,crawl_baru,AI baru,nonpromosi,183
+purge,arsip3000,aturan lemah,nonpromosi,113
+purge,arsip3000,aturan lemah,promosi,649
+purge,crawl_baru,AI baru,nonpromosi,74
+uji_panel,crawl_baru,AI baru,nonpromosi,110
+uji_panel,panel_arsip,AI panel,nonpromosi,42
+uji_panel,panel_arsip,AI panel,promosi,72
+validasi,arsip3000,aturan lemah,nonpromosi,84
+validasi,arsip3000,aturan lemah,promosi,318
+validasi,crawl_baru,AI baru,nonpromosi,183

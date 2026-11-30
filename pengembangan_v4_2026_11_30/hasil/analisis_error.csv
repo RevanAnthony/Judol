@@ -1,0 +1,17 @@
+panel,acuan,indikator,jumlah,total_salah
+uji_panel,promosi,ajakan_akses,0,2
+uji_panel,promosi,transaksi_bonus,1,2
+uji_panel,promosi,kosakata_taruhan,2,2
+uji_panel,promosi,penjelasan,0,2
+uji_panel,nonpromosi,ajakan_akses,0,40
+uji_panel,nonpromosi,transaksi_bonus,0,40
+uji_panel,nonpromosi,kosakata_taruhan,40,40
+uji_panel,nonpromosi,penjelasan,2,40
+audit_lama,promosi,ajakan_akses,3,10
+audit_lama,promosi,transaksi_bonus,4,10
+audit_lama,promosi,kosakata_taruhan,8,10
+audit_lama,promosi,penjelasan,2,10
+audit_lama,nonpromosi,ajakan_akses,0,3
+audit_lama,nonpromosi,transaksi_bonus,0,3
+audit_lama,nonpromosi,kosakata_taruhan,3,3
+audit_lama,nonpromosi,penjelasan,3,3
