@@ -1,0 +1,23 @@
+{
+  "candidate_count": 35,
+  "unique_hosts": 32,
+  "review_status": {
+    "cuplikan_indeks_saja": 23,
+    "ekstraksi_teks_web_berhasil": 6,
+    "teks_indeks_panjang_dibaca": 6
+  },
+  "categories": {
+    "promosi_nonjudi": 9,
+    "kajian_hukum": 7,
+    "edukasi": 6,
+    "penegakan_hukum": 4,
+    "pemberitaan": 4,
+    "blog": 4,
+    "kesehatan": 1
+  },
+  "exact_url_overlap_3000": 0,
+  "new_html_snapshots": 0,
+  "labels_final": 0,
+  "parser_fixture": "PASS",
+  "macro_f1_new": null
+}
