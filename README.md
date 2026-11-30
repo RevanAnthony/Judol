@@ -1,4 +1,4 @@
-# Analisis Pola Promosi Judi Online Lintas Situs Web Berdasarkan Isi Pesan dan Nama Merek
+# Evaluasi Regresi Logistik dengan Fitur TF-IDF untuk Deteksi Promosi Judi Online pada Halaman Web
 
 **Laporan V4 untuk mata kuliah Penambangan Data.** [PDF 25 halaman, dokumen Word, dan dashboard Colab](laporan_v4_2026_12_01/README.md).
 

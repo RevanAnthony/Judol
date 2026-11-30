@@ -1,4 +1,4 @@
-# Laporan Project Mata Kuliah Penambangan Data
+# Evaluasi Regresi Logistik dengan Fitur TF-IDF untuk Deteksi Promosi Judi Online pada Halaman Web
 
 **Revan Anthony · 2410102002 · Universitas Pradita**
 
