@@ -4,11 +4,13 @@
 
 [Unduh laporan PDF](Laporan_V4_Revan_Anthony.pdf) · [Unduh naskah Word](Laporan_V4_Revan_Anthony.docx)
 
-Laporan V4 mencakup 25 halaman, 15 referensi jurnal terbitan 2023–2026, alur penelitian delapan tahap, enam lembar visualisasi dan satu awan kata historis. Hasil utama berasal dari 224 halaman yang dipisahkan dari pelatihan dan pemilihan model. Sebanyak 70 dari 72 promosi terdeteksi. Dari 152 halaman nonpromosi, 40 keliru ditandai. Seluruh 40 berasal dari sumber arsip. Macro-F1 pada seluruh panel mencapai 0,8057 dan pada subset arsip dua kelas mencapai 0,4281. Label acuan merupakan hasil penelaahan AI.
+Laporan V4 mencakup 28 halaman, 15 referensi jurnal terbitan 2023–2026, alur penelitian delapan tahap, delapan lembar visualisasi dan satu awan kata historis. Hasil utama berasal dari 224 halaman yang dipisahkan dari pelatihan dan pemilihan model. Sebanyak 70 dari 72 promosi terdeteksi. Dari 152 halaman nonpromosi, 40 keliru ditandai. Seluruh 40 berasal dari sumber arsip. Macro-F1 pada seluruh panel mencapai 0,8057 dan pada subset arsip dua kelas mencapai 0,4281. Label rujukan diperoleh melalui anotasi otomatis oleh model bahasa dan belum diadjudikasi oleh penilai manusia.
+
+Pada uji tambahan terhadap 62 halaman arsip, macro-F1 naik dari 0,5070 menjadi 0,5169. Dua lembar bisnis menerjemahkan hasil menjadi jumlah peringatan yang diperiksa serta promosi yang terlewat. [Kode dan hasil uji tambahan](eksperimen_tambahan/README.md)
 
 | Berkas | Penggunaan |
 |---|---|
-| [Dashboard Colab](Dashboard_Laporan_Colab.ipynb) | Jalankan semua sel untuk menghasilkan enam lembar visualisasi dan dashboard terpadu dari agregat yang sudah tertanam. |
+| [Dashboard Colab](Dashboard_Laporan_Colab.ipynb) | Jalankan semua sel untuk menghasilkan delapan lembar visualisasi dan dashboard terpadu dari agregat yang sudah tertanam. |
 | [Dashboard HTML](Dashboard_Laporan.html) | Unduh berkas, buka dalam peramban, lalu pilih lembar pada menu tampilan. |
 | [Notebook penelitian dan metrik](../pengembangan_v4_2026_11_30/README.md) | Telusuri cara pembentukan korpus, pembagian kelompok, pemilihan model, audit sumber, serta eksperimen lanjutan. |
 
