@@ -1,0 +1,28 @@
+antecedent,consequent,jumlah,support,confidence,lift,subset,n
+Akses alternatif + Kemudahan pembayaran + Klaim tepercaya,Bonus dan hadiah,135,0.054064877853424106,0.7417582417582418,1.4829226018177182,indikasi_promosi,2497
+Kemudahan pembayaran + Klaim tepercaya,Bonus dan hadiah,544,0.21786143372046457,0.7321668909825034,1.4637475794902413,indikasi_promosi,2497
+Akses alternatif + Bonus dan hadiah + Kemudahan pembayaran,Klaim tepercaya,135,0.054064877853424106,0.8823529411764706,1.3962200849921718,indikasi_promosi,2497
+Bonus dan hadiah + Kemudahan pembayaran,Klaim tepercaya,544,0.21786143372046457,0.8717948717948719,1.3795131779922658,indikasi_promosi,2497
+Bonus dan hadiah + Deposit murah + Kemudahan pembayaran,Klaim tepercaya,127,0.050861033239887866,0.8581081081081081,1.3578554790531978,indikasi_promosi,2497
+Bonus dan hadiah + Janji atau kemudahan menang + Kemudahan pembayaran,Klaim tepercaya,145,0.05806968362034441,0.8430232558139535,1.3339854688006605,indikasi_promosi,2497
+Janji atau kemudahan menang + Kemudahan pembayaran + Klaim tepercaya,Bonus dan hadiah,145,0.05806968362034441,0.6621004566210046,1.3236708087931535,indikasi_promosi,2497
+Deposit murah + Kemudahan pembayaran + Klaim tepercaya,Bonus dan hadiah,127,0.050861033239887866,0.6580310880829016,1.3155353298182588,indikasi_promosi,2497
+Akses alternatif + Kemudahan pembayaran,Bonus dan hadiah,153,0.06127352823388066,0.6538461538461539,1.3071688119726552,indikasi_promosi,2497
+Kemudahan pembayaran,Bonus dan hadiah,624,0.24989987985582698,0.6513569937369519,1.3021924846766766,indikasi_promosi,2497
+Akses alternatif + Bonus dan hadiah,Klaim tepercaya,251,0.10052062474969964,0.8044871794871795,1.2730066458678628,indikasi_promosi,2497
+Deposit murah + Klaim tepercaya,Bonus dan hadiah,213,0.08530236283540249,0.6339285714285714,1.2673495939608834,indikasi_promosi,2497
+Deposit murah + Kemudahan pembayaran,Klaim tepercaya,193,0.07729275130156188,0.7942386831275721,1.2567896018818425,indikasi_promosi,2497
+Bonus dan hadiah + Deposit murah,Klaim tepercaya,213,0.08530236283540249,0.79182156133829,1.2529647900264322,indikasi_promosi,2497
+Janji atau kemudahan menang + Kemudahan pembayaran,Klaim tepercaya,219,0.08770524629555466,0.7906137184115523,1.2510535201987618,indikasi_promosi,2497
+Janji atau kemudahan menang + Kemudahan pembayaran,Bonus dan hadiah,172,0.06888265919102923,0.6209386281588447,1.2413801076962654,indikasi_promosi,2497
+Akses alternatif + Kemudahan pembayaran,Klaim tepercaya,182,0.07288746495794954,0.7777777777777778,1.2307421489930996,indikasi_promosi,2497
+Kemudahan pembayaran,Klaim tepercaya,743,0.2975570684821786,0.7755741127348642,1.2272551074137872,indikasi_promosi,2497
+Bonus dan hadiah + Janji atau kemudahan menang,Klaim tepercaya,273,0.10933119743692431,0.7711864406779662,1.2203121307812939,indikasi_promosi,2497
+Deposit murah + Kemudahan pembayaran,Bonus dan hadiah,148,0.059271125350420506,0.6090534979423868,1.2176193629800962,indikasi_promosi,2497
+Deposit murah + Janji atau kemudahan menang,Bonus dan hadiah,128,0.051261513816579896,0.6066350710900474,1.2127844455659316,indikasi_promosi,2497
+Bonus dan hadiah,Klaim tepercaya,938,0.37565078093712456,0.7510008006405124,1.1883707219260835,indikasi_promosi,2497
+Deposit murah + Janji atau kemudahan menang,Klaim tepercaya,156,0.062474969963956746,0.7393364928909952,1.1699133224010236,indikasi_promosi,2497
+Akses alternatif + Janji atau kemudahan menang,Klaim tepercaya,161,0.0644773728474169,0.7219730941704037,1.1424377795586174,indikasi_promosi,2497
+Janji atau kemudahan menang,Klaim tepercaya,500,0.2002402883460152,0.7012622720897616,1.1096653316908331,indikasi_promosi,2497
+Deposit murah,Klaim tepercaya,336,0.13456147376852223,0.6815415821501014,1.0784596518560223,indikasi_promosi,2497
+Akses alternatif,Klaim tepercaya,433,0.17340808970764918,0.6620795107033639,1.047663205466603,indikasi_promosi,2497
