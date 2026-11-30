@@ -1,5 +1,46 @@
 # Analisis Pola Promosi Judi Online Lintas Situs Web Berdasarkan Isi Pesan dan Nama Merek
 
+## Pengembangan terbaru: Unsupervised Learning dan Association Rule Mining (30 November 2026)
+
+**Judul pengembangan:** Analisis Pola Promosi Judi Online Lintas Situs Web Menggunakan Unsupervised Learning dan Association Rule Mining.
+
+Fokus saat ini adalah penemuan struktur dan pola konten, bukan klaim peningkatan akurasi klasifikasi. Penelitian menggunakan 3.000 halaman yang telah dikumpulkan; tidak memerlukan crawling ulang maupun label sebagai target pelatihan clustering.
+
+### Reproduksi eksperimen
+
+1. Buka [notebook Kaggle](Judol_Unsupervised_Apriori_Kaggle.ipynb) atau [notebook dengan keluaran eksekusi aktual](Judol_Unsupervised_Apriori_Teruji.ipynb).
+2. Lampirkan [ZIP sumber](terpadu_judol/analisis_1779a15145d8_hasil.zip) melalui Add Input di Kaggle, atau tempatkan di direktori kerja.
+3. Gunakan CPU dan scikit-learn >=1.3 (hasil lokal menggunakan versi 1.8.0), lalu Run All. Notebook menghasilkan tabel, dashboard dan ringkasan. Eksekusi lokal berhasil; eksekusi Kaggle belum diverifikasi.
+4. Simpan berkas keluaran bertanda PRIVATE secara privat.
+
+### Metodologi dan hasil aktual
+
+- ETL dan integritas data: 3.000 URL akhir unik, 2.480 situs dan 2.718 teks deteksi unik.
+- TF-IDF unigram/bigram (50.000 fitur), Truncated SVD (60 komponen), normalisasi L2; dua representasi diuji: teks dan teks dengan fitur penawaran.
+- K-Means, DBSCAN dan HDBSCAN: 26 konfigurasi. K-Means k=24 dipilih secara eksploratif menggunakan gabungan silhouette dan coverage. Silhouette 0,252; coverage 100%; Davies–Bouldin 1,837. Pemisahan kelompok masih lemah.
+- Stabilitas K-Means: Adjusted Rand Index 0,720 setelah deduplikasi teks dan 0,740 saat seed berubah.
+- Jaccard: 1.090 dari 1.109 pasangan berada pada cluster sama (98,29%). Ini keselarasan deskriptif, bukan validasi independen.
+- Apriori: 27 association rules pada 2.497 halaman berindikasi promosi; support >=5%, confidence >=60%, lift >1. Label aturan hanya dipakai untuk pemilihan subset Apriori dan profil cluster, bukan target pelatihan.
+- Dashboard interaktif: delapan grafik. Unduh HTML dan buka di browser dengan koneksi internet (Plotly CDN); notebook juga menghasilkan dashboard mandiri.
+
+### Hasil dan dokumentasi
+
+| Berkas | Kegunaan |
+|---|---|
+| [Metrik clustering](hasil_unsupervised/metrik_clustering.csv) | Hasil 26 konfigurasi |
+| [Sensitivitas Apriori](hasil_unsupervised/sensitivitas_apriori.csv) | Pengaruh ambang support dan deduplikasi |
+| [Hubungan Jaccard dan cluster](hasil_unsupervised/hubungan_jaccard_cluster.json) | Ringkasan pasangan teks |
+| [Ringkasan hasil](hasil_unsupervised/ringkasan_unsupervised.json) | Metrik utama dan jejak sumber |
+| [Dashboard](hasil_unsupervised/dashboard.html) | Delapan visualisasi interaktif |
+| [Blueprint dan batasan](hasil_unsupervised/README_Hasil.md) | Usulan sistem pemantauan dan prioritas pemeriksaan |
+
+**Batasan:** dataset terarah, bukan sampel representatif internet; cluster dapat mencerminkan templat atau menu situs, bukan hanya pesan promosi. Metrik internal tidak mengukur akurasi deteksi. Tidak ada klaim peningkatan performa klasifikasi tanpa ground truth independen. Interpretasi cluster dan kajian literatur masih perlu diperdalam sebelum publikasi. Blueprint adalah usulan dan belum diimplementasikan di instansi.
+
+---
+
+## Dokumentasi penelitian awal (dipertahankan)
+
+
 Penelitian ini menelaah cara halaman web menawarkan judi online, pengulangan teks lintas situs, dan sebaran nama merek. Halaman pada domain perguruan tinggi Indonesia dibahas sebagai studi kasus jika isi dan afiliasi domainnya dapat diperiksa.
 
 ## Arah jurnal yang disepakati
