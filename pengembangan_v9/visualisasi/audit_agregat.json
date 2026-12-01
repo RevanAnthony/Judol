@@ -1,0 +1,41 @@
+{
+  "partisi": [
+    {
+      "split": "train",
+      "total": 1809,
+      "promosi": 1246,
+      "nonpromosi": 81,
+      "di_luar_analisis": 482
+    },
+    {
+      "split": "validation",
+      "total": 552,
+      "promosi": 72,
+      "nonpromosi": 9,
+      "di_luar_analisis": 471
+    },
+    {
+      "split": "test",
+      "total": 552,
+      "promosi": 90,
+      "nonpromosi": 9,
+      "di_luar_analisis": 453
+    }
+  ],
+  "train_promo_aturan": 1090,
+  "label_ai_v9": {
+    "hard_negative": 13,
+    "review_required": 1,
+    "general_negative": 44
+  },
+  "domain_crawl_v9": 21,
+  "kontribusi_dua_domain_terbesar": 28,
+  "duplikat_hash_berlebih": 44,
+  "irisan_antar_split": {
+    "id": 0,
+    "group": 0,
+    "site_group": 0,
+    "hash_teks_rekonstruksi": 0,
+    "url_akhir": 0
+  }
+}

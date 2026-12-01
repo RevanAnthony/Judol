@@ -89,3 +89,7 @@ python model_v9.py evaluasi
 ```
 
 Skrip mencatat hash audit AI dan sumber label pada konfigurasi beku. Bobot awal label AI V9 adalah 0,50 sebelum normalisasi. Tanpa `--audit-ai`, pelatihan memakai jalur persetujuan manusia yang dijelaskan di atas. Penetapan label didasarkan pada kandungan halaman sebelum pemilihan model dan evaluasi.
+
+## Visualisasi untuk laporan
+
+[Lihat audit komposisi dataset, proporsi kelas, hasil evaluasi, dan diagram ETL/KDD](visualisasi/README.md).
