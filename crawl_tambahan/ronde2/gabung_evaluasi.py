@@ -28,7 +28,7 @@ def index_rows(path, fields):
     return indexed
 
 
-def combine(snapshots, frozen, review, old, index):
+def combine(snapshots, frozen, review, old, index, *, skip_unreviewed_train=False):
     if set(snapshots) != set(frozen) or set(snapshots) != set(review):
         raise ValueError('ID snapshot, manifest beku, dan lembar anotasi berbeda')
     if len({r['domain'] for r in frozen.values()}) != len(frozen):
@@ -43,6 +43,8 @@ def combine(snapshots, frozen, review, old, index):
                 or entry['cuplikan_teks'] != row['teks'][:500]):
             raise ValueError(f'Metadata alokasi berubah untuk {identifier}')
         label = entry['keputusan_manual'].strip()
+        if not label and split == 'latih' and skip_unreviewed_train:
+            continue
         if label not in {'N','P','R'}:
             raise ValueError(f'Keputusan N/P/R belum lengkap untuk {identifier}')
         target = 'P' if split == 'uji_baru_promosi' else 'N'
@@ -62,14 +64,25 @@ def main():
     for name in ('batch','sheet','snapshot-ronde1','final-ronde1','forbidden','extra-domains','model','output'):
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--history', type=Path, action='append', default=[])
+    p.add_argument('--skip-unreviewed-train', action='store_true',
+                   help='Biarkan kandidat latih kosong di luar hasil; keputusan uji tetap wajib lengkap.')
     a=p.parse_args()
     if a.output.exists():
         raise FileExistsError('Folder hasil sudah ada; evaluasi tidak ditimpa')
     rows=index_rows(a.batch/'snapshot_ronde2.csv',('url','domain','teks','peruntukan'))
     lock=index_rows(a.batch/'peruntukan_terkunci_ronde2.csv',('domain','peruntukan','seed','timestamp'))
     sheet=index_rows(a.sheet,('url','domain','cuplikan_teks','keputusan_manual'))
-    if set(sheet)!=set(lock) or any(r['keputusan_manual'].strip() not in {'N','P','R'} for r in sheet.values()):
-        raise ValueError('Isi seluruh keputusan N/P/R pada lembar ronde 2 sebelum evaluasi')
+    if set(sheet) != set(lock):
+        raise ValueError('ID lembar anotasi berbeda dari manifest')
+    skipped_train = sum(not r['keputusan_manual'].strip() and lock[i]['peruntukan'] == 'latih'
+                        for i, r in sheet.items())
+    for identifier, row in sheet.items():
+        label = row['keputusan_manual'].strip()
+        if label in {'N','P','R'}:
+            continue
+        if not label and a.skip_unreviewed_train and lock[identifier]['peruntukan'] == 'latih':
+            continue
+        raise ValueError('Isi keputusan N/P/R yang diwajibkan sebelum evaluasi')
     previous=index_rows(a.final_ronde1,('url','domain','peruntukan','sumber_label'))
     previous_text=index_rows(a.snapshot_ronde1,('url','domain','teks'))
     if len(previous)!=132 or sum(r['peruntukan']=='uji_baru' for r in previous.values())!=21:
@@ -80,7 +93,8 @@ def main():
     old,index,_=load_old(a.snapshot_ronde1,a.forbidden,a.history)
     evidence,_=audit({r['domain'] for r in lock.values()},a.extra_domains)
     old.update(evidence.keys())
-    accepted,discarded=combine(rows,lock,sheet,old,index)
+    accepted,discarded=combine(rows,lock,sheet,old,index,
+                               skip_unreviewed_train=a.skip_unreviewed_train)
     old_test=[dict(r,teks=previous_text[r['id']]['teks'],label='nonpromosi')
               for r in previous.values() if r['peruntukan']=='uji_baru']
     test=old_test+[r for r in accepted if r['peruntukan'].startswith('uji_baru')]
@@ -116,6 +130,7 @@ def main():
     fit_negative=228+counts['latih']
     metrics=dict(nonpromosi_saja=np_only,gabungan=combined,hanya_uji_ronde2=fresh_metrics,alokasi_lolos=counts,
                  rasio_seluruh=all_negative/701,rasio_latih=fit_negative/701,
+                 latih_tanpa_anotasi=skipped_train,
                  model_sha256=MODEL_SHA)
     (a.output/'metrik_ronde2.json').write_text(json.dumps(metrics,indent=2,allow_nan=False)+'\n')
     final_keys=('id','url','domain','peruntukan','label','sumber_label')
@@ -130,7 +145,7 @@ def main():
     lines=['# Laporan ronde 2','',
            f'URL dicoba: {sum(inventory["dicoba"].values())}. Kandidat lolos crawl: {sum(inventory["alokasi"].values())}.',
            f'Lolos anotasi ronde 2: {len(accepted)} domain unik. Dibuang: {len(discarded)}.',
-           f'Peruntukan lolos: {dict(counts)}.',
+           f'Peruntukan lolos: {dict(counts)}. Kandidat latih dilewati tanpa label: {skipped_train}.',
            f'Kekurangan baru: {max(0,20-counts["uji_baru_np"])} nonpromosi uji, '
            f'{max(0,20-counts["uji_baru_promosi"])} promosi uji, '
            f'{max(0,53-counts["latih"])} nonpromosi latih.',
