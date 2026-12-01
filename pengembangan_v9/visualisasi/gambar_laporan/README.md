@@ -1,4 +1,8 @@
-# 10 gambar untuk isi laporan
+# Visualisasi untuk isi laporan
+
+[Buka notebook 20 diagram dengan insight dan caption](20_diagram_v9.ipynb)
+
+## Galeri ringkas 10 gambar
 
 Buka gambar untuk ukuran penuh atau ambil tangkapan layar langsung dari galeri. Setiap gambar memakai Titillium Web dan mempunyai usulan caption di bawahnya.
 
