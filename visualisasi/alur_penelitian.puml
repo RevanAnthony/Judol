@@ -15,22 +15,16 @@ skinparam rectangle {
   BorderThickness 1.5
 }
 
-rectangle "<b>Rumuskan masalah dan tujuan</b>" as Tujuan
-rectangle "<b>Kumpulkan dan siapkan data per domain</b>" as Data
-rectangle "<b>Baseline publik beku</b>" as Baseline
-rectangle "<b>Model kontrol V9</b>" as V9
-rectangle "<b>Uji pada domain baru</b>" as Uji
-rectangle "<b>Validasi silang per domain</b>" as Validasi
-rectangle "<b>Analisis dan visualisasikan hasil</b>" as Hasil
+rectangle "<b>Rumuskan masalah penelitian</b>" as Masalah
+rectangle "<b>Kumpulkan data</b>" as Data
+rectangle "<b>Siapkan dan bagi data</b>" as Persiapan
+rectangle "<b>Latih model klasifikasi</b>" as Model
+rectangle "<b>Evaluasi model</b>" as Evaluasi
+rectangle "<b>Analisis hasil</b>" as Hasil
 
-Tujuan --> Data
-Data --> Baseline
-Data --> V9
-Baseline --> Uji
-V9 --> Validasi
-Uji --> Hasil
-Validasi --> Hasil
-
-Baseline -[hidden]right-> V9
-Uji -[hidden]right-> Validasi
+Masalah --> Data
+Data --> Persiapan
+Persiapan --> Model
+Model --> Evaluasi
+Evaluasi --> Hasil
 @enduml
