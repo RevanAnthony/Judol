@@ -16,13 +16,13 @@ jobs:
       MODEL_API_KEY: integration-test-only
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: webapp/package-lock.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: npm ci
@@ -36,3 +36,7 @@ jobs:
           npm start > /tmp/web.log 2>&1 &
           curl --retry 30 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3000/api/health
           npx playwright test
+      - name: Show browser diagnostics for failed software fixtures
+        if: failure()
+        run: |
+          find test-results -name error-context.md -exec tail -80 {} \; || true

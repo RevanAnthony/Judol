@@ -42,7 +42,7 @@ export function add(text: string, result: Result) {
   if (items.length >= 80) throw Error("Antrean lokal penuh (80 pemeriksaan).");
   items.unshift({
     id: crypto.randomUUID(),
-    text: text.slice(0, 3200),
+    text: Array.from(text).slice(0, 3200).join(""),
     result,
     history: [],
   });

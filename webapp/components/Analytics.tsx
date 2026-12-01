@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
+import { Usage } from "./Usage";
 import { Projection } from "./Projection";
-import Link from "next/link";
 import { useState } from "react";
 import {
   ResponsiveContainer,
@@ -313,14 +313,7 @@ export function Dashboard({ full = false }: { full?: boolean }) {
       ) : (
         <div className="grid">
           <Figure no="14" />
-          <section className="card">
-            <h2>Penggunaan aplikasi</h2>
-            <p>
-              Hasil pemindaian yang Anda simpan tersedia pada perangkat ini.
-              Pemeriksaan operasional terpisah dari panel penelitian.
-            </p>
-            <Link href="/verifikasi">Buka antrean verifikasi</Link>
-          </section>
+          <Usage />
         </div>
       )}
     </>

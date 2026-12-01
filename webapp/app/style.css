@@ -331,3 +331,90 @@ figure img {
     max-width: 100%;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green: #9addb4;
+    --ink: #e5f1e9;
+    --line: #364e42;
+    --muted: #bac9be;
+    color-scheme: dark;
+  }
+  body {
+    background: #10221b;
+  }
+  header,
+  .card,
+  figure,
+  fieldset {
+    background: #182e23;
+  }
+  button,
+  select,
+  input,
+  textarea,
+  .btn {
+    color: #e5f1e9;
+    background: #223c2d;
+    border-color: #597162;
+  }
+  nav input {
+    color: #e5f1e9;
+  }
+  th,
+  .steps span,
+  .pill {
+    background: #294433;
+  }
+  .notice {
+    background: #3c361a;
+    color: #f9ecc6;
+  }
+  .primary,
+  button[aria-pressed="true"] {
+    background: #236d41;
+    color: white;
+  }
+  .matrix .right {
+    color: #9addb4;
+  }
+  .matrix .wrong,
+  .error {
+    color: #ffaaa9;
+  }
+  figure img {
+    background: white;
+  }
+  .chart text {
+    fill: #e5f1e9;
+  }
+  svg[aria-label^="Proyeksi"] text {
+    fill: #e5f1e9;
+  }
+}
+main,
+.grid > *,
+.card,
+figure,
+label,
+.filters > *,
+select,
+input,
+textarea,
+details,
+summary {
+  min-width: 0;
+  max-width: 100%;
+}
+main {
+  overflow-wrap: anywhere;
+}
+label select {
+  width: 100%;
+}
+.matrix {
+  table-layout: fixed;
+}
+figure img {
+  height: auto;
+}

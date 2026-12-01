@@ -30,7 +30,7 @@ export function Scanner() {
         transformHeader: (h) => h.trim().toLowerCase(),
       });
       if (
-        parsed.errors.length ||
+        parsed.errors.some((error) => error.code !== "UndetectableDelimiter") ||
         !parsed.meta.fields?.some((k) => ["judul", "teks"].includes(k))
       )
         throw Error("Gunakan CSV valid dengan kolom judul atau teks.");

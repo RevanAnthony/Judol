@@ -9,3 +9,5 @@
 | Strategi dan dokumentasi | Matriks tanggung jawab, checklist dan simulasi adalah usulan operasional penelitian. |
 | Pengambilan URL | Dinonaktifkan. Gunakan teks atau CSV. |
 | CI dan hosting | Workflow pengujian disediakan. Status aktual CI dan preview tercatat pada PR. Frontend dan backend memerlukan dua root Vercel dan konfigurasi rahasia bersama sebelum penggunaan publik. |
+
+Uji paritas tambahan membandingkan lima snapshot yang memiliki probabilitas arsip pada uji_salah_ronde2.csv. Lima dari lima prediksi kelas cocok dan selisih absolut setiap skor kurang dari 0,000001. Snapshot teks tetap berada di workspace lokal. Pemeriksaan ini menguji reproduksi inferensi pada rekaman yang sudah dievaluasi.

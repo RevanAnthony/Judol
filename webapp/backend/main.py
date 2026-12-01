@@ -96,8 +96,13 @@ def health():
 
 @app.get("/api/model-info")
 def info():
-    frozen()
-    return dict(model=VERSION,threshold=META["threshold"],fit=META["fit"],sklearn=META["sklearn"],max_chars=3200)
+    vectorizer, classifier = frozen()
+    return dict(model=VERSION, threshold=META["threshold"], fit=META["fit"],
+                sklearn=META["sklearn"], max_chars=3200, analyzer=vectorizer.analyzer,
+                ngram_range=vectorizer.ngram_range, max_features=vectorizer.max_features,
+                sublinear_tf=vectorizer.sublinear_tf, loss=classifier.loss,
+                class_weight=classifier.class_weight, random_state=classifier.random_state,
+                sha256=META["sha256"]["model"], calibrated=False)
 
 @app.post("/api/predict",dependencies=[Depends(authorize)])
 def predict(sample: Sample):
