@@ -43,7 +43,7 @@ export function Projection() {
               fill={`hsl(${(Number(g.group) * 137.5) % 360} 52% 34%)`}
               opacity=".65"
             >
-              <title>Klaster {g.group}</title>
+              <title>{`Klaster ${g.group}`}</title>
               {g.points.map(([x, y], i) => (
                 <circle
                   key={i}

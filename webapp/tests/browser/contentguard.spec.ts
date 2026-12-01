@@ -4,7 +4,7 @@ test("Navigasi, pemindaian CSV dan verifikasi manual", async ({
   request,
 }) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("pageerror", (e) => errors.push(page.url() + " " + e.message));
   for (const path of [
     "/",
     "/dashboard",
