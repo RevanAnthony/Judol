@@ -8,13 +8,18 @@ from urllib.parse import urlsplit
 
 FOLDER = Path(__file__).resolve().parent
 sys.path.insert(0, str(FOLDER.parent))
-from crawl_nonpromosi import domain, load_history, read_rows, write_rows
+from crawl_nonpromosi import domain, read_rows, write_rows
+
+from audit_domain import IRISAN, RISK, status_rows
+from collections import Counter
 
 SEED = 42
 SIZES = {'uji_baru': 25, 'audit_train': 35, 'train': 110}
 BLIND = ('id', 'url', 'domain', 'cuplikan_teks', 'keputusan_manual', 'catatan', 'peruntukan')
 LOCK = ('id', 'domain', 'peruntukan', 'seed', 'timestamp')
 KEY = ('id', 'label_ai')
+STATUS = ('id', 'domain', 'peruntukan', 'status', 'sumber_irisan')
+DISCARD = ('id', 'domain', 'alasan')
 AI_CODES = {'n': 'N', 'nonpromosi': 'N', 'p': 'P', 'promosi': 'P',
             'r': 'R', 'ragu': 'R', 'kurang konteks': 'R'}
 
@@ -29,7 +34,7 @@ def by_id(rows):
     return indexed
 
 
-def candidates(path, history_path):
+def candidates(path):
     rows = read_rows(path, ('id', 'url', 'domain', 'teks'))
     if rows and 'prioritas_telaah' in rows[0]:
         if any(row['prioritas_telaah'] not in {'ya', 'tahan'} for row in rows):
@@ -38,7 +43,6 @@ def candidates(path, history_path):
     indexed = by_id(rows)
     if len(indexed) != sum(SIZES.values()):
         raise ValueError('Jumlah kandidat harus tepat 170')
-    old_domains, _, _, _, _ = load_history(history_path)
     sites = set()
     for row in rows:
         url = urlsplit(row['url'])
@@ -46,8 +50,8 @@ def candidates(path, history_path):
         if (url.scheme not in {'http', 'https'} or url.username is not None
                 or site != row['domain'] or not row['teks'].strip()):
             raise ValueError('URL, domain, atau teks kandidat tidak sah')
-        if site in sites or site in old_domains:
-            raise ValueError(f'Domain kandidat berulang atau ada di riwayat: {site}')
+        if site in sites:
+            raise ValueError(f'Domain kandidat berulang: {site}')
         sites.add(site)
     return indexed
 
@@ -77,16 +81,17 @@ def load_key(path, indexed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kandidat', type=Path, required=True)
-    parser.add_argument('--riwayat', type=Path, required=True)
     parser.add_argument('--label-ai', type=Path)
     args = parser.parse_args()
     lock = FOLDER / 'peruntukan_terkunci.csv'
     blind = FOLDER / 'anotasi_cepat.csv'
     key_path = FOLDER / 'kunci_label_ai.csv'
     try:
-        if lock.exists() or blind.exists():
+        audit_path = FOLDER / 'status_domain_awal.csv'
+        discarded = FOLDER / 'dibuang.csv'
+        if any(path.exists() for path in (lock, blind, audit_path, discarded)):
             raise FileExistsError('Paket anotasi sudah ada')
-        indexed = candidates(args.kandidat, args.riwayat)
+        indexed = candidates(args.kandidat)
         if key_path.exists() and args.label_ai:
             raise FileExistsError('Kunci AI sudah ada')
         existing_key = key_path.exists()
@@ -99,6 +104,8 @@ def main():
                    for row in key.values()):
                 raise ValueError('Kolom label_ai memuat nilai yang tidak dikenal')
         allocation = ordered_allocation(indexed)
+        statuses, checked = status_rows(indexed, allocation, FOLDER / 'domain_lama_tambahan.txt')
+        excluded = {row['id'] for row in statuses if row['status'] == IRISAN}
         stamp = datetime.now(timezone.utc).isoformat()
         write_rows(lock, LOCK, (
             dict(id=row['id'], domain=row['domain'], peruntukan=split, seed=SEED, timestamp=stamp)
@@ -112,8 +119,17 @@ def main():
         write_rows(blind, BLIND, (
             dict(id=row['id'], url=row['url'], domain=row['domain'], cuplikan_teks=row['teks'][:500],
                  keputusan_manual='', catatan='', peruntukan=split)
-            for row, split in review
+            for row, split in review if row['id'] not in excluded
         ))
+        write_rows(audit_path, STATUS, statuses)
+        write_rows(discarded, DISCARD, (
+            dict(id=row['id'], domain=row['domain'], alasan=IRISAN)
+            for row in statuses if row['id'] in excluded
+        ))
+        print(f'Berkas historis terbaca: {checked}')
+        print('Domain uji:', dict(Counter(row['status'] for row in statuses
+                                         if row['peruntukan'] == 'uji_baru')))
+        print(RISK)
         if not existing_key:
             write_rows(key_path, KEY, key.values())
         if any(not row['label_ai'].strip() for row in key.values()):
