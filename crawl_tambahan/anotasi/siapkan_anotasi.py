@@ -69,8 +69,8 @@ def load_key(path, indexed):
     if set(key) != set(indexed):
         raise ValueError('ID kunci AI harus sama dengan 170 ID kandidat')
     for row in key.values():
-        if row['label_ai'].strip().casefold() not in AI_CODES:
-            raise ValueError('Kunci AI memuat label kosong atau nilai yang tidak dikenal')
+        if row['label_ai'].strip().casefold() not in (AI_CODES.keys() | {''}):
+            raise ValueError('Kunci AI memuat nilai yang tidak dikenal')
     return key
 
 
@@ -84,14 +84,20 @@ def main():
     blind = FOLDER / 'anotasi_cepat.csv'
     key_path = FOLDER / 'kunci_label_ai.csv'
     try:
-        if any(path.exists() for path in (lock, blind, key_path)):
+        if lock.exists() or blind.exists():
             raise FileExistsError('Paket anotasi sudah ada')
         indexed = candidates(args.kandidat, args.riwayat)
-        key = load_key(args.label_ai, indexed) if args.label_ai else None
-        if key is None and all('label_ai' in row for row in indexed.values()):
-            key = {i: {'id': i, 'label_ai': row['label_ai']} for i, row in indexed.items()}
-            if any(row['label_ai'].strip().casefold() not in AI_CODES for row in key.values()):
-                raise ValueError('Kolom label_ai memuat label kosong atau nilai yang tidak dikenal')
+        if key_path.exists() and args.label_ai:
+            raise FileExistsError('Kunci AI sudah ada')
+        existing_key = key_path.exists()
+        if existing_key or args.label_ai:
+            key = load_key(key_path if existing_key else args.label_ai, indexed)
+        else:
+            key = {i: {'id': i, 'label_ai': row.get('label_ai', '')}
+                   for i, row in indexed.items()}
+            if any(row['label_ai'].strip().casefold() not in (AI_CODES.keys() | {''})
+                   for row in key.values()):
+                raise ValueError('Kolom label_ai memuat nilai yang tidak dikenal')
         allocation = ordered_allocation(indexed)
         stamp = datetime.now(timezone.utc).isoformat()
         write_rows(lock, LOCK, (
@@ -108,10 +114,10 @@ def main():
                  keputusan_manual='', catatan='', peruntukan=split)
             for row, split in review
         ))
-        if key is not None:
+        if not existing_key:
             write_rows(key_path, KEY, key.values())
-        else:
-            print('label_ai tidak ditemukan. Kunci AI belum dibuat.')
+        if any(not row['label_ai'].strip() for row in key.values()):
+            print('Label AI yang belum tersedia dibiarkan kosong.')
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print('Peruntukan dikunci: 25 uji_baru, 35 audit_train, 110 train.')
