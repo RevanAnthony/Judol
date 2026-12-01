@@ -97,7 +97,7 @@ class DuplicateIndex:
         return reason
 
 
-def load_history(path):
+def load_history(path, *, require_diagnostic=True):
     domains, hashes, ids = set(), set(), set()
     counts = Counter()
     text_counts = Counter()
@@ -122,9 +122,10 @@ def load_history(path):
             text_counts[split] += 1
         if row.get('hash_teks', '').strip():
             hashes.add(row['hash_teks'].strip().lower())
-    if (not all(text_counts[key] for key in ('train', 'validasi', 'uji'))
-            or counts['diagnostik'] != 6 or text_counts['diagnostik'] != 6):
-        raise ValueError('Riwayat wajib mencakup teks train, validasi, uji, dan tepat 6 artikel diagnostik')
+    if not all(text_counts[key] for key in ('train', 'validasi', 'uji')):
+        raise ValueError('Riwayat wajib mencakup teks train, validasi, dan uji')
+    if require_diagnostic and (counts['diagnostik'] != 6 or text_counts['diagnostik'] != 6):
+        raise ValueError('Riwayat wajib mencakup tepat 6 artikel diagnostik dengan teks')
     return domains, hashes, index, counts, text_counts
 
 
