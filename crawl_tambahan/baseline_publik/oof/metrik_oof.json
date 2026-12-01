@@ -1,0 +1,125 @@
+{
+  "seed": 42,
+  "folds": [
+    {
+      "fold": 1,
+      "latih": 119,
+      "ditahan": 30,
+      "latih_dibuang_duplikat": 0,
+      "ditahan_per_kelas": {
+        "nonpromosi": 22,
+        "promosi": 8
+      }
+    },
+    {
+      "fold": 2,
+      "latih": 119,
+      "ditahan": 30,
+      "latih_dibuang_duplikat": 0,
+      "ditahan_per_kelas": {
+        "nonpromosi": 22,
+        "promosi": 8
+      }
+    },
+    {
+      "fold": 3,
+      "latih": 119,
+      "ditahan": 30,
+      "latih_dibuang_duplikat": 0,
+      "ditahan_per_kelas": {
+        "nonpromosi": 22,
+        "promosi": 8
+      }
+    },
+    {
+      "fold": 4,
+      "latih": 119,
+      "ditahan": 30,
+      "latih_dibuang_duplikat": 0,
+      "ditahan_per_kelas": {
+        "nonpromosi": 23,
+        "promosi": 7
+      }
+    },
+    {
+      "fold": 5,
+      "latih": 120,
+      "ditahan": 29,
+      "latih_dibuang_duplikat": 0,
+      "ditahan_per_kelas": {
+        "nonpromosi": 22,
+        "promosi": 7
+      }
+    }
+  ],
+  "threshold": 0.25,
+  "n": 149,
+  "label_referensi": {
+    "nonpromosi_manual": 111,
+    "promosi_audit_AI": 38
+  },
+  "sha256": {
+    "snapshot": "d12795423999692c0e2232f8f60136b560e9cb1a2edda513b4a9ab645e72f144",
+    "audit": "6b19678902fe8afac4c7771b23659c6c60155a604cf1995df398d9885757f000",
+    "preprocessing": "5d9a061248c30689f5e282e11b3ba580cc0ddd0918c6289d44d36de4704fe97b",
+    "anotasi": "7598117059c0a8483f4a89c45059d61165c2500fc9e2485c4c146a176fdd383b"
+  },
+  "cm": [
+    [
+      111,
+      0
+    ],
+    [
+      1,
+      37
+    ]
+  ],
+  "macro_f1": 0.9910911808669656,
+  "grup": 143,
+  "bootstrap_valid": 5000,
+  "bootstrap_total": 5000,
+  "ci_macro": [
+    0.968299210501448,
+    1.0
+  ],
+  "nonpromosi": {
+    "recall": {
+      "k": 111,
+      "n": 111,
+      "nilai": 1.0,
+      "wilson": [
+        0.9665498953066078,
+        1
+      ]
+    },
+    "precision": {
+      "k": 111,
+      "n": 112,
+      "nilai": 0.9910714285714286,
+      "wilson": [
+        0.9511515316911152,
+        0.9984221452967079
+      ]
+    }
+  },
+  "promosi": {
+    "recall": {
+      "k": 37,
+      "n": 38,
+      "nilai": 0.9736842105263158,
+      "wilson": [
+        0.8650512388404787,
+        0.9953394123142312
+      ]
+    },
+    "precision": {
+      "k": 37,
+      "n": 37,
+      "nilai": 1.0,
+      "wilson": [
+        0.9059421741627975,
+        1
+      ]
+    }
+  }
+}

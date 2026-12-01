@@ -1,0 +1,1 @@
+# Satu domain terdaftar per baris. Baris komentar diawali #.

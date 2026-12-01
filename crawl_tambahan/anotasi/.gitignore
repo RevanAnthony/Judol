@@ -1,0 +1,7 @@
+*.csv
+!anotasi_cepat.csv
+!peruntukan_terkunci.csv
+!status_domain_awal.csv
+!dibuang.csv
+/laporan_anotasi.md
+/__pycache__/
