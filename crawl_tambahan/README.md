@@ -35,3 +35,15 @@ Semua berkas ada di `crawl_tambahan/hasil_lokal/`, yang diabaikan Git. Skrip men
 - `crawl_log.csv` memuat satu status per baris masukan, termasuk alasan untuk setiap URL yang ditolak.
 - `manifest_split.csv` memuat ID, domain, hash, dan peruntukan yang dibekukan. `label_buta.csv` hanya memuat ID dan teks dalam urutan acak.
 - `domain_larangan.csv` memuat daftar domain historis yang dipakai pada eksekusi.
+
+## Audit ulang snapshot pilot tanpa HTTP
+
+Gunakan CSV snapshot lokal dengan kolom `url,teks`. Laporan privat memuat hasil per URL. Perbandingan menggunakan teks snapshot yang disimpan, sehingga pilot yang hanya menyimpan judul dan isi gabungan tidak memiliki pembanding isi saja. Proses ini tidak menetapkan label atau alokasi.
+
+```sh
+python crawl_tambahan/audit_pilot.py --riwayat /lokasi/privat/riwayat_parsial.csv \
+  --kandidat /lokasi/privat/kandidat_pilot.csv \
+  --laporan /lokasi/privat/audit_pilot_parsial.csv --riwayat-parsial
+```
+
+Opsi parsial hanya tersedia pada audit offline. Untuk audit akhir, gunakan inventaris yang sudah direkonsiliasi dengan semua versi yang relevan dan hilangkan opsi `--riwayat-parsial`. Dari `dataset_v11_PRIVATE.csv`, pilih tepat enam ID unik dengan teks pada `split == "stress_baru"`. Simpan keenam artikel itu sekali dengan `set=diagnostik` di inventaris. [Cakupan ekspor parsial dan sumber diagnostik V11](https://github.com/RevanAnthony/Judol/blob/11e5be8e2211376e60361abf407eb6f11b3ebe25/evaluasi_domain_2026_12_01/README.md#ekspor-riwayat-untuk-uji-lapangan)
