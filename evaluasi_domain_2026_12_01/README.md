@@ -1,10 +1,14 @@
 # Evaluasi lintas domain untuk deteksi promosi judi online
 
+**Penutupan audit pengembangan.** Penilai pertama dan aturan lama sesuai pada 20/24 arsip latih. Empat perbedaan seluruhnya berasal dari enam arsip berlabel awal nonpromosi. Keenam label editorial sesuai dengan penilai pertama. Dasar pembacaan serta kutipan bukti belum tersedia. Data ini tidak digunakan untuk mengukur macro-F1 konfirmasi. [Tabel hasil](audit_agregat.csv) · [Kode audit](audit.py).
+
+Gelombang tambahan mencadangkan sembilan domain yang belum ditemukan pada inventaris lokal maupun daftar domain rekonstruksi historis yang diperiksa. Tiga halaman berhasil diekstrak, empat gagal karena teks tidak mencukupi dan dua respons melampaui batas ukuran. Pemeriksaan komponen terhadap 4.564 halaman menempatkan tiga snapshot pada komponen terpisah. Dua tautan turunan tersimpan dalam antrean. Statusnya calon penilaian prospektif; partisi V9–V11 privat diperlukan untuk konfirmasi independensi. [Checkpoint dan lembar penilaian](Checkpoint_Audit_Prospektif_AES.zip). [Lembar kosong 30 halaman untuk penilai kedua](Validasi_30_Halaman_AES.zip). Penilai kedua menerima lembar kosong saja.
+
 **Audit pengembangan, penilai pertama.** Semua 30 ID memperoleh label manusia: 22 promosi dan 8 nonpromosi. Dari 24 halaman arsip, 2 dinilai nonpromosi; keenam halaman editorial dinilai nonpromosi. Dasar pembacaan (halaman langsung atau snapshot) belum dicatat. Status konfirmasi menunggu penilai kedua. [Excel dan CSV hasil penilaian (ZIP privat)](Hasil_30_Penilai_1_AES.zip)
 
 [Lembar validasi 30 halaman dengan URL asli dan teks snapshot (ZIP privat)](Validasi_30_Halaman_AES.zip)
 
-[Unduh laporan ringkas, PDF 20 halaman](Laporan_Ringkas_Revan_Anthony.pdf) · [Word](Laporan_Ringkas_Revan_Anthony.docx) · [Dashboard delapan lembar](Dashboard_Laporan.html) · [Notebook dashboard](Dashboard_Laporan_Colab.ipynb)
+[Unduh laporan ringkas, PDF 20 halaman](Laporan_Ringkas_Revan_Anthony.pdf) · [Word](Laporan_Ringkas_Revan_Anthony.docx) · [Dashboard sembilan lembar](Dashboard_Laporan.html) · [Notebook dashboard](Dashboard_Laporan_Colab.ipynb)
 
 ## 1. Diagnosis
 
