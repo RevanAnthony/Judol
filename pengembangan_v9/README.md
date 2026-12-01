@@ -97,3 +97,7 @@ Skrip mencatat hash audit AI dan sumber label pada konfigurasi beku. Bobot awal 
 ## Eksperimen pemulihan data V10
 
 [Audit data yang belum dipakai, penambahan nonpromosi, dan perbandingan tiga varian V10](pemulihan_v10/README.md).
+
+## Audit kecukupan data V11
+
+[Validasi berbasis grup, audit overfitting, dan pilot nonpromosi dari domain baru](uji_kecukupan_v11/README.md).
