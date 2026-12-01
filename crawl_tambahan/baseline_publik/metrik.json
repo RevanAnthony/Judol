@@ -1,0 +1,31 @@
+{
+  "model": "baseline_publik",
+  "threshold": 0.25,
+  "sklearn": "1.8.0",
+  "fit": {
+    "promosi": 38,
+    "nonpromosi": 85
+  },
+  "fit_excluded": {},
+  "test": {
+    "n": 21,
+    "benar": 21,
+    "recall_nonpromosi": 1.0,
+    "wilson95": [
+      0.8453609810751531,
+      1
+    ],
+    "salah": []
+  },
+  "triase_teratas": {
+    "ikut_fit": 9,
+    "di_luar_fit": 6
+  },
+  "sha256": {
+    "model": "9c60bc161f0799ed2d3f862b2c1005b0ee37be5a03120c5ba2589ec07e7281da",
+    "audit": "6b19678902fe8afac4c7771b23659c6c60155a604cf1995df398d9885757f000",
+    "preprocessing": "5d9a061248c30689f5e282e11b3ba580cc0ddd0918c6289d44d36de4704fe97b",
+    "snapshot": "d12795423999692c0e2232f8f60136b560e9cb1a2edda513b4a9ab645e72f144",
+    "anotasi": "7598117059c0a8483f4a89c45059d61165c2500fc9e2485c4c146a176fdd383b"
+  }
+}
