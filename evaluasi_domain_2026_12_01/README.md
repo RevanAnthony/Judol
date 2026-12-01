@@ -1,5 +1,7 @@
 # Evaluasi lintas domain untuk deteksi promosi judi online
 
+**Audit pengembangan, penilai pertama.** Semua 30 ID memperoleh label manusia: 22 promosi dan 8 nonpromosi. Dari 24 halaman arsip, 2 dinilai nonpromosi; keenam halaman editorial dinilai nonpromosi. Dasar pembacaan (halaman langsung atau snapshot) belum dicatat. Status konfirmasi menunggu penilai kedua. [Excel dan CSV hasil penilaian (ZIP privat)](Hasil_30_Penilai_1_AES.zip)
+
 [Lembar validasi 30 halaman dengan URL asli dan teks snapshot (ZIP privat)](Validasi_30_Halaman_AES.zip)
 
 [Unduh laporan ringkas, PDF 20 halaman](Laporan_Ringkas_Revan_Anthony.pdf) · [Word](Laporan_Ringkas_Revan_Anthony.docx) · [Dashboard delapan lembar](Dashboard_Laporan.html) · [Notebook dashboard](Dashboard_Laporan_Colab.ipynb)
