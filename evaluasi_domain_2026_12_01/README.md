@@ -1,5 +1,7 @@
 # Evaluasi lintas domain untuk deteksi promosi judi online
 
+[Lembar validasi 30 halaman dengan URL asli dan teks snapshot (ZIP privat)](Validasi_30_Halaman_AES.zip)
+
 [Unduh laporan ringkas, PDF 20 halaman](Laporan_Ringkas_Revan_Anthony.pdf) · [Word](Laporan_Ringkas_Revan_Anthony.docx) · [Dashboard delapan lembar](Dashboard_Laporan.html) · [Notebook dashboard](Dashboard_Laporan_Colab.ipynb)
 
 ## 1. Diagnosis
