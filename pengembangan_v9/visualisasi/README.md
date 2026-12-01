@@ -1,5 +1,7 @@
 # Visualisasi dan audit dataset V9
 
+[Galeri 10 gambar siap dimasukkan ke laporan](gambar_laporan/README.md)
+
 **Pemisahan data lolos pemeriksaan kebocoran langsung yang dilakukan.** Tidak ditemukan irisan antarpartisi pada ID, grup, domain terdaftar, hash teks, dan URL akhir. Korpus memiliki 44 baris berlebih dengan hash teks berulang di dalam partisi dan tidak ada konflik kelas pada hash yang sama di antara label yang dipakai. Seluruh 57 tambahan V9 berada di train. Cakupan pemeriksaan bergantung pada URL, domain, hash dan metode kemiripan yang dipakai. [Data audit agregat](audit_agregat.json)
 
 **Kualitas dan keseimbangan label masih membatasi kesimpulan.** Dari 1.327 contoh yang benar-benar dipakai untuk fit, 1.246 promosi (93,9%) dan 81 nonpromosi (6,1%). Dari 1.246 promosi, 156 memakai acuan silver dan 1.090 berasal dari aturan. Dari 81 nonpromosi, 24 adalah acuan silver V6 dan 57 label tambahan AI. Dua domain menyumbang 28 dari 57 tambahan. Panel uji hanya memiliki 9 nonpromosi dan seluruh halamannya arsip. Data mendukung perbandingan eksperimen, dengan keterbatasan untuk generalisasi ke halaman baru, sumber lain, dan keputusan berisiko tinggi.
