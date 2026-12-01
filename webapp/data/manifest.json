@@ -1,0 +1,154 @@
+{
+  "crawl_tambahan/baseline_publik/metrik.json": {
+    "ref": "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "sha256": "1e2370c1b747db16691b7175f32e9a0570560da9649f0c9640db5a7736837e93"
+  },
+  "crawl_tambahan/baseline_publik/baseline_publik.joblib.b64": {
+    "ref": "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "sha256": "61171b8a3b4046f14ad7c0f3701e67bd8db410194016c2dc9994bdc1ca646f19"
+  },
+  "crawl_tambahan/ronde2/evaluasi_uji/metrik_ronde2.json": {
+    "ref": "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "sha256": "3baa5a42dd4ec7d41122a3a703d1eb92ad9209b84d4ea29cfdaf8f6401df6d73"
+  },
+  "pengembangan_v9/uji_kecukupan_v11/metrik_agregat.json": {
+    "ref": "ee33697369ba53ad63dfc9f85f036f0c0da3c293",
+    "sha256": "c6a8f93ca63b7f0e883dbc93439048c4345f710d7f66e322afdb912e6ba932ac"
+  },
+  "visualisasi/data/gambar_14.csv": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "a1402998c4e5b639211c4a5ad6a921b041214c554b99ab6021caf24753d6ce49"
+  },
+  "visualisasi/data/gambar_06.csv": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "5ed6a72ef9c4f633623d007a8526d18b537736984ee19eff4a05f5e31cb831c6"
+  },
+  "crawl_tambahan/ronde2/metadata_ronde2.csv": {
+    "ref": "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "sha256": "1f1b4aeeb6f40bd761d75347e3cb88b95b5c42e97930e7a3590b788f25edf48f"
+  },
+  "crawl_tambahan/ronde2/evaluasi_uji/data_final_gabungan.csv": {
+    "ref": "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "sha256": "6f73ed018903affb0b75619d556cc75e67e3defe361b83ee862b0e851b7b5630"
+  },
+  "hasil_unsupervised/ringkasan_unsupervised.json": {
+    "ref": "2b888124a690ee46d3646222aed61c0a1b7e087f",
+    "sha256": "e6458c40c66e5459a32b4c39654c7ca94ccacb463bb45471d42695180a533a21"
+  },
+  "hasil_unsupervised/metrik_clustering.csv": {
+    "ref": "2b888124a690ee46d3646222aed61c0a1b7e087f",
+    "sha256": "040de21362e87a8ff8c14d191fe597e380c86914a50a7b71cd6436f26381cd90"
+  },
+  "hasil_unsupervised/aturan_apriori_utama.csv": {
+    "ref": "2b888124a690ee46d3646222aed61c0a1b7e087f",
+    "sha256": "5a12a9169e8947dc2c69d716ca8ea4fad3282875d1c66240d31cd822d0eff31e"
+  },
+  "terpadu_judol/analisis_1779a15145d8/merek_per_situs.csv": {
+    "ref": "2b888124a690ee46d3646222aed61c0a1b7e087f",
+    "sha256": "8fabc6d4d0949172438cb50c84b75f4eb41a2fc8d531b8d19d33a65e5844d0fb"
+  },
+  "visualisasi/captions.csv": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "e15336b6f4bf4169c4fa00faca30b6dbf72d16df5780e3426faa980605d10555"
+  },
+  "visualisasi/pilihan/01_crisp_etl.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "caab55f4febce759f7cf541bea4a899d0667d30bb64d444a8f5d074c6f873611"
+  },
+  "visualisasi/pilihan/02_crawl_v11.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "be7bd966266eeb583327ac6606fe39aa0a5df3797e4448e8d5a690a8b28925f0"
+  },
+  "visualisasi/pilihan/03_crawl_kandidat.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "fc9031af6371daf0dc78ba40a4756683373710366069fa1e935e4409f638504c"
+  },
+  "visualisasi/pilihan/04_alokasi_domain.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "5da325b8123957046f6311bdae869886a836eb2e34f0c9cbe058d88d28edca24"
+  },
+  "visualisasi/pilihan/05_proporsi_kelas.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "06d4ebe21eb93989ce05461ac86c0de64f75d84265d466870fb857db35e3ffd6"
+  },
+  "visualisasi/pilihan/06_pertumbuhan_nonpromosi.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "8e02a8c2dba38a5dbcc8e9d4a0f1b4c2d76fdcb21cac78b61e20c5a846b36455"
+  },
+  "visualisasi/pilihan/07_target_rasio.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "caeaf3255527f63f23ed70582a5f6d26a00f3b4c3cfd0d635ade08952f91437b"
+  },
+  "visualisasi/pilihan/08_halaman_per_domain.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "1c8524e2c1568ccda208aa492cfb410aa62681ab9bd47787e544623eff761fae"
+  },
+  "visualisasi/pilihan/09_distribusi_domain.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "467405fb04aeb42c07be9fbd293a7a2023f4582428b8cba7901d5da292280a7f"
+  },
+  "visualisasi/pilihan/10_panjang_teks.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "b061dfa5315be5a71d1b80e774763411f158e70d11675f47753b04eac0943ca2"
+  },
+  "visualisasi/pilihan/11_koefisien_karakter.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "8213361892588f7c0b40dcf9db85a3559cb8b4a95263f3f65bf0a0d02d592db5"
+  },
+  "visualisasi/pilihan/12_sumber_nonpromosi.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "6ed9da01b510ed6727b24360cf78d82ed472de443191d058e804792c9d7c9ec7"
+  },
+  "visualisasi/pilihan/13_salah_klasifikasi.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "d8e30eb4dbdabd064707227ee3d542a6f2b9925d729b34636a5e9aac9b2f20a9"
+  },
+  "visualisasi/pilihan/14_fold_v9.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "a520fddc23ecdce692192e0f5a94a0791414ad474f33eb4f58efcc79df33bed6"
+  },
+  "visualisasi/pilihan/15_matriks_konfusi.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "b1f133395527d1acaddcc3339ff8a745c417d5ea7281f223621a9991491de73d"
+  },
+  "visualisasi/pilihan/16_metrik_wilson.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "0902782a5c08ede810c10c50c48bd71b1eab8b8a1aa58fa7fa1e6305878f7134"
+  },
+  "visualisasi/pilihan/17_macro_f1.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "85e3c6d168f84ab7288d4fc49caa85d72bd14394b0e559d05e1f421414056046"
+  },
+  "visualisasi/pilihan/18_wilson_ukuran_uji.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "435269c60c14e521e9a89fa6c30e66e35cf04c2ffd9446fe4abe64a01f07f332"
+  },
+  "visualisasi/pilihan/19_hasil_anotasi_uji.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "28e8b4024ced57a7952af55c4c2a3f66879db09126efd3285c93022da1e5b4c4"
+  },
+  "visualisasi/pilihan/20_pca_teks.svg": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "dacbe8c2c9639d7f4788fbda38e588831281dc0d9445cf54e86fbc49edfa5f92"
+  },
+  "visualisasi/fonts/OFL.txt": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "12341dcef4206476c9e090db9a509e92d418b8340a05fe6bc774deb24c3d1b20"
+  },
+  "visualisasi/fonts/TitilliumWeb-Regular.ttf": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "7b6b4452c65cc8b8522e92e7d4d4c2e6d7675341ceafd041bb6bd30297517ea5"
+  },
+  "visualisasi/fonts/TitilliumWeb-SemiBold.ttf": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "7c92f15302d7ac1836015cb9cf4068796406667b304a061b75df8e11f1648c81"
+  },
+  "visualisasi/fonts/TitilliumWeb-Bold.ttf": {
+    "ref": "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "sha256": "e2e8e1812041e2c5868f1d03ac24994312052c5381cca2e80748f08cb7e13093"
+  },
+  "hasil_unsupervised/dashboard.html": {
+    "ref": "2b888124a690ee46d3646222aed61c0a1b7e087f",
+    "sha256": "4c27a108960249da082d7529dcd8c1aa71fdf7b53d7917f12f28b53e013140e3"
+  }
+}

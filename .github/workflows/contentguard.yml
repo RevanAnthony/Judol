@@ -1,0 +1,38 @@
+name: ContentGuard
+on:
+  pull_request:
+    paths: ['webapp/**', '.github/workflows/contentguard.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp
+    env:
+      MODEL_API_URL: http://127.0.0.1:8051
+      MODEL_API_KEY: integration-test-only
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install -r backend/requirements.txt httpx==0.28.1
+      - run: npm test && node tests/rls.mjs
+      - run: npm run lint && npm run build && npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Test desktop and mobile
+        run: |
+          python -m uvicorn backend.main:app --port 8051 > /tmp/model.log 2>&1 &
+          npm start > /tmp/web.log 2>&1 &
+          curl --retry 30 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3000/api/health
+          npx playwright test
