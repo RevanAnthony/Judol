@@ -1,0 +1,56 @@
+{
+  "seed": 42,
+  "split_sha256": "6c304af765e80051b6c9200a98944a1c6e3988a5ea86d08efaac77e3dc7badd8",
+  "label_sha256": "5eebf197ee5693e872a20bd9c5a6ce0b56f8df17c7a1c3731d013697dfb3e774",
+  "n_train": 1752,
+  "n_anchor": 180,
+  "n_weak_positive": 1090,
+  "n_unlabeled": 472,
+  "n_ambiguous_train": 10,
+  "n_val": 81,
+  "n_test": 99,
+  "grid_count": 54,
+  "selected_supervised": {
+    "rep": "char",
+    "mode": "weak_020",
+    "weak_weight": 0.2,
+    "algo": "SGD",
+    "C": 0.001,
+    "threshold": 0,
+    "train_n": 1270,
+    "n": 81,
+    "n_neg": 9,
+    "n_pos": 72,
+    "tn": 8,
+    "fp": 1,
+    "fn": 0,
+    "tp": 72,
+    "precision_neg": 1,
+    "recall_neg": 0.8888888888888888,
+    "f1_neg": 0.9411764705882353,
+    "precision_pos": 0.9863013698630136,
+    "recall_pos": 1,
+    "f1_pos": 0.993103448275862,
+    "macro_f1": 0.9671399594320487,
+    "accuracy": 0.9876543209876543
+  },
+  "selected_self_training": null,
+  "pu_c": [
+    0.8232461663388659,
+    0.8207474315506434
+  ],
+  "pu_threshold": 0.7000000000000002,
+  "pseudo_iterations": [
+    {
+      "iteration": 1,
+      "pos": 0,
+      "neg": 0,
+      "changed": 0,
+      "adopted": false
+    }
+  ],
+  "pseudo_thresholds": [
+    0.1,
+    0.9
+  ]
+}

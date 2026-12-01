@@ -1,0 +1,4 @@
+*_PRIVATE.csv
+*_PRIVATE.zip
+*.sqlite
+__pycache__/

@@ -1,0 +1,20 @@
+{
+  "all": 3532,
+  "groups_all": 2364,
+  "excluded_prior_review_groups": 676,
+  "eligible": 2856,
+  "n_groups_eligible": 2328,
+  "near_duplicate_edges": 4199,
+  "split": {
+    "train": 1752,
+    "test": 552,
+    "validation": 552
+  },
+  "review_sample": {
+    "train": 130,
+    "test": 68,
+    "validation": 54
+  },
+  "split_sha256": "6c304af765e80051b6c9200a98944a1c6e3988a5ea86d08efaac77e3dc7badd8",
+  "seed": 42
+}
