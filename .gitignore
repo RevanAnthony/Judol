@@ -7,3 +7,17 @@ __pycache__/
 *.sqlite-shm
 *.sqlite-journal
 *.tmp
+
+# Private V6/V8 research data: never commit raw partitions, labels, text, or predictions.
+**/partition_PRIVATE.csv
+**/label_AI_V6_PRIVATE.csv
+**/blind_PRIVATE.csv
+**/blind_extra_PRIVATE.csv
+**/audit_sampel_PRIVATE.csv
+**/audit_100_PRIVATE.csv
+**/prediksi_test_PRIVATE.csv
+**/prediksi_uji_PRIVATE.csv
+**/kandidat_unik_PRIVATE.csv
+**/Audit_V6_3532_Label_Biner_AI.csv
+**/Judol_V6_Eksperimen_PRIVATE.zip
+**/Judol_V8_Eksperimen_Hasil_PRIVATE.zip
