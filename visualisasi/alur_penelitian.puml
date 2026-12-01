@@ -1,0 +1,36 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName "Titillium Web"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #203D34
+skinparam ArrowColor #576C65
+skinparam nodesep 30
+skinparam ranksep 24
+skinparam rectangle {
+  BackgroundColor #EDF5F0
+  BorderColor #14664E
+  BorderThickness 1.5
+}
+
+rectangle "<b>Rumuskan masalah dan tujuan</b>" as Tujuan
+rectangle "<b>Kumpulkan dan siapkan data per domain</b>" as Data
+rectangle "<b>Baseline publik beku</b>" as Baseline
+rectangle "<b>Model kontrol V9</b>" as V9
+rectangle "<b>Uji pada domain baru</b>" as Uji
+rectangle "<b>Validasi silang per domain</b>" as Validasi
+rectangle "<b>Analisis dan visualisasikan hasil</b>" as Hasil
+
+Tujuan --> Data
+Data --> Baseline
+Data --> V9
+Baseline --> Uji
+V9 --> Validasi
+Uji --> Hasil
+Validasi --> Hasil
+
+Baseline -[hidden]right-> V9
+Uji -[hidden]right-> Validasi
+@enduml
