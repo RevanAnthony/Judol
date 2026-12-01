@@ -1,20 +1,19 @@
-"""Validasi keputusan buta dan gabungkan hasil setelah anotasi."""
+"""Gabungkan keputusan manual dan laporkan status domain pada peruntukan beku."""
 import argparse
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 
+from audit_domain import CLEAR, IRISAN, PARTIAL, RISK, status_rows
 from siapkan_anotasi import (
-    AI_CODES, BLIND, FOLDER, LOCK, SEED, SIZES, by_id, candidates, load_key,
-    ordered_allocation, read_rows, write_rows,
+    AI_CODES, BLIND, DISCARD, FOLDER, LOCK, SEED, SIZES, STATUS,
+    by_id, domain, load_key, ordered_allocation, read_rows, write_rows,
 )
 
 OLD_NEGATIVES, PROMOTIONS = 117, 701
+MISSING_AI = 'tidak tersedia (label_ai asli tidak ditemukan)'
 
 
 def agreement(pairs):
-    if not pairs:
-        return None, None
     total = len(pairs)
     manual = Counter(m for m, _ in pairs)
     ai = Counter(a for _, a in pairs)
@@ -24,98 +23,124 @@ def agreement(pairs):
                           if expected < total ** 2 else None)
 
 
-def validate(indexed):
+def load_annotation():
     lock = by_id(read_rows(FOLDER / 'peruntukan_terkunci.csv', LOCK))
+    initial = by_id(read_rows(FOLDER / 'status_domain_awal.csv', STATUS))
     review = by_id(read_rows(FOLDER / 'anotasi_cepat.csv', BLIND))
-    if set(indexed) != set(lock) or set(indexed) != set(review):
-        raise ValueError('ID kandidat, manifest beku, dan anotasi berbeda')
-    stamps = {row['timestamp'] for row in lock.values()}
-    if len(stamps) != 1 or datetime.fromisoformat(next(iter(stamps))).utcoffset() is None:
-        raise ValueError('Timestamp manifest beku tidak sah')
-    for source, split in ordered_allocation(indexed):
-        identifier = source['id']
-        frozen, entry = lock[identifier], review[identifier]
-        if (frozen['seed'] != str(SEED) or frozen['peruntukan'] != split
-                or entry['peruntukan'] != split or frozen['domain'] != source['domain']
-                or any(entry[field] != source[field] for field in ('url', 'domain'))
-                or entry['cuplikan_teks'] != source['teks'][:500]):
-            raise ValueError(f'Metadata kandidat atau peruntukan berubah: {identifier}')
-        decision = entry['keputusan_manual'].strip()
-        if decision not in {'', 'N', 'P', 'R'} or (not decision and split == 'uji_baru'):
-            raise ValueError(f'Keputusan manual tidak sah atau uji_baru kosong: {identifier}')
-        entry['keputusan_manual'] = decision
-    test = {r['domain'] for r in review.values() if r['peruntukan'] == 'uji_baru'}
-    train = {r['domain'] for r in review.values() if r['peruntukan'] != 'uji_baru'}
-    assert len(test) == SIZES['uji_baru'] and not test & train
-    return review
+    if len(lock) != sum(SIZES.values()) or set(lock) != set(initial):
+        raise ValueError('Cakupan manifest atau audit awal berubah')
+    original_exclusions = {i for i, row in initial.items() if row['status'] == IRISAN}
+    if set(review) != set(lock) - original_exclusions:
+        raise ValueError('Cakupan lembar anotasi berbeda dari alokasi yang bisa ditelaah')
+    allocation = ordered_allocation(lock)
+    for frozen, split in allocation:
+        identifier, site = frozen['id'], frozen['domain']
+        same_domain = initial[identifier]['domain'] == site == domain(site)
+        if (not same_domain or frozen['seed'] != str(SEED) or frozen['peruntukan'] != split
+                or initial[identifier]['peruntukan'] != split):
+            raise ValueError(f'Alokasi beku tidak cocok untuk {identifier}')
+        if identifier in review:
+            row = review[identifier]
+            if row['peruntukan'] != split or row['domain'] != site or domain(row['url']) != site:
+                raise ValueError(f'Metadata anotasi tidak cocok untuk {identifier}')
+    return lock, initial, review, allocation
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kandidat', type=Path, required=True)
-    parser.add_argument('--riwayat', type=Path, required=True)
+    parser.add_argument('--riwayat-lengkap', type=Path,
+                        help='Opsional. Inventaris yang sudah mencakup seluruh dataset, manifest dan panel.')
     args = parser.parse_args()
     try:
-        indexed = candidates(args.kandidat, args.riwayat)
-        review = validate(indexed)
-        key = load_key(FOLDER / 'kunci_label_ai.csv', indexed)
+        lock, initial, review, allocation = load_annotation()
+        latest, checked = status_rows(lock, allocation, FOLDER / 'domain_lama_tambahan.txt',
+                                      args.riwayat_lengkap)
+        for row in latest:
+            prior = initial[row['id']]
+            if prior['status'] == IRISAN:
+                row['status'] = IRISAN
+                row['sumber_irisan'] = ' | '.join(sorted(set(filter(None,
+                    (prior['sumber_irisan'] + ' | ' + row['sumber_irisan']).split(' | ')))))
+        key_path = FOLDER / 'kunci_label_ai.csv'
+        key = load_key(key_path, lock) if key_path.exists() else {}
         accepted, discarded, differences, pairs = [], [], [], []
         counts = {split: Counter() for split in SIZES}
-        for identifier, row in review.items():
-            split, decision = row['peruntukan'], row['keputusan_manual']
+        statuses = Counter()
+        status_by_id = {row['id']: row['status'] for row in latest}
+        for row in latest:
+            identifier, split, site = row['id'], row['peruntukan'], row['domain']
+            if split == 'uji_baru':
+                statuses[row['status']] += 1
+            if row['status'] == IRISAN:
+                counts[split][IRISAN] += 1
+                discarded.append(dict(id=identifier, domain=site, alasan=IRISAN))
+                continue
+            entry = review[identifier]
+            decision = entry['keputusan_manual'].strip()
+            if decision not in {'', 'N', 'P', 'R'} or (not decision and split == 'uji_baru'):
+                raise ValueError(f'Keputusan tidak sah atau uji_baru belum diisi: {identifier}')
             counts[split][decision] += 1
             if decision == 'N':
-                accepted.append({**{k: row[k] for k in ('id', 'url', 'domain', 'peruntukan')},
-                                 'sumber_label': 'manual'})
-            elif decision in ('P', 'R'):
-                discarded.append(dict(id=identifier, domain=row['domain'],
+                accepted.append(dict(id=identifier, url=entry['url'], domain=site,
+                                     peruntukan=split, sumber_label='manual'))
+            elif decision in {'P', 'R'}:
+                discarded.append(dict(id=identifier, domain=site,
                                       alasan={'P': 'promosi', 'R': 'ragu'}[decision]))
-            ai = AI_CODES.get(key[identifier]['label_ai'].strip().casefold())
-            if split == 'audit_train' and decision and ai is not None:
+            ai = AI_CODES.get(key.get(identifier, {}).get('label_ai', '').strip().casefold())
+            if split == 'audit_train' and decision and ai:
                 pairs.append((decision, ai))
                 if decision != ai:
-                    differences.append(dict(id=identifier, domain=row['domain'],
+                    differences.append(dict(id=identifier, domain=site,
                                             keputusan_manual=decision, label_ai=ai))
 
-        agree, kappa = agreement(pairs)
-        percent = f'{agree:.2%}' if agree is not None else 'belum tersedia'
-        coeff = f'{kappa:.4f}' if kappa is not None else 'tidak terdefinisi'
+        agree, kappa = agreement(pairs) if pairs else (None, None)
+        percent = f'{agree:.2%}' if agree is not None else MISSING_AI
+        coeff = f'{kappa:.4f}' if kappa is not None else ('tidak terdefinisi' if pairs else MISSING_AI)
         shortage = SIZES['uji_baru'] - counts['uji_baru']['N']
-        all_actual = OLD_NEGATIVES + len(accepted)
-        fit_new = sum(r['peruntukan'] != 'uji_baru' for r in accepted)
+        options = [r['id'] + ' (' + r['domain'] + ')' for r in accepted
+                   if r['peruntukan'] == 'train' and status_by_id[r['id']] == CLEAR]
+        train = {r['domain'] for r in accepted if r['peruntukan'] != 'uji_baru'}
+        test = {r['domain'] for r in accepted if r['peruntukan'] == 'uji_baru'}
+        assert len(train | test) == len(accepted) and not train & test
+        assert all(status_by_id[r['id']] != IRISAN for r in accepted)
+        maximum = len(lock) - sum(n[IRISAN] for n in counts.values())
+        ratio = lambda new: f'{OLD_NEGATIVES + new}/{PROMOTIONS} = {(OLD_NEGATIVES + new) / PROMOTIONS:.2%}'
         report = [
             '# Laporan anotasi', '',
-            '| Peruntukan | Domain unik awal | N (lolos) | P | R | Belum diisi |',
-            '| --- | ---: | ---: | ---: | ---: | ---: |',
-            *(f"| {split} | {SIZES[split]} | {n['N']} | {n['P']} | {n['R']} | {n['']} |"
+            '| Peruntukan | Domain unik awal | N | P | R | Irisan | Belum diisi |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+            *(f"| {split} | {SIZES[split]} | {n['N']} | {n['P']} | {n['R']} | {n[IRISAN]} | {n['']} |"
               for split, n in counts.items()),
             '',
-            f'Total domain unik 170. Lolos {len(accepted)} dari {len(accepted)} domain unik. '
-            f'Dibuang {len(discarded)}. Belum diisi {sum(n[""] for n in counts.values())}.',
-            f'Audit train memakai {len(pairs)}/35 pasangan dengan keputusan manual dan label AI asli. Persetujuan {percent}. '
-            f"Cohen's kappa {coeff}. Perbedaan {len(differences)} tercatat di `beda_audit.csv`.",
+            f'Total lolos {len(accepted)} domain unik. Dibuang {len(discarded)}.',
+            f'Cakupan Git: {checked} berkas historis terbaca.',
+            'Status domain uji: ' + ', '.join(f'{status} {statuses[status]}'
+                                              for status in (CLEAR, IRISAN, PARTIAL)) + '.',
+            RISK if not args.riwayat_lengkap else 'Cakupan lengkap bergantung pada inventaris yang diberikan.',
+            f'Audit train memakai {len(pairs)}/35 pasangan. Kecocokan: {percent}. Kappa: {coeff}.',
             '',
-            f'- Skenario semua lolos pada seluruh peruntukan {(OLD_NEGATIVES + len(indexed))}/{PROMOTIONS}'
-            f' = {(OLD_NEGATIVES + len(indexed)) / PROMOTIONS:.2%}.',
-            f'- Aktual seluruh peruntukan {all_actual}/{PROMOTIONS} = {all_actual / PROMOTIONS:.2%}.',
-            f'- Aktual bagian latih saja {OLD_NEGATIVES + fit_new}/{PROMOTIONS}'
-            f' = {(OLD_NEGATIVES + fit_new) / PROMOTIONS:.2%}.',
-            f'- Maksimum bagian latih saja berdasarkan peruntukan beku '
-            f'{OLD_NEGATIVES + len(indexed) - SIZES["uji_baru"]}/{PROMOTIONS}'
-            f' = {(OLD_NEGATIVES + len(indexed) - SIZES["uji_baru"]) / PROMOTIONS:.2%}.',
+            f'- Skenario semua kandidat tanpa irisan lolos: {ratio(maximum)}.',
+            f'- Aktual seluruh peruntukan: {ratio(len(accepted))}.',
+            f'- Aktual sisi latih: {ratio(len(train))}.',
         ]
         if shortage:
-            report.extend(('', f'Uji baru kurang {shortage} artikel nonpromosi dari kuota 25. '
-                            'Bagaimana kamu ingin menangani kekurangan ini?'))
+            report.extend(('', f'Uji baru kurang {shortage} nonpromosi dari kuota 25.',
+                           'Usulan dari train yang berlabel N dan bebas terverifikasi: '
+                           + (', '.join(options[:shortage]) if options else 'belum tersedia')
+                           + '. Usulan memerlukan keputusan pemilik proyek.'))
+
         outputs = {
             'nonpromosi_final.csv': (('id', 'url', 'domain', 'peruntukan', 'sumber_label'), accepted),
-            'dibuang.csv': (('id', 'domain', 'alasan'), discarded),
             'beda_audit.csv': (('id', 'domain', 'keputusan_manual', 'label_ai'), differences),
+            'status_domain_final.csv': (STATUS, latest),
         }
-        if any((FOLDER / name).exists() for name in (*outputs, 'laporan_anotasi.md')):
+        if any((FOLDER / name).exists() for name in (*outputs, 'laporan_anotasi.md', '.dibuang_baru.csv')):
             raise FileExistsError('Keluaran penggabungan sudah ada')
-        for file, (fields, rows) in outputs.items():
-            write_rows(FOLDER / file, fields, rows)
+        for name, (fields, rows) in outputs.items():
+            write_rows(FOLDER / name, fields, rows)
+        pending = FOLDER / '.dibuang_baru.csv'
+        write_rows(pending, DISCARD, discarded)
+        pending.replace(FOLDER / 'dibuang.csv')
         with (FOLDER / 'laporan_anotasi.md').open('x', encoding='utf-8') as file:
             file.write('\n'.join(report) + '\n')
         print('\n'.join(report))
