@@ -1,0 +1,51 @@
+{
+  "experiment": "V8_tambah_negatif",
+  "seed": 42,
+  "split_sha256": "6c304af765e80051b6c9200a98944a1c6e3988a5ea86d08efaac77e3dc7badd8",
+  "vectorizer": {
+    "class": "TfidfVectorizer",
+    "analyzer": "char_wb",
+    "ngram_range": [
+      2,
+      5
+    ],
+    "min_df": 3,
+    "max_features": 30000,
+    "sublinear_tf": true,
+    "dtype": "float32"
+  },
+  "classifier": {
+    "class": "SGDClassifier",
+    "loss": "log_loss",
+    "alpha": 0.001,
+    "max_iter": 2000,
+    "tol": 0.0001,
+    "random_state": 42
+  },
+  "decision_threshold": 0,
+  "training_weights": {
+    "v6_ai_anchor": 1,
+    "v6_weak_positive": 0.2,
+    "new_negative_candidates": 0.5,
+    "normalization": "divide by sqrt(group size), normalize each class mass, then rescale by n_samples/sum(weights)"
+  },
+  "candidate_split": {
+    "method": "registrable-domain holdout",
+    "stress_panel_fraction_approx": 0.2,
+    "stress_panel_must_not_enter_training": true
+  },
+  "text": {
+    "max_chars": 3200,
+    "url_email_removed": true,
+    "lowercase_nfkc": true
+  },
+  "bootstrap": {
+    "n_resamples": 1000,
+    "confidence_level": 0.95
+  },
+  "notes": [
+    "Values transcribed from V8 experiment.py and ringkasan.md; verify by rerunning.",
+    "Do not use test set for vectorizer fitting, tuning, pseudo-labeling, or training.",
+    "V8 label recommendations for new pages were AI-assisted and were not human-adjudicated."
+  ]
+}

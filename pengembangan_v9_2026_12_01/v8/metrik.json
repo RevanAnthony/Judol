@@ -1,0 +1,85 @@
+{
+  "experiment": "V8_tambah_negatif",
+  "source": "pengembangan_v9_2026_12_01/v8/ringkasan.md and metrik.csv",
+  "status": "reported_prior_run_not_rerun_on_this_branch",
+  "counts": {
+    "raw_candidates": 100,
+    "accepted_unique_candidates": 68,
+    "train_new_candidates": 53,
+    "heldout_stress_candidates": 15,
+    "registrable_domains": 24,
+    "hard_negative": 13,
+    "general_negative": 55,
+    "v6_train_positive": 1246,
+    "v6_train_negative": 24,
+    "v8_train_positive": 1246,
+    "v8_train_negative": 77
+  },
+  "split_sha256": "6c304af765e80051b6c9200a98944a1c6e3988a5ea86d08efaac77e3dc7badd8",
+  "key_metrics": [
+    {
+      "model": "V6_replikasi",
+      "panel": "validasi_V6",
+      "n": 81,
+      "neg": 9,
+      "pos": 72,
+      "macro_f1": 0.9671399594
+    },
+    {
+      "model": "V8_tambah_negatif",
+      "panel": "validasi_V6",
+      "n": 81,
+      "neg": 9,
+      "pos": 72,
+      "macro_f1": 0.8613013699
+    },
+    {
+      "model": "V6_replikasi",
+      "panel": "uji_V6",
+      "n": 99,
+      "neg": 9,
+      "pos": 90,
+      "macro_f1": 0.8777777778,
+      "tn": 7,
+      "fp": 2,
+      "fn": 2,
+      "tp": 88
+    },
+    {
+      "model": "V8_tambah_negatif",
+      "panel": "uji_V6",
+      "n": 99,
+      "neg": 9,
+      "pos": 90,
+      "macro_f1": 0.9126727433,
+      "tn": 8,
+      "fp": 1,
+      "fn": 2,
+      "tp": 88
+    },
+    {
+      "model": "V6_replikasi",
+      "panel": "stress_negatif_baru",
+      "n": 15,
+      "neg": 15,
+      "pos": 0,
+      "correct_nonpromosi": 14
+    },
+    {
+      "model": "V8_tambah_negatif",
+      "panel": "stress_negatif_baru",
+      "n": 15,
+      "neg": 15,
+      "pos": 0,
+      "correct_nonpromosi": 15
+    }
+  ],
+  "limitations": [
+    "Test set V6 berisi hanya 9 nonpromosi dan 90 promosi.",
+    "Label acuan V6 dibantu AI, bukan adjudikasi manusia.",
+    "Macro-F1 validation turun pada V8.",
+    "Bootstrap confidence intervals overlap; peningkatan belum terbukti kuat.",
+    "Stress panel hanya kelas nonpromosi sehingga Macro-F1 dua kelas tidak terdefinisi.",
+    "Kandidat baru belum disahkan manusia."
+  ]
+}
