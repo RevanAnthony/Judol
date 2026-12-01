@@ -1,13 +1,16 @@
 """Render 20 diagram dari CSV yang dibekukan. Tidak memuat atau melatih model."""
 import argparse
+import csv
 import os
+import re
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 os.environ.setdefault('MPLCONFIGDIR', '/tmp/judol-mpl')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib import font_manager, patheffects
+from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
@@ -16,7 +19,13 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
 HERE=Path(__file__).resolve().parent
-P='#F28C28'; N='#0F5C3A'; Y='#F2C811'; R='#D9232E'; G='#6B7280'; INK='#20252A'; GRID='#E6E8EA'
+P = '#F26E21'
+N = '#0E6333'
+Y = '#F2D30F'
+R = '#EC1C24'
+G = '#6B7280'
+INK = '#191C1F'
+GRID = '#E5E7E9'
 NAMES=('crisp_etl','crawl_v11','crawl_kandidat','alokasi_domain','proporsi_kelas',
        'pertumbuhan_nonpromosi','target_rasio','halaman_per_domain','distribusi_domain',
        'panjang_teks','koefisien_karakter','sumber_nonpromosi','salah_klasifikasi',
@@ -33,7 +42,9 @@ def percent(x,d=0):
 
 
 def figure(height=3.7, **kwargs):
-    return plt.subplots(figsize=(6.3,height), layout='constrained', **kwargs)
+    fig, ax = plt.subplots(figsize=(6.3, height), layout='constrained', **kwargs)
+    fig.get_layout_engine().set(w_pad=.10, h_pad=.09, wspace=.09, hspace=.10)
+    return fig, ax
 
 
 def axis(ax, x=None, y=None, grid='x'):
@@ -41,14 +52,16 @@ def axis(ax, x=None, y=None, grid='x'):
     for key in ('bottom','left'):
         ax.spines[key].set_color(GRID)
     ax.tick_params(length=3,color=G)
-    if x: ax.set_xlabel(x)
-    if y: ax.set_ylabel(y)
+    if x:
+        ax.set_xlabel(x, labelpad=6)
+    if y:
+        ax.set_ylabel(y, labelpad=7)
     ax.grid(axis=grid,color=GRID,linewidth=.65)
     ax.set_axisbelow(True)
 
 
 def mark_num(ax, x, y, number, **kw):
-    ax.text(x,y,number,fontsize=8.5,**kw)
+    ax.text(x,y,number,fontsize=8.5,fontweight='bold',**kw)
 
 
 def inside(ax, x, y, text, dark=False):
@@ -60,7 +73,7 @@ def box(ax,xy, size, a,b='',edge=N):
     x,y=xy; w,h=size
     ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.018,rounding_size=.08',
                                 edgecolor=edge,facecolor='white',linewidth=1.2))
-    ax.text(x+w/2,y+h*(.64 if b else .5),a,ha='center',va='center',fontweight=600,fontsize=10)
+    ax.text(x+w/2,y+h*(.64 if b else .5),a,ha='center',va='center',fontweight='bold',fontsize=10)
     if b: ax.text(x+w/2,y+h*.30,b,ha='center',va='center',fontsize=8.5)
 
 
@@ -123,9 +136,10 @@ def gambar_05(d):
         n,p=r.nonpromosi,r.promosi
         wedges,_=a.pie([n,p],colors=[N,P],startangle=90,wedgeprops=dict(width=.33,edgecolor='white'))
         wedges[1].set_hatch('///');wedges[1].set_edgecolor(INK);wedges[1].set_linewidth(.35)
-        a.text(0,.12,percent(n/(n+p),2),ha='center',va='center',fontsize=14,fontweight=600)
+        a.text(0,.12,percent(n/(n+p),2),ha='center',va='center',fontsize=15,fontweight='bold')
         a.text(0,-.11,'nonpromosi',ha='center',va='center',fontsize=9)
-        a.text(0,-1.12,r.cakupan+'\n'+f'{idn(n)} nonpromosi · {idn(p)} promosi',ha='center',va='top',fontsize=9)
+        a.text(0,-1.14,r.cakupan,ha='center',va='top',fontsize=9,fontweight='bold')
+        a.text(0,-1.32,f'{idn(n)} nonpromosi · {idn(p)} promosi',ha='center',va='top',fontsize=8.5)
         a.set_ylim(-1.52,1.05)
     return f
 
@@ -254,9 +268,13 @@ def gambar_15(d):
             error=i!=j and m[i,j]>0
             color=R if error else (N if i==j==0 else P if i==j==1 else GRID)
             a.add_patch(plt.Rectangle((j,i),1,1,facecolor=color,edgecolor='white',linewidth=3,
-                                      hatch='///' if error else None))
-            a.text(j+.5,i+.5,f'{m[i,j]}\n'+[['TN','FP'],['FN','TP']][i][j],
-                   fontsize=13,ha='center',va='center',color='white' if error or i==j==0 else INK)
+                                      hatch='/' if error else None))
+            ink='white' if error or i==j==0 else INK
+            backing=dict(facecolor=color, edgecolor='none', pad=2) if error else None
+            a.text(j+.5,i+.43,idn(m[i,j]),fontsize=22,fontweight='bold',ha='center',va='center',
+                   color=ink,bbox=backing)
+            a.text(j+.5,i+.68,[['TN','FP'],['FN','TP']][i][j],fontsize=9,ha='center',va='center',
+                   color=ink,bbox=backing)
     a.set(xlim=(0,2),ylim=(2,0),xticks=[.5,1.5],yticks=[.5,1.5],xticklabels=labels,yticklabels=labels,
           xlabel='Prediksi',ylabel='Acuan manual')
     a.set_aspect('equal');a.tick_params(length=0)
@@ -295,7 +313,7 @@ def gambar_17(d):
     b.add_patch(FancyBboxPatch((.04,.18),.91,.66,transform=b.transAxes,boxstyle='round,pad=.02',
                               facecolor='#F7F8F9',edgecolor=GRID))
     b.text(.5,.66,'Kontrol V9',ha='center',transform=b.transAxes,fontsize=9,fontweight=600)
-    b.text(.5,.53,idn(v,3),ha='center',transform=b.transAxes,fontsize=15,fontweight=600)
+    b.text(.5,.53,idn(v,3),ha='center',transform=b.transAxes,fontsize=15,fontweight='bold')
     b.text(.5,.35,'Model dan data berbeda,\ntidak sebanding langsung',ha='center',
            transform=b.transAxes,fontsize=8.5,fontstyle='italic')
     return f
@@ -354,22 +372,78 @@ def gallery(images,output,font):
             pic=orig.convert('RGB'); pic.thumbnail((422,267),Image.Resampling.LANCZOS)
             canvas.paste(pic,(x+(450-pic.width)//2,y+32+(267-pic.height)//2))
         draw.text((x+17,y+4),f'{i+1:02d}',font=textfont,fill=INK)
+        draw.line((x+54,y+19,x+429,y+19),fill=GRID,width=1)
         draw.rectangle((x+4,y+3,x+446,y+309),outline=GRID,width=1)
     canvas.save(output/'galeri.png',dpi=(300,300))
+
+
+
+def report_preview(images, output, fonts, available):
+    """Susun dua gambar per halaman A4 dengan caption di luar grafik."""
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.pdfgen import canvas
+    from reportlab.platypus import Paragraph
+
+    if available:
+        for kind in ('Regular','Bold','Italic'):
+            pdfmetrics.registerFont(TTFont(f'Titillium-{kind}', str(fonts/f'TitilliumWeb-{kind}.ttf')))
+        regular,bold,italic='Titillium-Regular','Titillium-Bold','Titillium-Italic'
+        pdfmetrics.registerFontFamily(regular, normal=regular, bold=bold, italic=italic)
+    else:
+        regular,bold='Helvetica','Helvetica-Bold'
+    with (HERE/'captions.csv').open(encoding='utf-8',newline='') as file:
+        captions=list(csv.DictReader(file))
+
+    width,height=A4
+    image_width=6.3*72
+    side=(width-image_width)/2
+    output_file=output/'pratinjau_laporan.pdf'
+    pdf=canvas.Canvas(str(output_file),pagesize=A4,invariant=1,initialFontName=regular)
+    pdf.setTitle('Pratinjau diagram laporan klasifikasi')
+    style=ParagraphStyle('Caption',fontName=regular,fontSize=10,leading=14,
+                         alignment=TA_CENTER,textColor=colors.HexColor(INK))
+    for index in range(0,len(images),2):
+        pdf.setFillColor(colors.HexColor(INK))
+        pdf.setFont(bold,12)
+        pdf.drawString(side,height-47,'Diagram klasifikasi promosi dan nonpromosi')
+        pdf.setStrokeColor(colors.HexColor(GRID))
+        pdf.line(side,height-57,width-side,height-57)
+        y=height-75
+        for img,meta in zip(images[index:index+2],captions[index:index+2],strict=True):
+            with Image.open(img) as view:
+                h=image_width*view.height/view.width
+            pdf.drawImage(str(img),side,y-h,width=image_width,height=h)
+            label, title=meta['caption'].split('. ',1)
+            title=re.sub(r'\*([^*]+)\*',r'<i>\1</i>',escape(title))
+            cap=Paragraph(f'<b>{escape(label)}.</b> {title}',style)
+            _,cap_height=cap.wrap(image_width,100)
+            cap.drawOn(pdf,side,y-h-4-cap_height)
+            y-=h+cap_height+38
+        pdf.setFont(regular,9)
+        pdf.setFillColor(colors.HexColor(G))
+        pdf.drawCentredString(width/2,35,str(index//2+1))
+        pdf.showPage()
+    pdf.save()
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tampilkan_domain',action='store_true')
+    p.add_argument('--pratinjau_pdf',action='store_true')
     args=p.parse_args()
     fonts=HERE/'fonts'
-    available=all((fonts/f'TitilliumWeb-{k}.ttf').is_file() for k in ('Regular','SemiBold','Italic'))
+    available=all((fonts/f'TitilliumWeb-{k}.ttf').is_file() for k in ('Regular','SemiBold','Bold','Italic'))
     if available:
-        for kind in ('Regular','SemiBold','Italic'):font_manager.fontManager.addfont(fonts/f'TitilliumWeb-{kind}.ttf')
+        for kind in ('Regular','SemiBold','Bold','Italic'):font_manager.fontManager.addfont(fonts/f'TitilliumWeb-{kind}.ttf')
     else:
         print('PERINGATAN: Titillium Web tidak lengkap. Menggunakan DejaVu Sans.')
     plt.rcParams.update({'font.family':'Titillium Web' if available else 'DejaVu Sans',
-                         'font.size':9,'axes.labelsize':10,'xtick.labelsize':9,'ytick.labelsize':9,
+                         'font.size':9,'axes.labelsize':10,'axes.labelweight':'semibold','xtick.labelsize':9,'ytick.labelsize':9,
                          'legend.fontsize':8.5,'text.color':INK,'axes.labelcolor':INK,
                          'xtick.color':INK,'ytick.color':INK,'axes.facecolor':'white',
                          'figure.facecolor':'white','savefig.facecolor':'white','svg.fonttype':'path',
@@ -392,7 +466,9 @@ def main():
         fig.savefig(svg,metadata={'Date':None})
         svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
         plt.close(fig);paths.append(target.with_suffix('.png'))
-    gallery(paths,out,fonts/'TitilliumWeb-SemiBold.ttf')
+    gallery(paths,out,fonts/'TitilliumWeb-Bold.ttf')
+    if args.pratinjau_pdf:
+        report_preview(paths,out,fonts,available)
 
 
 if __name__=='__main__':

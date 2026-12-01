@@ -29,10 +29,10 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 38.02024 213.43976
-L 450.59976 213.43976
-L 450.59976 3.00024
-L 38.02024 3.00024
+    <path d="M 45.049687 208.130312
+L 446.4 208.130312
+L 446.4 6.48
+L 45.049687 6.48
 z
 " style="fill: #ffffff"/>
    </g>
@@ -45,12 +45,12 @@ L 0 3
 " style="stroke: #6b7280; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m604510708f" x="73.304396" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="79.373512" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 1 -->
-      <g style="fill: #20252a" transform="translate(70.784396 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(76.853512 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-31" d="M 2490 4224
 L 2490 0
@@ -70,12 +70,12 @@ z
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m604510708f" x="130.306264" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="134.823956" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- 2 -->
-      <g style="fill: #20252a" transform="translate(127.786264 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(132.303956 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-32" d="M 3142 0
 L 442 0
@@ -107,12 +107,12 @@ z
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m604510708f" x="187.308132" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="190.2744" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- 3 -->
-      <g style="fill: #20252a" transform="translate(184.788132 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(187.7544 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-33" d="M 461 4115
 Q 1062 4294 1750 4294
@@ -153,12 +153,12 @@ z
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m604510708f" x="244.31" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="245.724844" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
       <!-- 4 -->
-      <g style="fill: #20252a" transform="translate(241.79 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(243.204844 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-34" d="M 2304 0
 L 2304 826
@@ -186,12 +186,12 @@ z
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#m604510708f" x="301.311868" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="301.175288" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 5 -->
-      <g style="fill: #20252a" transform="translate(298.791868 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(298.655288 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-35" d="M 3053 4224
 L 3053 3776
@@ -225,12 +225,12 @@ z
     <g id="xtick_6">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m604510708f" x="358.313736" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="356.625731" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
       <!-- 6 -->
-      <g style="fill: #20252a" transform="translate(355.793736 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(354.105731 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-36" d="M 3085 3776
 Q 2509 3853 1965 3853
@@ -269,12 +269,12 @@ z
     <g id="xtick_7">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#m604510708f" x="415.315604" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m604510708f" x="412.076175" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
       <!-- 7 -->
-      <g style="fill: #20252a" transform="translate(412.795604 226.401479) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(409.556175 221.092031) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-37" d="M 493 3776
 L 493 4224
@@ -294,262 +294,249 @@ z
     </g>
     <g id="text_8">
      <!-- Halaman per domain -->
-     <g style="fill: #20252a" transform="translate(200.561562 239.579447) scale(0.1 -0.1)">
+     <g style="fill: #191c1f" transform="translate(201.31625 236.17) scale(0.1 -0.1)">
       <defs>
-       <path id="TitilliumWeb-Regular-48" d="M 3290 0
-L 3290 2003
-L 1037 2003
-L 1037 0
-L 544 0
-L 544 4429
-L 1037 4429
-L 1037 2445
-L 3290 2445
-L 3290 4429
-L 3776 4429
-L 3776 0
-L 3290 0
+       <path id="TitilliumWeb-SemiBold-48" d="M 3110 0
+L 3110 1894
+L 1216 1894
+L 1216 0
+L 506 0
+L 506 4384
+L 1216 4384
+L 1216 2515
+L 3110 2515
+L 3110 4384
+L 3827 4384
+L 3827 0
+L 3110 0
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-61" d="M 2720 2234
-L 2720 595
-Q 2739 358 3091 314
-L 3072 -64
-Q 2566 -64 2310 192
-Q 1734 -64 1158 -64
-Q 717 -64 486 185
-Q 256 435 256 902
-Q 256 1370 493 1590
-Q 730 1811 1235 1862
-L 2240 1958
-L 2240 2234
-Q 2240 2560 2099 2701
-Q 1958 2842 1715 2842
-Q 1203 2842 653 2778
-L 454 2758
-L 435 3123
-Q 1139 3264 1683 3264
-Q 2227 3264 2473 3014
-Q 2720 2765 2720 2234
+       <path id="TitilliumWeb-SemiBold-61" d="M 2790 2214
+L 2790 755
+Q 2797 614 2864 547
+Q 2931 480 3072 461
+L 3053 -70
+Q 2502 -70 2202 166
+Q 1690 -70 1171 -70
+Q 218 -70 218 947
+Q 218 1434 477 1651
+Q 736 1869 1274 1914
+L 2099 1984
+L 2099 2214
+Q 2099 2470 1987 2572
+Q 1875 2675 1658 2675
+Q 1248 2675 634 2624
+L 429 2611
+L 403 3104
+Q 1101 3270 1686 3270
+Q 2272 3270 2531 3017
+Q 2790 2765 2790 2214
 z
-M 749 928
-Q 749 339 1235 339
-Q 1670 339 2093 486
-L 2240 538
-L 2240 1594
-L 1293 1504
-Q 1005 1478 877 1337
-Q 749 1197 749 928
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-6c" d="M 499 0
-L 499 4595
-L 979 4595
-L 979 0
-L 499 0
+M 1357 1421
+Q 915 1382 915 940
+Q 915 499 1306 499
+Q 1626 499 1984 602
+L 2099 640
+L 2099 1491
+L 1357 1421
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-6d" d="M 941 0
-L 461 0
-L 461 3200
-L 934 3200
-L 934 2976
-Q 1414 3264 1869 3264
-Q 2464 3264 2701 2938
-Q 2912 3066 3248 3165
-Q 3584 3264 3840 3264
-Q 4480 3264 4701 2921
-Q 4922 2579 4922 1690
-L 4922 0
-L 4442 0
-L 4442 1677
-Q 4442 2342 4314 2588
-Q 4186 2835 3770 2835
-Q 3558 2835 3334 2774
-Q 3110 2714 2989 2656
-L 2867 2598
-Q 2950 2387 2950 1664
-L 2950 0
-L 2470 0
-L 2470 1651
-Q 2470 2342 2345 2588
-Q 2221 2835 1798 2835
-Q 1594 2835 1379 2774
-Q 1165 2714 1050 2656
-L 941 2598
-L 941 0
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-6e" d="M 941 0
-L 461 0
-L 461 3200
-L 934 3200
-L 934 2976
-Q 1453 3264 1926 3264
-Q 2566 3264 2787 2918
-Q 3008 2573 3008 1690
-L 3008 0
-L 2534 0
-L 2534 1677
-Q 2534 2342 2403 2588
-Q 2272 2835 1843 2835
-Q 1638 2835 1411 2774
-Q 1184 2714 1062 2656
-L 941 2598
-L 941 0
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-20" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-70" d="M 461 -1421
-L 461 3200
-L 934 3200
-L 934 2970
-Q 1421 3264 1894 3264
-Q 2502 3264 2777 2877
-Q 3053 2490 3053 1600
-Q 3053 710 2729 323
-Q 2406 -64 1658 -64
-Q 1267 -64 941 6
-L 941 -1421
-L 461 -1421
-z
-M 1824 2835
-Q 1632 2835 1411 2771
-Q 1190 2707 1062 2643
-L 941 2579
-L 941 422
-Q 1395 352 1632 352
-Q 2150 352 2358 646
-Q 2566 941 2566 1606
-Q 2566 2272 2377 2553
-Q 2189 2835 1824 2835
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-65" d="M 2637 397
-L 2822 416
-L 2835 38
-Q 2106 -64 1587 -64
-Q 896 -64 608 336
-Q 320 736 320 1581
-Q 320 3264 1658 3264
-Q 2304 3264 2624 2902
-Q 2944 2541 2944 1766
-L 2918 1402
-L 806 1402
-Q 806 870 998 614
-Q 1190 358 1667 358
-Q 2144 358 2637 397
-z
-M 2464 1786
-Q 2464 2374 2275 2617
-Q 2086 2861 1660 2861
-Q 1235 2861 1020 2605
-Q 806 2349 800 1786
-L 2464 1786
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-72" d="M 461 0
-L 461 3200
-L 934 3200
-L 934 2765
-Q 1491 3149 2106 3270
-L 2106 2784
-Q 1837 2733 1545 2624
-Q 1254 2515 1101 2432
-L 941 2349
-L 941 0
+       <path id="TitilliumWeb-SemiBold-6c" d="M 461 0
+L 461 4531
+L 1158 4531
+L 1158 0
 L 461 0
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-64" d="M 2918 4595
-L 2918 0
-L 2445 0
-L 2445 218
-Q 1952 -64 1472 -64
-Q 1216 -64 1024 0
-Q 832 64 666 230
-Q 320 576 320 1507
-Q 320 2438 630 2851
-Q 941 3264 1658 3264
-Q 2029 3264 2445 3181
-L 2445 4595
-L 2918 4595
-z
-M 1037 576
-Q 1139 454 1254 409
-Q 1370 365 1552 365
-Q 1734 365 1961 425
-Q 2189 486 2317 544
-L 2445 602
-L 2445 2771
-Q 2035 2848 1683 2848
-Q 1197 2848 1005 2537
-Q 813 2227 813 1574
-Q 813 832 1037 576
-z
-" transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-6f" d="M 320 1606
-Q 320 2483 633 2873
-Q 947 3264 1692 3264
-Q 2438 3264 2748 2873
-Q 3059 2483 3059 1606
-Q 3059 730 2764 333
-Q 2470 -64 1689 -64
-Q 909 -64 614 333
-Q 320 730 320 1606
-z
-M 813 1616
-Q 813 915 982 633
-Q 1152 352 1693 352
-Q 2234 352 2400 630
-Q 2566 909 2566 1613
-Q 2566 2317 2380 2582
-Q 2195 2848 1692 2848
-Q 1190 2848 1001 2582
-Q 813 2317 813 1616
+       <path id="TitilliumWeb-SemiBold-6d" d="M 1120 0
+L 422 0
+L 422 3200
+L 1114 3200
+L 1114 3002
+Q 1568 3270 1946 3270
+Q 2502 3270 2758 2957
+Q 3341 3270 3917 3270
+Q 4493 3270 4729 2915
+Q 4966 2560 4966 1715
+L 4966 0
+L 4275 0
+L 4275 1696
+Q 4275 2214 4169 2432
+Q 4064 2650 3731 2650
+Q 3443 2650 3110 2522
+L 3002 2477
+Q 3053 2349 3053 1658
+L 3053 0
+L 2362 0
+L 2362 1645
+Q 2362 2214 2259 2432
+Q 2157 2650 1811 2650
+Q 1491 2650 1216 2522
+L 1120 2483
+L 1120 0
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-69" d="M 461 0
-L 461 3200
-L 941 3200
-L 941 0
-L 461 0
+       <path id="TitilliumWeb-SemiBold-6e" d="M 1120 0
+L 422 0
+L 422 3200
+L 1114 3200
+L 1114 3002
+Q 1581 3270 1997 3270
+Q 2637 3270 2870 2908
+Q 3104 2547 3104 1715
+L 3104 0
+L 2413 0
+L 2413 1696
+Q 2413 2214 2301 2432
+Q 2189 2650 1843 2650
+Q 1517 2650 1216 2522
+L 1120 2483
+L 1120 0
 z
-M 461 3923
-L 461 4480
-L 941 4480
-L 941 3923
-L 461 3923
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-20" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-70" d="M 422 -1376
+L 422 3200
+L 1114 3200
+L 1114 3002
+Q 1555 3270 1939 3270
+Q 2573 3270 2867 2883
+Q 3162 2496 3162 1584
+Q 3162 672 2826 301
+Q 2490 -70 1728 -70
+Q 1466 -70 1120 -13
+L 1120 -1376
+L 422 -1376
+z
+M 1818 2650
+Q 1517 2650 1216 2515
+L 1120 2470
+L 1120 582
+Q 1376 531 1683 531
+Q 2118 531 2284 780
+Q 2451 1030 2451 1632
+Q 2451 2650 1818 2650
+z
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-65" d="M 2701 576
+L 2880 595
+L 2893 77
+Q 2163 -70 1600 -70
+Q 890 -70 579 320
+Q 269 710 269 1568
+Q 269 3270 1658 3270
+Q 3002 3270 3002 1805
+L 2957 1306
+L 973 1306
+Q 979 909 1145 723
+Q 1312 538 1766 538
+Q 2221 538 2701 576
+z
+M 2317 1843
+Q 2317 2317 2166 2505
+Q 2016 2694 1657 2694
+Q 1299 2694 1136 2496
+Q 973 2298 966 1843
+L 2317 1843
+z
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-72" d="M 422 0
+L 422 3200
+L 1114 3200
+L 1114 2816
+Q 1658 3168 2202 3270
+L 2202 2573
+Q 1651 2464 1261 2291
+L 1120 2234
+L 1120 0
+L 422 0
+z
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-64" d="M 3034 4531
+L 3034 0
+L 2342 0
+L 2342 166
+Q 1875 -70 1485 -70
+Q 858 -70 566 307
+Q 275 685 275 1574
+Q 275 2464 598 2867
+Q 922 3270 1606 3270
+Q 1837 3270 2336 3187
+L 2336 4531
+L 3034 4531
+z
+M 2227 666
+L 2336 710
+L 2336 2605
+Q 1952 2669 1626 2669
+Q 979 2669 979 1594
+Q 979 1005 1129 777
+Q 1280 550 1606 550
+Q 1933 550 2227 666
+z
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-6f" d="M 598 2854
+Q 928 3270 1696 3270
+Q 2464 3270 2793 2854
+Q 3123 2438 3123 1606
+Q 3123 774 2803 352
+Q 2483 -70 1696 -70
+Q 909 -70 589 352
+Q 269 774 269 1606
+Q 269 2438 598 2854
+z
+M 1120 774
+Q 1267 518 1696 518
+Q 2125 518 2272 774
+Q 2419 1030 2419 1612
+Q 2419 2195 2262 2438
+Q 2106 2682 1696 2682
+Q 1286 2682 1129 2438
+Q 973 2195 973 1612
+Q 973 1030 1120 774
+z
+" transform="scale(0.015625)"/>
+       <path id="TitilliumWeb-SemiBold-69" d="M 422 0
+L 422 3200
+L 1120 3200
+L 1120 0
+L 422 0
+z
+M 422 3744
+L 422 4480
+L 1120 4480
+L 1120 3744
+L 422 3744
 z
 " transform="scale(0.015625)"/>
       </defs>
-      <use xlink:href="#TitilliumWeb-Regular-48"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(67.499985 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6c" transform="translate(117.599976 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(140.699966 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6d" transform="translate(190.799957 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(274.399948 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6e" transform="translate(324.499939 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-20" transform="translate(378.199936 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-70" transform="translate(400.199921 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-65" transform="translate(452.899918 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-72" transform="translate(503.399902 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-20" transform="translate(537.999893 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-64" transform="translate(559.999878 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6f" transform="translate(612.899872 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6d" transform="translate(665.69986 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(749.29985 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-69" transform="translate(799.399841 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6e" transform="translate(821.299835 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-48"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(67.599991 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6c" transform="translate(118.299988 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(143.599976 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6d" transform="translate(194.299973 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(278.09996 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6e" transform="translate(328.799957 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-20" transform="translate(383.399948 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-70" transform="translate(405.399933 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-65" transform="translate(459.09993 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-72" transform="translate(509.899918 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-20" transform="translate(545.999908 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-64" transform="translate(567.999893 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6f" transform="translate(621.999878 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6d" transform="translate(674.999863 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(758.79985 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-69" transform="translate(809.499847 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6e" transform="translate(833.599838 0)"/>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_8">
-      <path d="M 38.02024 213.43976
-L 450.59976 213.43976
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 208.130312
+L 446.4 208.130312
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_9">
       <defs>
@@ -558,12 +545,12 @@ L -3 0
 " style="stroke: #6b7280; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="213.43976" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="208.130312" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
       <!-- 0 -->
-      <g style="fill: #20252a" transform="translate(26.48024 216.670619) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(33.509687 211.361172) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-30" d="M 1786 4294
 Q 2310 4294 2637 4096
@@ -593,18 +580,18 @@ z
     </g>
     <g id="ytick_2">
      <g id="line2d_10">
-      <path d="M 38.02024 188.321651
-L 450.59976 188.321651
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 184.061285
+L 446.4 184.061285
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_11">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="188.321651" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="184.061285" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
       <!-- 20 -->
-      <g style="fill: #20252a" transform="translate(21.44024 191.55251) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(28.469687 187.292144) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-32"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(55.999985 0)"/>
       </g>
@@ -612,18 +599,18 @@ L 450.59976 188.321651
     </g>
     <g id="ytick_3">
      <g id="line2d_12">
-      <path d="M 38.02024 163.203541
-L 450.59976 163.203541
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 159.992257
+L 446.4 159.992257
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_13">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="163.203541" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="159.992257" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
       <!-- 40 -->
-      <g style="fill: #20252a" transform="translate(21.44024 166.434401) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(28.469687 163.223117) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-34"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(55.999985 0)"/>
       </g>
@@ -631,18 +618,18 @@ L 450.59976 163.203541
     </g>
     <g id="ytick_4">
      <g id="line2d_14">
-      <path d="M 38.02024 138.085432
-L 450.59976 138.085432
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 135.92323
+L 446.4 135.92323
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_15">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="138.085432" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="135.92323" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
       <!-- 60 -->
-      <g style="fill: #20252a" transform="translate(21.44024 141.316291) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(28.469687 139.154089) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-36"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(55.999985 0)"/>
       </g>
@@ -650,18 +637,18 @@ L 450.59976 138.085432
     </g>
     <g id="ytick_5">
      <g id="line2d_16">
-      <path d="M 38.02024 112.967323
-L 450.59976 112.967323
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 111.854202
+L 446.4 111.854202
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_17">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="112.967323" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="111.854202" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
       <!-- 80 -->
-      <g style="fill: #20252a" transform="translate(21.44024 116.198182) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(28.469687 115.085062) scale(0.09 -0.09)">
        <defs>
         <path id="TitilliumWeb-Regular-38" d="M 675 4016
 Q 1075 4294 1779 4294
@@ -706,18 +693,18 @@ z
     </g>
     <g id="ytick_6">
      <g id="line2d_18">
-      <path d="M 38.02024 87.849213
-L 450.59976 87.849213
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 87.785175
+L 446.4 87.785175
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_19">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="87.849213" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="87.785175" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_14">
       <!-- 100 -->
-      <g style="fill: #20252a" transform="translate(16.40024 91.080073) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(23.429688 91.016034) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-31"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(55.999985 0)"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(111.999969 0)"/>
@@ -726,18 +713,18 @@ L 450.59976 87.849213
     </g>
     <g id="ytick_7">
      <g id="line2d_20">
-      <path d="M 38.02024 62.731104
-L 450.59976 62.731104
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 63.716147
+L 446.4 63.716147
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_21">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="62.731104" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="63.716147" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_15">
       <!-- 120 -->
-      <g style="fill: #20252a" transform="translate(16.40024 65.961963) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(23.429688 66.947007) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-31"/>
        <use xlink:href="#TitilliumWeb-Regular-32" transform="translate(55.999985 0)"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(111.999969 0)"/>
@@ -746,18 +733,18 @@ L 450.59976 62.731104
     </g>
     <g id="ytick_8">
      <g id="line2d_22">
-      <path d="M 38.02024 37.612995
-L 450.59976 37.612995
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 39.64712
+L 446.4 39.64712
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_23">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="37.612995" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="39.64712" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_16">
       <!-- 140 -->
-      <g style="fill: #20252a" transform="translate(16.40024 40.843854) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(23.429688 42.877979) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-31"/>
        <use xlink:href="#TitilliumWeb-Regular-34" transform="translate(55.999985 0)"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(111.999969 0)"/>
@@ -766,18 +753,18 @@ L 450.59976 37.612995
     </g>
     <g id="ytick_9">
      <g id="line2d_24">
-      <path d="M 38.02024 12.494885
-L 450.59976 12.494885
-" clip-path="url(#pfef2b68ce3)" style="fill: none; stroke: #e6e8ea; stroke-width: 0.65; stroke-linecap: square"/>
+      <path d="M 45.049687 15.578092
+L 446.4 15.578092
+" clip-path="url(#p149da60d71)" style="fill: none; stroke: #e5e7e9; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_25">
       <g>
-       <use xlink:href="#m33a1d87e17" x="38.02024" y="12.494885" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+       <use xlink:href="#m33a1d87e17" x="45.049687" y="15.578092" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_17">
       <!-- 160 -->
-      <g style="fill: #20252a" transform="translate(16.40024 15.725745) scale(0.09 -0.09)">
+      <g style="fill: #191c1f" transform="translate(23.429688 18.808952) scale(0.09 -0.09)">
        <use xlink:href="#TitilliumWeb-Regular-31"/>
        <use xlink:href="#TitilliumWeb-Regular-36" transform="translate(55.999985 0)"/>
        <use xlink:href="#TitilliumWeb-Regular-30" transform="translate(111.999969 0)"/>
@@ -786,189 +773,260 @@ L 450.59976 12.494885
     </g>
     <g id="text_18">
      <!-- Jumlah domain -->
-     <g style="fill: #20252a" transform="translate(10.179928 139.694219) rotate(-90) scale(0.1 -0.1)">
+     <g style="fill: #191c1f" transform="translate(14.279687 139.328594) rotate(-90) scale(0.1 -0.1)">
       <defs>
-       <path id="TitilliumWeb-Regular-4a" d="M 115 -461
-L 115 -19
-Q 576 -19 707 93
-Q 838 205 838 678
-L 838 4429
-L 1325 4429
-L 1331 608
-Q 1331 70 1152 -179
-Q 1005 -390 570 -442
-Q 397 -461 115 -461
+       <path id="TitilliumWeb-SemiBold-4a" d="M 122 -454
+L 122 173
+Q 461 173 585 275
+Q 710 378 710 730
+L 710 4384
+L 1414 4384
+L 1421 678
+Q 1421 -6 1133 -230
+Q 845 -454 122 -454
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-75" d="M 2458 3200
-L 2938 3200
-L 2938 0
-L 2458 0
-L 2458 224
-Q 1978 -64 1510 -64
-Q 858 -64 643 275
-Q 429 614 429 1530
-L 429 3200
-L 909 3200
-L 909 1536
-Q 909 838 1030 601
-Q 1152 365 1581 365
-Q 1792 365 2009 425
-Q 2227 486 2342 544
-L 2458 602
-L 2458 3200
+       <path id="TitilliumWeb-SemiBold-75" d="M 2362 3200
+L 3053 3200
+L 3053 0
+L 2362 0
+L 2362 198
+Q 1894 -70 1498 -70
+Q 838 -70 614 285
+Q 390 640 390 1530
+L 390 3200
+L 1088 3200
+L 1088 1523
+Q 1088 947 1184 748
+Q 1280 550 1632 550
+Q 1978 550 2266 678
+L 2362 717
+L 2362 3200
 z
 " transform="scale(0.015625)"/>
-       <path id="TitilliumWeb-Regular-68" d="M 941 0
-L 461 0
-L 461 4595
-L 941 4595
-L 941 3021
-Q 1453 3264 1926 3264
-Q 2566 3264 2787 2918
-Q 3008 2573 3008 1690
-L 3008 0
-L 2528 0
-L 2528 1677
-Q 2528 2342 2397 2588
-Q 2266 2835 1843 2835
-Q 1440 2835 1062 2688
-L 941 2643
-L 941 0
+       <path id="TitilliumWeb-SemiBold-68" d="M 1120 0
+L 422 0
+L 422 4531
+L 1120 4531
+L 1120 3034
+Q 1594 3270 1997 3270
+Q 2637 3270 2870 2908
+Q 3104 2547 3104 1715
+L 3104 0
+L 2406 0
+L 2406 1696
+Q 2406 2214 2297 2432
+Q 2189 2650 1837 2650
+Q 1530 2650 1222 2547
+L 1120 2509
+L 1120 0
 z
 " transform="scale(0.015625)"/>
       </defs>
-      <use xlink:href="#TitilliumWeb-Regular-4a"/>
-      <use xlink:href="#TitilliumWeb-Regular-75" transform="translate(28.899994 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6d" transform="translate(81.999985 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6c" transform="translate(165.599976 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(188.699966 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-68" transform="translate(238.799957 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-20" transform="translate(292.499954 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-64" transform="translate(314.499939 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6f" transform="translate(367.399933 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6d" transform="translate(420.199921 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-61" transform="translate(503.799911 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-69" transform="translate(553.899902 0)"/>
-      <use xlink:href="#TitilliumWeb-Regular-6e" transform="translate(575.799896 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-4a"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-75" transform="translate(29.599991 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6d" transform="translate(83.899979 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6c" transform="translate(167.699966 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(192.999954 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-68" transform="translate(243.699951 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-20" transform="translate(298.299942 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-64" transform="translate(320.299927 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6f" transform="translate(374.299911 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6d" transform="translate(427.299896 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-61" transform="translate(511.099884 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-69" transform="translate(561.799881 0)"/>
+      <use xlink:href="#TitilliumWeb-SemiBold-6e" transform="translate(585.899872 0)"/>
      </g>
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 56.773855 213.43976
-L 89.834938 213.43976
-L 89.834938 35.101184
-L 56.773855 35.101184
+    <path d="M 63.292884 208.130312
+L 95.454141 208.130312
+L 95.454141 37.240217
+L 63.292884 37.240217
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 113.775722 213.43976
-L 146.836806 213.43976
-L 146.836806 213.43976
-L 113.775722 213.43976
+    <path d="M 118.743327 208.130312
+L 150.904585 208.130312
+L 150.904585 208.130312
+L 118.743327 208.130312
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 170.77759 213.43976
-L 203.838674 213.43976
-L 203.838674 213.43976
-L 170.77759 213.43976
+    <path d="M 174.193771 208.130312
+L 206.355029 208.130312
+L 206.355029 208.130312
+L 174.193771 208.130312
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 227.779458 213.43976
-L 260.840542 213.43976
-L 260.840542 213.43976
-L 227.779458 213.43976
+    <path d="M 229.644215 208.130312
+L 261.805472 208.130312
+L 261.805472 208.130312
+L 229.644215 208.130312
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 284.781326 213.43976
-L 317.84241 213.43976
-L 317.84241 213.43976
-L 284.781326 213.43976
+    <path d="M 285.094659 208.130312
+L 317.255916 208.130312
+L 317.255916 208.130312
+L 285.094659 208.130312
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 341.783194 213.43976
-L 374.844278 213.43976
-L 374.844278 213.43976
-L 341.783194 213.43976
+    <path d="M 340.545103 208.130312
+L 372.70636 208.130312
+L 372.70636 208.130312
+L 340.545103 208.130312
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 398.785062 213.43976
-L 431.846145 213.43976
-L 431.846145 212.183855
-L 398.785062 212.183855
+    <path d="M 395.995547 208.130312
+L 428.156804 208.130312
+L 428.156804 206.926861
+L 395.995547 206.926861
 z
-" clip-path="url(#pfef2b68ce3)" style="fill: #6b7280; stroke: #20252a; stroke-width: 0.4; stroke-linejoin: miter"/>
+" clip-path="url(#p149da60d71)" style="fill: #6b7280; stroke: #191c1f; stroke-width: 0.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 38.02024 213.43976
-L 38.02024 3.00024
-" style="fill: none; stroke: #e6e8ea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 45.049687 208.130312
+L 45.049687 6.48
+" style="fill: none; stroke: #e5e7e9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
-    <path d="M 38.02024 213.43976
-L 450.59976 213.43976
-" style="fill: none; stroke: #e6e8ea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 45.049687 208.130312
+L 446.4 208.130312
+" style="fill: none; stroke: #e5e7e9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_19">
     <!-- 142 -->
-    <g style="fill: #20252a" transform="translate(66.164396 31.333467) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-31"/>
-     <use xlink:href="#TitilliumWeb-Regular-34" transform="translate(55.999985 0)"/>
-     <use xlink:href="#TitilliumWeb-Regular-32" transform="translate(111.999969 0)"/>
+    <g style="fill: #191c1f" transform="translate(72.233512 33.629863) scale(0.085 -0.085)">
+     <defs>
+      <path id="TitilliumWeb-Bold-31" d="M 2675 4224
+L 2675 0
+L 1792 0
+L 1792 3226
+L 877 2637
+L 474 3296
+L 1869 4224
+L 2675 4224
+z
+" transform="scale(0.015625)"/>
+      <path id="TitilliumWeb-Bold-34" d="M 2048 0
+L 2048 698
+L 256 698
+L 256 1370
+L 1299 4224
+L 2272 4224
+L 1139 1466
+L 2048 1466
+L 2048 2650
+L 2931 2650
+L 2931 1466
+L 3334 1466
+L 3334 698
+L 2931 698
+L 2931 0
+L 2048 0
+z
+" transform="scale(0.015625)"/>
+      <path id="TitilliumWeb-Bold-32" d="M 3155 0
+L 416 0
+L 416 749
+L 1318 1664
+Q 1798 2157 1987 2419
+Q 2176 2682 2176 2979
+Q 2176 3277 2019 3398
+Q 1862 3520 1574 3520
+Q 1146 3520 640 3443
+L 486 3424
+L 442 4109
+Q 1069 4301 1741 4301
+Q 3085 4301 3085 3091
+Q 3085 2618 2880 2272
+Q 2675 1926 2138 1434
+L 1402 768
+L 3155 768
+L 3155 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
+     <use xlink:href="#TitilliumWeb-Bold-34" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-32" transform="translate(111.999969 0)"/>
     </g>
    </g>
    <g id="text_20">
     <!-- 0 -->
-    <g style="fill: #20252a" transform="translate(127.926264 209.672044) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-30"/>
+    <g style="fill: #191c1f" transform="translate(132.443956 204.519958) scale(0.085 -0.085)">
+     <defs>
+      <path id="TitilliumWeb-Bold-30" d="M 566 3776
+Q 979 4301 1792 4301
+Q 2605 4301 3017 3776
+Q 3430 3251 3430 2089
+Q 3430 928 3020 425
+Q 2611 -77 1792 -77
+Q 973 -77 563 425
+Q 154 928 154 2089
+Q 154 3251 566 3776
+z
+M 2522 2108
+Q 2522 2899 2355 3216
+Q 2189 3533 1795 3533
+Q 1402 3533 1232 3213
+Q 1062 2893 1062 2105
+Q 1062 1318 1235 1004
+Q 1408 691 1798 691
+Q 2189 691 2355 1004
+Q 2522 1318 2522 2108
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TitilliumWeb-Bold-30"/>
     </g>
    </g>
    <g id="text_21">
     <!-- 0 -->
-    <g style="fill: #20252a" transform="translate(184.928132 209.672044) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-30"/>
+    <g style="fill: #191c1f" transform="translate(187.8944 204.519958) scale(0.085 -0.085)">
+     <use xlink:href="#TitilliumWeb-Bold-30"/>
     </g>
    </g>
    <g id="text_22">
     <!-- 0 -->
-    <g style="fill: #20252a" transform="translate(241.93 209.672044) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-30"/>
+    <g style="fill: #191c1f" transform="translate(243.344844 204.519958) scale(0.085 -0.085)">
+     <use xlink:href="#TitilliumWeb-Bold-30"/>
     </g>
    </g>
    <g id="text_23">
     <!-- 0 -->
-    <g style="fill: #20252a" transform="translate(298.931868 209.672044) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-30"/>
+    <g style="fill: #191c1f" transform="translate(298.795288 204.519958) scale(0.085 -0.085)">
+     <use xlink:href="#TitilliumWeb-Bold-30"/>
     </g>
    </g>
    <g id="text_24">
     <!-- 0 -->
-    <g style="fill: #20252a" transform="translate(355.933736 209.672044) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-30"/>
+    <g style="fill: #191c1f" transform="translate(354.245731 204.519958) scale(0.085 -0.085)">
+     <use xlink:href="#TitilliumWeb-Bold-30"/>
     </g>
    </g>
    <g id="text_25">
     <!-- 1 -->
-    <g style="fill: #20252a" transform="translate(412.935604 208.416138) scale(0.085 -0.085)">
-     <use xlink:href="#TitilliumWeb-Regular-31"/>
+    <g style="fill: #191c1f" transform="translate(409.696175 203.316507) scale(0.085 -0.085)">
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pfef2b68ce3">
-   <rect x="38.02024" y="3.00024" width="412.57952" height="210.43952"/>
+  <clipPath id="p149da60d71">
+   <rect x="45.049687" y="6.48" width="401.350312" height="201.650312"/>
   </clipPath>
  </defs>
 </svg>

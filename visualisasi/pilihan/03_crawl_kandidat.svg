@@ -29,145 +29,146 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 10.251352 89.838071
-L 132.266981 89.838071
-Q 135.847778 89.838071 135.847778 86.558077
-L 135.847778 38.342171
-Q 135.847778 35.062177 132.266981 35.062177
-L 10.251352 35.062177
-Q 6.670556 35.062177 6.670556 38.342171
-L 6.670556 86.558077
-Q 6.670556 89.838071 10.251352 89.838071
+    <path d="M 14.31504 90.86112
+L 134.04096 90.86112
+Q 137.55456 90.86112 137.55456 87.67392
+L 137.55456 40.82208
+Q 137.55456 37.63488 134.04096 37.63488
+L 14.31504 37.63488
+Q 10.80144 37.63488 10.80144 40.82208
+L 10.80144 87.67392
+Q 10.80144 90.86112 14.31504 90.86112
 z
-" clip-path="url(#ped9fd7d46c)" style="fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pa346b1a834)" style="fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 166.911184 89.838071
-L 288.926813 89.838071
-Q 292.50761 89.838071 292.50761 86.558077
-L 292.50761 38.342171
-Q 292.50761 35.062177 288.926813 35.062177
-L 166.911184 35.062177
-Q 163.330388 35.062177 163.330388 38.342171
-L 163.330388 86.558077
-Q 163.330388 89.838071 166.911184 89.838071
+    <path d="M 168.03504 90.86112
+L 287.76096 90.86112
+Q 291.27456 90.86112 291.27456 87.67392
+L 291.27456 40.82208
+Q 291.27456 37.63488 287.76096 37.63488
+L 168.03504 37.63488
+Q 164.52144 37.63488 164.52144 40.82208
+L 164.52144 87.67392
+Q 164.52144 90.86112 168.03504 90.86112
 z
-" clip-path="url(#ped9fd7d46c)" style="fill: #ffffff; stroke: #0f5c3a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pa346b1a834)" style="fill: #ffffff; stroke: #0e6333; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 314.619026 89.838071
-L 436.634655 89.838071
-Q 440.215451 89.838071 440.215451 86.558077
-L 440.215451 38.342171
-Q 440.215451 35.062177 436.634655 35.062177
-L 314.619026 35.062177
-Q 311.03823 35.062177 311.03823 38.342171
-L 311.03823 86.558077
-Q 311.03823 89.838071 314.619026 89.838071
+    <path d="M 312.97104 90.86112
+L 432.69696 90.86112
+Q 436.21056 90.86112 436.21056 87.67392
+L 436.21056 40.82208
+Q 436.21056 37.63488 432.69696 37.63488
+L 312.97104 37.63488
+Q 309.45744 37.63488 309.45744 40.82208
+L 309.45744 87.67392
+Q 309.45744 90.86112 312.97104 90.86112
 z
-" clip-path="url(#ped9fd7d46c)" style="fill: #ffffff; stroke: #0f5c3a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pa346b1a834)" style="fill: #ffffff; stroke: #0e6333; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 238.527107 208.737839
-L 360.542737 208.737839
-Q 364.123533 208.737839 364.123533 205.457845
-L 364.123533 157.241939
-Q 364.123533 153.961945 360.542737 153.961945
-L 238.527107 153.961945
-Q 234.946311 153.961945 234.946311 157.241939
-L 234.946311 205.457845
-Q 234.946311 208.737839 238.527107 208.737839
+    <path d="M 238.30704 206.39712
+L 358.03296 206.39712
+Q 361.54656 206.39712 361.54656 203.20992
+L 361.54656 156.35808
+Q 361.54656 153.17088 358.03296 153.17088
+L 238.30704 153.17088
+Q 234.79344 153.17088 234.79344 156.35808
+L 234.79344 203.20992
+Q 234.79344 206.39712 238.30704 206.39712
 z
-" clip-path="url(#ped9fd7d46c)" style="fill: #ffffff; stroke: #d9232e; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pa346b1a834)" style="fill: #ffffff; stroke: #ec1c24; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 50.535309 208.737839
-L 172.550938 208.737839
-Q 176.131734 208.737839 176.131734 205.457845
-L 176.131734 157.241939
-Q 176.131734 153.961945 172.550938 153.961945
-L 50.535309 153.961945
-Q 46.954513 153.961945 46.954513 157.241939
-L 46.954513 205.457845
-Q 46.954513 208.737839 50.535309 208.737839
+    <path d="M 53.84304 206.39712
+L 173.56896 206.39712
+Q 177.08256 206.39712 177.08256 203.20992
+L 177.08256 156.35808
+Q 177.08256 153.17088 173.56896 153.17088
+L 53.84304 153.17088
+Q 50.32944 153.17088 50.32944 156.35808
+L 50.32944 203.20992
+Q 50.32944 206.39712 53.84304 206.39712
 z
-" clip-path="url(#ped9fd7d46c)" style="fill: #ffffff; stroke: #0f5c3a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pa346b1a834)" style="fill: #ffffff; stroke: #0e6333; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- 182 -->
-    <g style="fill: #20252a" transform="translate(62.859167 57.452982) scale(0.1 -0.1)">
+    <g style="fill: #191c1f" transform="translate(65.778 59.44712) scale(0.1 -0.1)">
      <defs>
-      <path id="TitilliumWeb-SemiBold-31" d="M 2592 4224
-L 2592 0
-L 1882 0
-L 1882 3418
-L 890 2778
-L 563 3309
-L 1939 4224
-L 2592 4224
+      <path id="TitilliumWeb-Bold-31" d="M 2675 4224
+L 2675 0
+L 1792 0
+L 1792 3226
+L 877 2637
+L 474 3296
+L 1869 4224
+L 2675 4224
 z
 " transform="scale(0.015625)"/>
-      <path id="TitilliumWeb-SemiBold-38" d="M 668 4003
-Q 1075 4294 1779 4294
-Q 2483 4294 2902 4003
-Q 3322 3712 3322 3168
-Q 3322 2784 3203 2589
-Q 3085 2394 2758 2189
-Q 3085 1978 3235 1757
-Q 3386 1536 3386 1146
-Q 3386 506 2944 218
-Q 2502 -70 1779 -70
-Q 192 -70 192 1075
-Q 192 1504 339 1734
-Q 486 1965 806 2189
-Q 506 2387 384 2601
-Q 262 2816 262 3174
-Q 262 3712 668 4003
+      <path id="TitilliumWeb-Bold-38" d="M 666 3997
+Q 1082 4301 1779 4301
+Q 2477 4301 2905 3993
+Q 3334 3686 3334 3142
+Q 3334 2771 3244 2585
+Q 3155 2400 2874 2176
+Q 3155 1939 3276 1728
+Q 3398 1517 3398 1146
+Q 3398 518 2950 220
+Q 2502 -77 1779 -77
+Q 179 -77 179 1075
+Q 179 1485 304 1712
+Q 429 1939 710 2176
+Q 442 2394 346 2602
+Q 250 2810 250 3149
+Q 250 3693 666 3997
 z
-M 954 1229
-Q 954 570 1789 570
-Q 2624 570 2624 1242
-Q 2624 1683 2086 1850
-L 1472 1850
-Q 954 1683 954 1229
+M 1126 1280
+Q 1126 717 1788 717
+Q 2451 717 2451 1280
+Q 2451 1613 2074 1760
+L 1510 1760
+Q 1126 1613 1126 1280
 z
-M 2560 3066
-Q 2560 3654 1792 3654
-Q 1024 3654 1024 3066
-Q 1024 2682 1472 2458
-L 2086 2458
-Q 2560 2682 2560 3066
+M 1792 3507
+Q 1504 3507 1350 3379
+Q 1197 3251 1197 2988
+Q 1197 2726 1510 2509
+L 2074 2509
+Q 2387 2726 2387 3008
+Q 2387 3507 1792 3507
 z
 " transform="scale(0.015625)"/>
-      <path id="TitilliumWeb-SemiBold-32" d="M 3149 0
-L 429 0
-L 429 608
-L 1472 1683
-Q 1946 2170 2138 2445
-Q 2330 2720 2330 3049
-Q 2330 3379 2144 3520
-Q 1958 3661 1536 3661
-Q 1139 3661 659 3571
-L 499 3546
-L 454 4109
-Q 1075 4294 1741 4294
-Q 3066 4294 3066 3117
-Q 3066 2656 2864 2317
-Q 2662 1978 2144 1498
-L 1242 621
-L 3149 621
-L 3149 0
+      <path id="TitilliumWeb-Bold-32" d="M 3155 0
+L 416 0
+L 416 749
+L 1318 1664
+Q 1798 2157 1987 2419
+Q 2176 2682 2176 2979
+Q 2176 3277 2019 3398
+Q 1862 3520 1574 3520
+Q 1146 3520 640 3443
+L 486 3424
+L 442 4109
+Q 1069 4301 1741 4301
+Q 3085 4301 3085 3091
+Q 3085 2618 2880 2272
+Q 2675 1926 2138 1434
+L 1402 768
+L 3155 768
+L 3155 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TitilliumWeb-SemiBold-31"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-38" transform="translate(55.999985 0)"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-32" transform="translate(111.999969 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
+     <use xlink:href="#TitilliumWeb-Bold-38" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-32" transform="translate(111.999969 0)"/>
     </g>
    </g>
    <g id="text_2">
     <!-- URL dicoba -->
-    <g style="fill: #20252a" transform="translate(51.2928 75.217838) scale(0.085 -0.085)">
+    <g style="fill: #191c1f" transform="translate(54.211633 76.714134) scale(0.085 -0.085)">
      <defs>
       <path id="TitilliumWeb-Regular-55" d="M 1005 1331
 Q 1005 371 2042 371
@@ -364,56 +365,56 @@ z
    </g>
    <g id="text_3">
     <!-- 104 -->
-    <g style="fill: #20252a" transform="translate(219.518999 57.452982) scale(0.1 -0.1)">
+    <g style="fill: #191c1f" transform="translate(219.498 59.44712) scale(0.1 -0.1)">
      <defs>
-      <path id="TitilliumWeb-SemiBold-30" d="M 592 3779
-Q 992 4294 1792 4294
-Q 2592 4294 2989 3782
-Q 3386 3270 3386 2089
-Q 3386 909 2986 419
-Q 2586 -70 1789 -70
-Q 992 -70 592 416
-Q 192 902 192 2083
-Q 192 3264 592 3779
+      <path id="TitilliumWeb-Bold-30" d="M 566 3776
+Q 979 4301 1792 4301
+Q 2605 4301 3017 3776
+Q 3430 3251 3430 2089
+Q 3430 928 3020 425
+Q 2611 -77 1792 -77
+Q 973 -77 563 425
+Q 154 928 154 2089
+Q 154 3251 566 3776
 z
-M 2451 3325
-Q 2253 3674 1792 3674
-Q 1331 3674 1129 3325
-Q 928 2976 928 2099
-Q 928 1222 1136 886
-Q 1344 550 1795 550
-Q 2246 550 2448 886
-Q 2650 1222 2650 2099
-Q 2650 2976 2451 3325
+M 2522 2108
+Q 2522 2899 2355 3216
+Q 2189 3533 1795 3533
+Q 1402 3533 1232 3213
+Q 1062 2893 1062 2105
+Q 1062 1318 1235 1004
+Q 1408 691 1798 691
+Q 2189 691 2355 1004
+Q 2522 1318 2522 2108
 z
 " transform="scale(0.015625)"/>
-      <path id="TitilliumWeb-SemiBold-34" d="M 2157 0
-L 2157 755
-L 256 755
-L 256 1299
-L 1370 4224
-L 2157 4224
-L 979 1376
-L 2157 1376
-L 2157 2618
-L 2874 2618
-L 2874 1376
-L 3334 1376
-L 3334 755
-L 2874 755
-L 2874 0
-L 2157 0
+      <path id="TitilliumWeb-Bold-34" d="M 2048 0
+L 2048 698
+L 256 698
+L 256 1370
+L 1299 4224
+L 2272 4224
+L 1139 1466
+L 2048 1466
+L 2048 2650
+L 2931 2650
+L 2931 1466
+L 3334 1466
+L 3334 698
+L 2931 698
+L 2931 0
+L 2048 0
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TitilliumWeb-SemiBold-31"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-30" transform="translate(55.999985 0)"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-34" transform="translate(111.999969 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
+     <use xlink:href="#TitilliumWeb-Bold-30" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-34" transform="translate(111.999969 0)"/>
     </g>
    </g>
    <g id="text_4">
     <!-- Kandidat baru -->
-    <g style="fill: #20252a" transform="translate(203.014663 75.217838) scale(0.085 -0.085)">
+    <g style="fill: #191c1f" transform="translate(202.993664 76.714134) scale(0.085 -0.085)">
      <defs>
       <path id="TitilliumWeb-Regular-4b" d="M 1037 0
 L 544 0
@@ -521,28 +522,28 @@ z
    </g>
    <g id="text_5">
     <!-- 170 -->
-    <g style="fill: #20252a" transform="translate(367.22684 57.452982) scale(0.1 -0.1)">
+    <g style="fill: #191c1f" transform="translate(364.434 59.44712) scale(0.1 -0.1)">
      <defs>
-      <path id="TitilliumWeb-SemiBold-37" d="M 467 3584
-L 467 4224
-L 3130 4224
-L 3130 3379
-L 1574 -70
-L 909 122
-L 2413 3392
-L 2413 3584
-L 467 3584
+      <path id="TitilliumWeb-Bold-37" d="M 442 3437
+L 442 4224
+L 3142 4224
+L 3142 3226
+L 1638 -77
+L 819 154
+L 2259 3232
+L 2259 3437
+L 442 3437
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TitilliumWeb-SemiBold-31"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-37" transform="translate(55.999985 0)"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-30" transform="translate(111.999969 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
+     <use xlink:href="#TitilliumWeb-Bold-37" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-30" transform="translate(111.999969 0)"/>
     </g>
    </g>
    <g id="text_6">
     <!-- Kandidat gabungan -->
-    <g style="fill: #20252a" transform="translate(341.129458 75.16272) scale(0.085 -0.085)">
+    <g style="fill: #191c1f" transform="translate(338.336617 76.659017) scale(0.085 -0.085)">
      <defs>
       <path id="TitilliumWeb-Regular-67" d="M 1696 -1504
 Q 928 -1504 624 -1296
@@ -614,47 +615,43 @@ z
    </g>
    <g id="text_7">
     <!-- 38 -->
-    <g style="fill: #20252a" transform="translate(293.934922 176.35275) scale(0.1 -0.1)">
+    <g style="fill: #191c1f" transform="translate(292.57 174.98312) scale(0.1 -0.1)">
      <defs>
-      <path id="TitilliumWeb-SemiBold-33" d="M 422 4090
-Q 1018 4294 1728 4294
-Q 2438 4294 2761 4022
-Q 3085 3750 3085 3162
-Q 3085 2906 2985 2701
-Q 2886 2496 2784 2403
-Q 2682 2310 2528 2208
-Q 2867 2048 3017 1859
-Q 3168 1670 3168 1248
-Q 3168 576 2832 253
-Q 2496 -70 1760 -70
-Q 1472 -70 1126 -22
-Q 781 26 576 77
-L 378 128
-L 422 678
-Q 1126 550 1664 550
-Q 2432 557 2432 1229
-Q 2432 1536 2233 1696
-Q 2035 1856 1709 1862
-L 858 1862
-L 858 2458
-L 1709 2458
-Q 1946 2458 2147 2653
-Q 2349 2848 2349 3126
-Q 2349 3405 2173 3539
-Q 1997 3674 1690 3674
-Q 1184 3674 646 3584
-L 480 3552
-L 422 4090
+      <path id="TitilliumWeb-Bold-33" d="M 397 4070
+Q 986 4301 1712 4301
+Q 2438 4301 2771 4022
+Q 3104 3744 3104 3129
+Q 3104 2515 2611 2189
+Q 2918 2022 3049 1843
+Q 3181 1664 3181 1274
+Q 3181 589 2838 256
+Q 2496 -77 1741 -77
+Q 1184 -77 570 90
+L 365 141
+L 410 813
+Q 1126 691 1613 691
+Q 2272 691 2272 1254
+Q 2272 1491 2102 1632
+Q 1933 1773 1658 1773
+L 806 1773
+L 806 2502
+L 1658 2502
+Q 1869 2502 2032 2681
+Q 2195 2861 2195 3078
+Q 2195 3533 1562 3533
+Q 1120 3533 621 3443
+L 454 3418
+L 397 4070
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#TitilliumWeb-SemiBold-33"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-38" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-33"/>
+     <use xlink:href="#TitilliumWeb-Bold-38" transform="translate(55.999985 0)"/>
     </g>
    </g>
    <g id="text_8">
     <!-- Irisan -->
-    <g style="fill: #20252a" transform="translate(289.70082 194.117606) scale(0.085 -0.085)">
+    <g style="fill: #191c1f" transform="translate(288.335898 192.250134) scale(0.085 -0.085)">
      <defs>
       <path id="TitilliumWeb-Regular-49" d="M 544 0
 L 544 4429
@@ -700,15 +697,15 @@ z
    </g>
    <g id="text_9">
     <!-- 132 -->
-    <g style="fill: #20252a" transform="translate(103.143124 176.35275) scale(0.1 -0.1)">
-     <use xlink:href="#TitilliumWeb-SemiBold-31"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-33" transform="translate(55.999985 0)"/>
-     <use xlink:href="#TitilliumWeb-SemiBold-32" transform="translate(111.999969 0)"/>
+    <g style="fill: #191c1f" transform="translate(105.306 174.98312) scale(0.1 -0.1)">
+     <use xlink:href="#TitilliumWeb-Bold-31"/>
+     <use xlink:href="#TitilliumWeb-Bold-33" transform="translate(55.999985 0)"/>
+     <use xlink:href="#TitilliumWeb-Bold-32" transform="translate(111.999969 0)"/>
     </g>
    </g>
    <g id="text_10">
     <!-- Kandidat aktif -->
-    <g style="fill: #20252a" transform="translate(86.735741 194.117606) scale(0.085 -0.085)">
+    <g style="fill: #191c1f" transform="translate(88.898617 192.250134) scale(0.085 -0.085)">
      <defs>
       <path id="TitilliumWeb-Regular-6b" d="M 941 0
 L 461 0
@@ -765,50 +762,50 @@ z
     </g>
    </g>
    <g id="patch_7">
-    <path d="M 139.278503 62.450124
-Q 149.58736 62.450124 158.666379 62.450124
+    <path d="M 140.962188 64.248
+Q 151.039847 64.248 159.887668 64.248
 " style="fill: none; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 154.266379 60.250124
-L 158.666379 62.450124
-L 154.266379 64.650124
+    <path d="M 155.487668 62.048
+L 159.887668 64.248
+L 155.487668 66.448
 z
 " style="fill: #6b7280; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
-    <path d="M 295.940248 62.450124
-Q 301.773844 62.450124 306.377604 62.450124
+    <path d="M 294.680312 64.248
+Q 300.365564 64.248 304.82098 64.248
 " style="fill: none; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 301.977604 60.250124
-L 306.377604 62.450124
-L 301.977604 64.650124
+    <path d="M 300.42098 62.048
+L 304.82098 64.248
+L 300.42098 66.448
 z
 " style="fill: #6b7280; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
-    <path d="M 359.985718 92.820444
-Q 340.939763 121.89713 322.567684 149.945036
+    <path d="M 357.457443 93.80289
+Q 338.79704 122.014427 320.815117 149.200213
 " style="fill: none; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 326.818959 147.469826
-L 322.567684 149.945036
-L 323.138281 145.05889
+    <path d="M 325.077437 146.744073
+L 320.815117 149.200213
+L 321.407597 144.316673
 z
 " style="fill: #6b7280; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
    <g id="patch_10">
-    <path d="M 330.098123 91.392836
-Q 242.466844 121.694711 155.997875 151.594673
+    <path d="M 328.122132 92.384751
+Q 242.172442 121.816649 157.386264 150.850123
 " style="fill: none; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 160.875247 152.235948
-L 155.997875 151.594673
-L 159.437318 148.077539
+    <path d="M 162.26169 151.506034
+L 157.386264 150.850123
+L 160.836248 147.343328
 z
 " style="fill: #6b7280; stroke: #6b7280; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="ped9fd7d46c">
-   <rect x="3.00024" y="3.00024" width="447.59952" height="245.99952"/>
+  <clipPath id="pa346b1a834">
+   <rect x="7.2" y="6.48" width="439.2" height="239.04"/>
   </clipPath>
  </defs>
 </svg>
