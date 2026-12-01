@@ -70,8 +70,8 @@ def main():
             elif decision in ('P', 'R'):
                 discarded.append(dict(id=identifier, domain=row['domain'],
                                       alasan={'P': 'promosi', 'R': 'ragu'}[decision]))
-            if split == 'audit_train' and decision:
-                ai = AI_CODES[key[identifier]['label_ai'].strip().casefold()]
+            ai = AI_CODES.get(key[identifier]['label_ai'].strip().casefold())
+            if split == 'audit_train' and decision and ai is not None:
                 pairs.append((decision, ai))
                 if decision != ai:
                     differences.append(dict(id=identifier, domain=row['domain'],
@@ -92,7 +92,7 @@ def main():
             '',
             f'Total domain unik 170. Lolos {len(accepted)} dari {len(accepted)} domain unik. '
             f'Dibuang {len(discarded)}. Belum diisi {sum(n[""] for n in counts.values())}.',
-            f'Audit train memakai {len(pairs)}/35 pasangan berkeputusan. Persetujuan {percent}. '
+            f'Audit train memakai {len(pairs)}/35 pasangan dengan keputusan manual dan label AI asli. Persetujuan {percent}. '
             f"Cohen's kappa {coeff}. Perbedaan {len(differences)} tercatat di `beda_audit.csv`.",
             '',
             f'- Skenario semua lolos pada seluruh peruntukan {(OLD_NEGATIVES + len(indexed))}/{PROMOTIONS}'
