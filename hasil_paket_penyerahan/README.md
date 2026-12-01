@@ -1,0 +1,5 @@
+# Hasil eksekusi paket penyerahan
+
+Notebook visualisasi dijalankan pada CPU dengan direktori kerja yang memuat folder data. ZIP keluaran berisi notebook beroutput, 11 CSV sumber grafik dari lampiran, empat PNG, metadata panel 181 ID, serta kode ekspor preprocessing V4. Tabel panel diambil dari commit 2c954726f8ef94844a5f7cb8ba400102ac20b4af, berkas crawl_tambahan/ronde2/evaluasi_uji/data_final_gabungan.csv.
+
+CSV privat data_bersih_v4.csv berada di arsip AES tersendiri. Untuk mereproduksinya di Linux, jalankan python preprocessing_v4.py gabungan_PRIVATE.csv data_bersih_v4.csv dengan siapkan.py di direktori yang sama. Normalisasi diterapkan ulang dari teks_deteksi; seluruh hasil identik dengan fit_text yang tersimpan. Ada 4.484 ID dan URL unik, 4.187 teks bersih berbeda dan nol teks kosong. Versi halaman yang berbagi teks dipertahankan dengan grup dan partisi asal. Kolom asal_label membedakan sumber acuan. CSV V4 berasal dari gelombang historis tersendiri; hasil baseline ronde 2 dibaca dari tabel agregat yang disertakan. Model tidak dilatih ulang.
