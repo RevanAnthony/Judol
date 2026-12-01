@@ -1,0 +1,4 @@
+-r ../pengembangan_v6_2026_12_01/requirements.txt
+beautifulsoup4==4.14.3
+requests==2.32.5
+matplotlib==3.10.8
