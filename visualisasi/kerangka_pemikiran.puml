@@ -1,0 +1,41 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName "Titillium Web"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #203D34
+skinparam ArrowColor #576C65
+skinparam nodesep 25
+skinparam ranksep 22
+skinparam rectangle {
+  BackgroundColor #EDF5F0
+  BorderColor #14664E
+  BorderThickness 1.5
+}
+
+rectangle "<b>Masalah penelitian</b>\n<color:#586C65>Kesamaan bahasa promosi dan nonpromosi</color>" as Masalah
+rectangle "<b>Pengumpulan dan persiapan data</b>\n<color:#586C65>Crawling, ETL, pelabelan, domain dan hash</color>" as Data
+
+rectangle "<b>Klasifikasi terawasi</b>\n<color:#586C65>Pemisahan grup; TF-IDF pada latih\nmodel linear</color>" as Klasifikasi
+rectangle "<b>Analisis eksploratif (terdahulu)</b>\n<color:#586C65>TF-IDF, SVD, K-Means;\nJaccard dan Apriori</color>" as Eksplorasi #back:FDF4E4;line:E69A19
+
+rectangle "<b>Evaluasi dan analisis kesalahan</b>\n<color:#586C65>Macro-F1, precision, recall,\nconfusion matrix, interval</color>" as Evaluasi
+rectangle "<b>Interpretasi pola</b>\n<color:#586C65>Klaster, kemiripan,\ndan asosiasi indikator</color>" as Pola #back:FDF4E4;line:E69A19
+
+rectangle "<b>Dashboard dan rekomendasi</b>\n<color:#586C65>Pemeriksaan manual dan pemantauan domain baru</color>" as Dashboard
+
+Masalah --> Data
+Data --> Klasifikasi
+Data --> Eksplorasi
+Klasifikasi --> Evaluasi
+Eksplorasi --> Pola
+Evaluasi --> Dashboard
+Pola --> Dashboard
+
+Klasifikasi -[hidden]right-> Eksplorasi
+Evaluasi -[hidden]right-> Pola
+
+caption Jalur eksploratif disajikan terpisah dari pengujian kinerja klasifikasi.
+@enduml

@@ -1,0 +1,7 @@
+fase,aktivitas,tahap
+Pemahaman bisnis,Definisi promosi dan nonpromosi,
+Pemahaman data,Inventaris dan pengambilan,Extract
+Persiapan data,"Bersihkan, deduplikasi, anotasi",Transform
+Persiapan data,Bekukan alokasi per domain,Load
+Pemodelan,Pelatihan baseline,Modeling
+Evaluasi,Uji beku dan pelaporan,Evaluation

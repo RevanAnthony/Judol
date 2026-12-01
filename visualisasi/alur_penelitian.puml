@@ -1,0 +1,30 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName "Titillium Web"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #203D34
+skinparam ArrowColor #576C65
+skinparam nodesep 30
+skinparam ranksep 24
+skinparam rectangle {
+  BackgroundColor #EDF5F0
+  BorderColor #14664E
+  BorderThickness 1.5
+}
+
+rectangle "<b>Rumuskan masalah penelitian</b>" as Masalah
+rectangle "<b>Kumpulkan data</b>" as Data
+rectangle "<b>Siapkan dan bagi data</b>" as Persiapan
+rectangle "<b>Latih model klasifikasi</b>" as Model
+rectangle "<b>Evaluasi model</b>" as Evaluasi
+rectangle "<b>Analisis hasil</b>" as Hasil
+
+Masalah --> Data
+Data --> Persiapan
+Persiapan --> Model
+Model --> Evaluasi
+Evaluasi --> Hasil
+@enduml
