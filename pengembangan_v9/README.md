@@ -78,3 +78,14 @@ python model_v9.py evaluasi --v6 input_privat/Judol_V6_Rekonstruksi \
 Audit test opsional berkolom `id,versi,status_verifikasi,penilaian_manual,pemeriksa`. Audit ini hanya menambahkan diagnosis subtype pada acuan nonpromosi V6. Skrip melaporkan metrik penuh dan per kelompok, termasuk domain di luar training. Skor Macro-F1, ROC-AUC dan PR berbasis average precision hanya didefinisikan ketika dua kelas hadir. Bootstrap 95% menggunakan 1.000 resampel grup V6. Kelompok subtype negatif dilaporkan menggunakan recall negatif dan CI bila tersedia. Berdasarkan hasil historis, kedua gelombang panel V6 termasuk arsip dan domain V6 telah dipisah sebelum pembentukan panel. Akibatnya, subset domain di luar train dapat identik dengan panel V6. Panel konfirmasi independen memerlukan koleksi dan label baru.
 
 Keluaran lokal `hasil/` mencakup `dataset_nonpromosi_baru.csv`, `audit_label.csv`, `crawl_log.csv`, `distribusi_domain.csv`, `dataset_gabungan_v9.csv`, `metrik.json`, `confusion_matrix.png`, `perbandingan_model.csv` dan `prediksi_test.csv` sesuai tahap yang selesai. Laporan pilot saat ini tersedia di `ringkasan.md`. Notebook menjalankan skrip yang sama tanpa membuat implementasi kedua.
+
+## Jalur eksperimen dengan anotasi AI
+
+Untuk eksperimen V9 berbantuan AI, simpan keputusan secara privat dalam CSV dengan kolom `candidate_id,label_audit_v9,kategori_audit_v9,alasan_ai`. Gunakan label `nonpromosi` dengan kategori `hard_negative` atau `general_negative`, label dan kategori `promosi` pada penawaran atau ajakan bermain yang jelas, atau label dan kategori `review_required` ketika konteks meragukan. Kandidat ambigu dikeluarkan dari pelatihan. Audit manusia yang tersedia memiliki prioritas.
+
+```bash
+python model_v9.py latih --audit-ai hasil/audit_ai_PRIVATE.csv
+python model_v9.py evaluasi
+```
+
+Skrip mencatat hash audit AI dan sumber label pada konfigurasi beku. Bobot awal label AI V9 adalah 0,50 sebelum normalisasi. Tanpa `--audit-ai`, pelatihan memakai jalur persetujuan manusia yang dijelaskan di atas. Penetapan label didasarkan pada kandungan halaman sebelum pemilihan model dan evaluasi.

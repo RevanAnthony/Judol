@@ -129,11 +129,6 @@
       "macro_f1": null,
       "accuracy": 1.0,
       "macro_ci95": null
-    },
-    {
-      "model": "V9",
-      "panel": "uji_V6",
-      "status": "menunggu_persetujuan_audit_manusia"
     }
   ],
   "perbandingan_berpasangan_uji_V6": {

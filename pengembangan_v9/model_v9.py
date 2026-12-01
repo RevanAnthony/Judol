@@ -63,7 +63,8 @@ def vector(view):
 
 
 def weights(data, labels):
-    initial = np.where(data.label_AI.eq("") & data.label_manusia_v9.eq(""), 0.20, 1.0)
+    initial = np.select([data.asal_label_v9.eq("AI"), data.label_AI.eq("") & data.label_audit_v9.eq("")],
+                        [0.50, 0.20], default=1.0)
     initial /= np.sqrt(data.groupby("group").id.transform("size").to_numpy())
     for label in CLASSES:
         mask = labels == label
@@ -76,16 +77,16 @@ def validation_objective(y, p, threshold):
     return (met["macro_f1"], met[NEG]["recall"], met[POS]["recall"], -abs(threshold))
 
 
-def train(directory, out):
-    prepare(directory, out)
+def train(directory, out, ai_audit=None):
+    prepare(directory, out, ai_audit=ai_audit)
     path = out / "dataset_gabungan_v9.csv"
     all_rows = read(path)
     dev = all_rows[all_rows.split.eq("train")].reset_index(drop=True)
     val = all_rows[all_rows.split.eq("validation") & all_rows.label_AI.isin(CLASSES)]
-    mask = (dev.label_AI.isin(CLASSES) | dev.label_manusia_v9.eq(NEG)
+    mask = (dev.label_AI.isin(CLASSES) | dev.label_audit_v9.isin(CLASSES)
             | (dev.label_AI.eq("") & dev.label_aturan.eq("indikasi promosi")))
     subset = dev[mask]
-    y = np.where(subset.label_AI.ne(""), subset.label_AI, np.where(subset.label_manusia_v9.eq(NEG), NEG, POS))
+    y = np.where(subset.label_AI.ne(""), subset.label_AI, np.where(subset.label_audit_v9.ne(""), subset.label_audit_v9, POS))
     sample_weight = weights(subset, y)
     estimators = {
         "LR": LogisticRegression(C=2, solver="liblinear", max_iter=1000, random_state=SEED),
@@ -114,7 +115,9 @@ def train(directory, out):
     artifact = out / "model_v9.joblib"
     joblib.dump((vec, model), artifact)
     config = dict(seed=SEED, pilihan=choice, estimasi=model.get_params(), n_train=len(subset),
-                  n_nonpromosi_v9=int(subset.label_manusia_v9.eq(NEG).sum()), n_validation=len(val),
+                  n_nonpromosi_v9=int(subset.label_audit_v9.eq(NEG).sum()), n_validation=len(val),
+                  sumber_label_v9=subset.loc[subset.asal_label_v9.ne(""), "asal_label_v9"].value_counts().to_dict(),
+                  audit_ai_sha256=sha(ai_audit) if ai_audit else None,
                   model_sha256=sha(artifact), data_sha256=sha(path))
     (out / "konfigurasi_v9.json").write_text(json.dumps(config, indent=2))
     print(json.dumps(config, indent=2))
@@ -261,13 +264,14 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("hasil"))
     parser.add_argument("--prediksi-v8", type=Path)
     parser.add_argument("--audit-test", type=Path)
+    parser.add_argument("--audit-ai", type=Path)
     args = parser.parse_args()
     args.out.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.environ.setdefault("MPLCONFIGDIR", str((args.out / ".matplotlib").resolve()))
     try:
         with threadpool_limits(limits=2):
             if args.tahap == "latih":
-                train(args.v6, args.out)
+                train(args.v6, args.out, args.audit_ai)
             elif args.tahap == "repro-v6":
                 reproduce_v6(args.v6, args.out)
             else:

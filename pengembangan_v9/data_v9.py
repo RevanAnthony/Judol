@@ -166,7 +166,7 @@ def screen(data, selected, directory, out):
     return selected, rejected
 
 
-def prepare(directory, out, *, screen_only=False):
+def prepare(directory, out, *, screen_only=False, ai_audit=None):
     data, config = frozen_v6(directory)
     train = data[data.split.eq("train")]
     anchor = train.label_AI.isin([NEG, POS])
@@ -183,11 +183,27 @@ def prepare(directory, out, *, screen_only=False):
     ok = (eligible.manual_label.eq(NEG) & eligible.keputusan_audit.eq("approve")
           & eligible.approved_for_training.eq("yes") & eligible.penilai.str.strip().ne("")
           & eligible.penilaian_manual.isin(CATEGORIES))
-    selected = eligible[ok]
+    selected = eligible[ok].assign(label_audit_v9=NEG, asal_label_v9="manusia",
+                                   kategori_audit_v9=eligible.loc[ok, "penilaian_manual"])
+    if ai_audit is not None:
+        decisions = read(ai_audit)[["candidate_id", "label_audit_v9", "kategori_audit_v9", "alasan_ai"]]
+        if not decisions.candidate_id.is_unique or not set(decisions.candidate_id) <= set(eligible.candidate_id):
+            raise ValueError("ID audit AI harus unik dan lolos saringan.")
+        negative_ai = decisions.label_audit_v9.eq(NEG) & decisions.kategori_audit_v9.isin(CATEGORIES)
+        positive_ai = decisions.label_audit_v9.eq(POS) & decisions.kategori_audit_v9.eq(POS)
+        ambiguous = decisions.label_audit_v9.eq("review_required") & decisions.kategori_audit_v9.eq("review_required")
+        if not (negative_ai | positive_ai | ambiguous).all() or decisions.alasan_ai.str.strip().eq("").any():
+            raise ValueError("Keputusan audit AI memerlukan label, kategori dan alasan yang sah.")
+        has_human_decision = eligible.manual_label.ne("") | eligible.keputusan_audit.ne("")
+        ai = eligible[~has_human_decision].merge(
+            decisions[negative_ai | positive_ai], on="candidate_id", validate="one_to_one")
+        selected = pd.concat([selected, ai.assign(asal_label_v9="AI")], ignore_index=True)
+    report_sources = selected.asal_label_v9.value_counts().to_dict()
     report = dict(anchor_promosi=positive, anchor_nonpromosi=negative, weak_promosi=weak_positive,
                   gap_anchor=max(0, positive - negative), gap_baris_pelatihan=target,
                   gap_bobot_awal_v6_sebelum_pembobotan_kelas=positive + 0.2 * weak_positive - negative,
-                  kandidat=len(current), lolos_saringan_data=len(eligible), menunggu_atau_ditolak=int((~ok).sum()),
+                  kandidat=len(current), lolos_saringan_data=len(eligible), menunggu_atau_ditolak=len(eligible)-len(selected),
+                  asal_label=report_sources,
                   kandidat_lolos=len(selected), eksklusi=rejected)
     (out / "audit_preprocessing.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(json.dumps(report, ensure_ascii=False))
@@ -196,7 +212,7 @@ def prepare(directory, out, *, screen_only=False):
     if selected.empty:
         raise ValueError("Belum ada kandidat terverifikasi manusia yang lolos pemeriksaan.")
 
-    input_fields = set(data) & {"label_manusia_v9", "kategori_manusia_v9"}
+    input_fields = set(data) & {"label_audit_v9", "kategori_audit_v9", "asal_label_v9"}
     if input_fields:
         raise ValueError("Partisi privat V6 memuat kolom khusus V9.")
     new = pd.DataFrame({
@@ -206,7 +222,8 @@ def prepare(directory, out, *, screen_only=False):
         "split": "train", "gelombang": "crawl_v9", "sumber_temuan": selected.sumber,
         "title_clean": selected.judul.map(sanitized), "clean": selected.isi.map(sanitized),
         "label_AI": "", "label_aturan": "", "url_akhir": selected.url,
-        "label_manusia_v9": NEG, "kategori_manusia_v9": selected.penilaian_manual,
+        "label_audit_v9": selected.label_audit_v9, "kategori_audit_v9": selected.kategori_audit_v9,
+        "asal_label_v9": selected.asal_label_v9,
     })
     if set(new.id) & set(data.id) or new.id.duplicated().any():
         raise ValueError("ID snapshot V9 bertabrakan.")
