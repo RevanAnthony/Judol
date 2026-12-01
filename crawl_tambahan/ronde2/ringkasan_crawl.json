@@ -1,0 +1,83 @@
+{
+  "cadangan_tanpa_alokasi": 1,
+  "dicoba": {
+    "nonpromosi": 185,
+    "promosi": 60
+  },
+  "preflight": {
+    "domain_lama_atau_url_tidak_sah": 536,
+    "domain_berulang": 112,
+    "irisan_git": 8
+  },
+  "status": {
+    "nonpromosi": {
+      "calon": 108,
+      "gagal_ambil": 63,
+      "gagal_saring": 14
+    },
+    "promosi": {
+      "gagal_ambil": 27,
+      "calon": 31,
+      "duplikat": 1,
+      "gagal_saring": 1
+    }
+  },
+  "alokasi": {
+    "uji_baru_np": 24,
+    "uji_baru_promosi": 30,
+    "latih": 84
+  },
+  "sumber_np": {
+    "edukasi_jurnal": 17,
+    "berita_atau_ulasan": 87,
+    "dokumentasi_edukasi": 4
+  },
+  "metode": {
+    "crossref": 13,
+    "seed_kurasi": 1,
+    "pencarian_web": 124
+  },
+  "hard_np": 45,
+  "jenis_promosi": {
+    "ulasan_atau_afiliasi": 7,
+    "landing": 23
+  },
+  "cakupan_batch": [
+    {
+      "git_terbaca": 353,
+      "domain_historis": 3724,
+      "teks_historis": 10000,
+      "crossref_error": [
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests",
+        "HTTP Error 429: Too Many Requests"
+      ]
+    },
+    {
+      "git_terbaca": 353,
+      "domain_historis": 3795,
+      "teks_historis": 10035,
+      "crossref_error": []
+    },
+    {
+      "git_terbaca": 353,
+      "domain_historis": 3881,
+      "teks_historis": 10091,
+      "crossref_error": []
+    },
+    {
+      "git_terbaca": 353,
+      "domain_historis": 3914,
+      "teks_historis": 10112,
+      "crossref_error": []
+    }
+  ]
+}
