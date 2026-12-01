@@ -1,5 +1,7 @@
 # Evaluasi Regresi Logistik dengan Fitur TF-IDF untuk Deteksi Promosi Judi Online pada Halaman Web
 
+**Pembaruan V6, 1 Desember 2026.** [Eksperimen pada korpus rekonstruksi 3.532 halaman](pengembangan_v6_2026_12_01/README.md) memperoleh macro-F1 0,8778 pada 99 sampel beracuan AI (9 negatif). V6 bukan reproduksi V4; target 0,90 belum tercapai. [Rencana crawling 1.000 negatif multisumber](pengembangan_v6_2026_12_01/RENCANA_V7.md) belum dijalankan.
+
 **Laporan V4 untuk mata kuliah Penambangan Data.** [PDF 28 halaman, dokumen Word, dan dashboard Colab](laporan_v4_2026_12_01/README.md).
 
 **Pembaruan V4, 30 November 2026.** Sebanyak 550 snapshot nonpromosi baru lolos telaah AI. Pada panel uji V4 (224 halaman), macro-F1 mencapai 0,8057. Rincian bias sumber dan hasil historis tersedia dalam [evaluasi V4 dan notebook Kaggle](pengembangan_v4_2026_11_30/README.md).
