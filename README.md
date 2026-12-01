@@ -1,5 +1,7 @@
 # Evaluasi Regresi Logistik dengan Fitur TF-IDF untuk Deteksi Promosi Judi Online pada Halaman Web
 
+**[Laporan ringkas 20 halaman dan protokol evaluasi lintas domain](evaluasi_domain_2026_12_01/README.md).** Cabang pengembangan V9–V11 mencatat macro-F1 kontrol 0,8053 pada grup ditahan. Konfirmasi manusia pada domain baru masih diperlukan.
+
 **Unduhan proyek.** [Checkpoint dan CSV terenkripsi](data_penelitian_terenkripsi/README.md) · [Laporan, PPT, dan draf artikel](laporan_v4_2026_12_01/README.md) · [Pemetaan rubrik dan audit awal V7](lanjutan_rubrik/README.md).
 
 **Pembaruan V6, 1 Desember 2026.** [Eksperimen pada korpus rekonstruksi 3.532 halaman](pengembangan_v6_2026_12_01/README.md) memperoleh macro-F1 0,8778 pada 99 sampel beracuan AI (9 negatif). V6 bukan reproduksi V4; target 0,90 belum tercapai. [Rencana crawling 1.000 negatif multisumber](pengembangan_v6_2026_12_01/RENCANA_V7.md) belum dijalankan.

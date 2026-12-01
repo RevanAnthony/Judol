@@ -1,0 +1,12 @@
+{
+  "n_inventaris": 4564,
+  "pasangan_jaccard": 624,
+  "komponen": 2943,
+  "halaman_crawl": 8,
+  "domain_crawl": 7,
+  "siap_train_sebelum_cek_V9": 7,
+  "status": "menunggu label manusia pada pengembangan",
+  "gold_manusia": 0,
+  "kandidat_anotasi_arsip_latih": 32,
+  "manifest_sha256": "d7701f428af927b386c33f47e386427e64549bfb2a5f59b0d563755c6b08fe32"
+}
