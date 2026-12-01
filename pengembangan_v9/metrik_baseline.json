@@ -1,0 +1,153 @@
+{
+  "split_sha256": "6c304af765e80051b6c9200a98944a1c6e3988a5ea86d08efaac77e3dc7badd8",
+  "historical_predictions_match": true,
+  "hasil": [
+    {
+      "model": "V6",
+      "panel": "validasi_V6",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "n": 81,
+      "accuracy": 0.9876543209876543,
+      "macro_f1": 0.9671399594320487,
+      "tn": 8,
+      "fp": 1,
+      "fn": 0,
+      "tp": 72,
+      "precision_neg": 1.0,
+      "recall_neg": 0.8888888888888888,
+      "f1_neg": 0.9411764705882353,
+      "precision_pos": 0.9863013698630136,
+      "recall_pos": 1.0,
+      "f1_pos": 0.993103448275862
+    },
+    {
+      "model": "V6",
+      "panel": "uji_V6",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "n": 99,
+      "accuracy": 0.9595959595959596,
+      "macro_f1": 0.8777777777777778,
+      "tn": 7,
+      "fp": 2,
+      "fn": 2,
+      "tp": 88,
+      "precision_neg": 0.7777777777777778,
+      "recall_neg": 0.7777777777777778,
+      "f1_neg": 0.7777777777777778,
+      "precision_pos": 0.9777777777777777,
+      "recall_pos": 0.9777777777777777,
+      "f1_pos": 0.9777777777777777,
+      "macro_ci95": [
+        0.7118503118503119,
+        0.973365617433414
+      ],
+      "roc_auc": 0.9814814814814814,
+      "pr_auc_avg_precision": 0.998288144603934
+    },
+    {
+      "model": "V8",
+      "panel": "validasi_V6",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "n": 81,
+      "accuracy": 0.9506172839506173,
+      "macro_f1": 0.8613013698630136,
+      "tn": 6,
+      "fp": 3,
+      "fn": 1,
+      "tp": 71,
+      "precision_neg": 0.8571428571428571,
+      "recall_neg": 0.6666666666666666,
+      "f1_neg": 0.75,
+      "precision_pos": 0.9594594594594594,
+      "recall_pos": 0.9861111111111112,
+      "f1_pos": 0.9726027397260274,
+      "macro_ci95": [
+        0.6904458598726115,
+        0.972644376899696
+      ]
+    },
+    {
+      "model": "V8",
+      "panel": "uji_V6",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "n": 99,
+      "accuracy": 0.9696969696969697,
+      "macro_f1": 0.9126727433107908,
+      "tn": 8,
+      "fp": 1,
+      "fn": 2,
+      "tp": 88,
+      "precision_neg": 0.8,
+      "recall_neg": 0.8888888888888888,
+      "f1_neg": 0.8421052631578947,
+      "precision_pos": 0.9887640449438202,
+      "recall_pos": 0.9777777777777777,
+      "f1_pos": 0.9832402234636871,
+      "macro_ci95": [
+        0.7893617021276595,
+        1.0
+      ]
+    },
+    {
+      "model": "V6",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "panel": "stress_negatif_baru",
+      "n": 15,
+      "neg": 15,
+      "pos": 0,
+      "tn": 14,
+      "fp": 1,
+      "fn": 0,
+      "tp": 0,
+      "precision_neg": 1.0,
+      "recall_neg": 0.9333333333333333,
+      "f1_neg": 0.9655172413793104,
+      "precision_pos": 0.0,
+      "recall_pos": 0.0,
+      "f1_pos": 0.0,
+      "macro_f1": null,
+      "accuracy": 0.9333333333333333,
+      "macro_ci95": null
+    },
+    {
+      "model": "V8",
+      "status": "reproduksi_CPU_cocok_dengan_arsip",
+      "panel": "stress_negatif_baru",
+      "n": 15,
+      "neg": 15,
+      "pos": 0,
+      "tn": 15,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "precision_neg": 1.0,
+      "recall_neg": 1.0,
+      "f1_neg": 1.0,
+      "precision_pos": 0.0,
+      "recall_pos": 0.0,
+      "f1_pos": 0.0,
+      "macro_f1": null,
+      "accuracy": 1.0,
+      "macro_ci95": null
+    },
+    {
+      "model": "V9",
+      "panel": "uji_V6",
+      "status": "menunggu_persetujuan_audit_manusia"
+    }
+  ],
+  "perbandingan_berpasangan_uji_V6": {
+    "n": 99,
+    "macro_f1_delta_v8_minus_v6": 0.03489496553301308,
+    "macro_f1_delta_ci95": [
+      0.0,
+      0.13197235513024974
+    ],
+    "bootstrap_grup_seed": 42,
+    "bootstrap_draws": 1000,
+    "bootstrap_valid": 1000,
+    "benar_hanya_v6": 0,
+    "benar_hanya_v8": 1,
+    "mcnemar_exact_pvalue": 1.0
+  }
+}
