@@ -26,3 +26,11 @@ Usulan dari train yang berlabel N dan bebas terverifikasi: belum tersedia. Usula
 - **Uji baru:** 21 ID dan snapshot teks cocok dengan anotasi manual. Prediksi, recall nonpromosi, interval Wilson 95%, dan daftar kesalahan belum tersedia. Panel ini terdiri dari satu kelas, sehingga Macro-F1 tidak dihitung.
 - **Triase:** 111 ID dan snapshot sisi latih cocok dengan anotasi manual, meliputi 26 audit latih dan 85 latih. Urutan probabilitas dan `periksa_ulang.csv` belum tersedia. Tidak ada model yang dimuat, dilatih ulang, atau disetel.
 - **Anotasi dan rasio:** 132 label N tetap tercatat. Belum ada keputusan ulang P/R, sehingga jumlah yang dibuang karena periksa ulang adalah 0, terpisah dari 38 irisan historis. Rasio saat ini 249/701 (35,52%) pada seluruh peruntukan dan 228/701 (32,52%) pada sisi latih. Empat domain uji beririsan sudah dikeluarkan. Ke-21 domain uji aktif masih `BELUM_DICEK_PENUH`. Label AI asli tidak ditemukan.
+
+## Baseline publik pengganti
+
+Model V11 asli tetap tidak ditemukan. Baseline baru dilatih satu kali dengan 38 promosi dari audit publik berbantuan AI dan 85 nonpromosi manual dari blok latih, setelah pemeriksaan irisan terhadap uji dan audit. Pada 21 halaman uji, baseline mengenali 21/21 nonpromosi (100%, Wilson 95% 84,54%–100%) tanpa kesalahan. Panel satu kelas, sehingga Macro-F1 tidak dihitung. Empat domain uji yang beririsan tetap dikeluarkan dan 21 domain aktif masih `BELUM_DICEK_PENUH`.
+
+Triase menyajikan 15 skor tertinggi dari 111 artikel sisi latih. Dari 15 artikel itu, sembilan ikut fit dan enam berada di luar fit. Belum ada keputusan ulang atau artikel yang dibuang pada putaran itu. Rasio tetap 249/701 (35,52%) untuk seluruh peruntukan dan 228/701 (32,52%) untuk sisi latih. Label AI asli untuk kandidat ini tidak ditemukan.
+
+[Model, metrik, asumsi, dan antrean periksa ulang](../baseline_publik/README.md)
