@@ -116,26 +116,22 @@ def reject_near_duplicates(data, candidates):
     return candidates.iloc[sorted(kept)], reasons
 
 
-def prepare(directory, out):
-    data, config = frozen_v6(directory)
-    train = data[data.split.eq("train")]
-    anchor = train.label_AI.isin([NEG, POS])
-    weak = train.label_AI.eq("") & train.label_aturan.eq("indikasi promosi")
-    anchors = train.loc[anchor, "label_AI"].value_counts()
-    positive, negative, weak_positive = int(anchors.get(POS, 0)), int(anchors.get(NEG, 0)), int(weak.sum())
-    if (int(anchor.sum()), weak_positive) != (config["n_anchor"], config["n_weak_positive"]):
-        raise ValueError("Distribusi train berbeda dari konfigurasi V6.")
-    target = max(0, positive + weak_positive - negative)
-    current = audit(out)
-    ok = (current.manual_label.eq(NEG) & current.keputusan_audit.eq("approve")
-          & current.approved_for_training.eq("yes") & current.penilai.str.strip().ne("")
-          & current.penilaian_manual.isin(CATEGORIES))
-    selected = current[ok].copy()
+def screen(data, selected, directory, out):
     urls, hashes = reference_keys()
     urls.update(data.url_akhir.map(canonical))
     hashes.update(data.clean.map(norm).map(digest))
     hashes.update(data.hash_teks_rekonstruksi)
     domains = set(data.url_akhir.map(site)) | set(data.site_group)
+    compare_text = data[["title_clean", "clean"]]
+    full_audit = directory.parent / "Audit_V6_3532_Label_Biner_AI.csv"
+    if full_audit.is_file():
+        legacy = read(full_audit)
+        urls.update(legacy.url_akhir.map(canonical))
+        hashes.update(legacy.hash_teks_rekonstruksi)
+        hashes.update(legacy.teks_deteksi.map(norm).map(digest))
+        domains.update(legacy.url_akhir.map(site))
+        compare_text = pd.concat([compare_text, legacy[["judul", "teks_deteksi"]].rename(
+            columns={"judul": "title_clean", "teks_deteksi": "clean"})], ignore_index=True)
     stress_domains = set()
     reproduced = out / "repro_v8/metrik.json"
     if reproduced.is_file():
@@ -164,16 +160,39 @@ def prepare(directory, out):
         hashes.add(text_hash)
     selected = selected.loc[eligible].reset_index(drop=True)
     if len(selected):
-        selected, near = reject_near_duplicates(data, selected)
+        selected, near = reject_near_duplicates(compare_text, selected)
         rejected.update(near)
 
+    return selected, rejected
+
+
+def prepare(directory, out, *, screen_only=False):
+    data, config = frozen_v6(directory)
+    train = data[data.split.eq("train")]
+    anchor = train.label_AI.isin([NEG, POS])
+    weak = train.label_AI.eq("") & train.label_aturan.eq("indikasi promosi")
+    anchors = train.loc[anchor, "label_AI"].value_counts()
+    positive, negative, weak_positive = int(anchors.get(POS, 0)), int(anchors.get(NEG, 0)), int(weak.sum())
+    if (int(anchor.sum()), weak_positive) != (config["n_anchor"], config["n_weak_positive"]):
+        raise ValueError("Distribusi train berbeda dari konfigurasi V6.")
+    target = max(0, positive + weak_positive - negative)
+    current = audit(out)
+    eligible, rejected = screen(data, current.copy(), directory, out)
+    current["saringan_data"] = current.url.map(rejected).fillna("lolos_saringan_data")
+    current.to_csv(out / "audit_label.csv", index=False)
+    ok = (eligible.manual_label.eq(NEG) & eligible.keputusan_audit.eq("approve")
+          & eligible.approved_for_training.eq("yes") & eligible.penilai.str.strip().ne("")
+          & eligible.penilaian_manual.isin(CATEGORIES))
+    selected = eligible[ok]
     report = dict(anchor_promosi=positive, anchor_nonpromosi=negative, weak_promosi=weak_positive,
                   gap_anchor=max(0, positive - negative), gap_baris_pelatihan=target,
                   gap_bobot_awal_v6_sebelum_pembobotan_kelas=positive + 0.2 * weak_positive - negative,
-                  kandidat=len(current), menunggu_atau_ditolak=int((~ok).sum()),
+                  kandidat=len(current), lolos_saringan_data=len(eligible), menunggu_atau_ditolak=int((~ok).sum()),
                   kandidat_lolos=len(selected), eksklusi=rejected)
     (out / "audit_preprocessing.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(json.dumps(report, ensure_ascii=False))
+    if screen_only:
+        return
     if selected.empty:
         raise ValueError("Belum ada kandidat terverifikasi manusia yang lolos pemeriksaan.")
 
@@ -197,7 +216,7 @@ def prepare(directory, out):
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tahap", choices=["audit", "siapkan"])
+    parser.add_argument("tahap", choices=["audit", "saring", "siapkan"])
     parser.add_argument("--v6", type=Path, default=Path("input_privat/Judol_V6_Rekonstruksi"))
     parser.add_argument("--out", type=Path, default=Path("hasil"))
     args = parser.parse_args()
@@ -206,6 +225,6 @@ if __name__ == "__main__":
             data = audit(args.out)
             print(data.kategori_kandidat.value_counts().to_string())
         else:
-            prepare(args.v6, args.out)
+            prepare(args.v6, args.out, screen_only=args.tahap == "saring")
     except (ValueError, FileNotFoundError) as exc:
         parser.exit(2, f"{exc}\n")

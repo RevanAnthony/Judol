@@ -45,10 +45,12 @@ Periksa isi dan tujuan halaman di `hasil/audit_label.csv`. Kandidat yang disahka
 ## 2. Preprocessing dan target
 
 ```bash
+python data_v9.py saring --v6 input_privat/Judol_V6_Rekonstruksi
+# Jalankan setelah audit kandidat yang lolos saringan:
 python data_v9.py siapkan --v6 input_privat/Judol_V6_Rekonstruksi
 ```
 
-Periksa `audit_preprocessing.json` untuk jumlah anchor, weak positive, dan kebutuhan negatif. Kesenjangan dihitung dari baris yang benar-benar dipakai pelatihan. Selisih anchor dan bobot awal weak positive dilaporkan terpisah. Batas jumlah crawling ditambah sesuai perolehan kandidat valid setelah review. Pertahankan cap per domain.
+Perintah `saring` menambahkan status `saringan_data` ke audit dan bekerja sebelum persetujuan manusia. Periksa `audit_preprocessing.json` untuk jumlah anchor, weak positive, dan kebutuhan negatif. Kesenjangan dihitung dari baris yang benar-benar dipakai pelatihan. Selisih anchor dan bobot awal weak positive dilaporkan terpisah. Batas jumlah crawling ditambah sesuai perolehan kandidat valid setelah review. Pertahankan cap per domain.
 
 URL, hash isi, domain terdaftar, judul dan kemiripan teks diperiksa terhadap V6. Kandidat V9 yang berbagi domain dikelompokkan. Kemiripan menggunakan 2–3 gram, ambang cosine 0,80, dan transformasi teks V4. Ini pemeriksaan dengan ambang, sehingga kasus parafrasa masih dapat lolos. Dataset gabungan menyimpan seluruh pembagian V6 untuk reproduksi. Penambahan V9 ditandai hanya pada train.
 
