@@ -1,0 +1,3 @@
+*.csv
+/laporan_anotasi.md
+/__pycache__/
