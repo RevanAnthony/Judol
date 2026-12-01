@@ -18,3 +18,11 @@ Audit train memakai 0/35 pasangan. Kecocokan: tidak tersedia (label_ai asli tida
 
 Uji baru kurang 4 nonpromosi dari kuota 25.
 Usulan dari train yang berlabel N dan bebas terverifikasi: belum tersedia. Usulan memerlukan keputusan pemilik proyek.
+
+## Evaluasi V11 dan triase
+
+**Model beku V11 (`model_v11.joblib`): tidak ditemukan.** Kode V11 menulis pasangan vektorisator dan model ke `hasil/uji_kecukupan/model_v11.joblib`. Artefak yang dapat dimuat tidak ditemukan di workspace, objek Git cabang yang tersedia, daftar anggota ZIP, aset rilis, atau artefak Actions. Pemeriksaan arsip terenkripsi terbatas pada nama anggota yang dapat dibaca. [Kode ekspor V11](https://github.com/RevanAnthony/Judol/blob/ee33697369ba53ad63dfc9f85f036f0c0da3c293/pengembangan_v9/uji_kecukupan_v11.py#L165)
+
+- **Uji baru:** 21 ID dan snapshot teks cocok dengan anotasi manual. Prediksi, recall nonpromosi, interval Wilson 95%, dan daftar kesalahan belum tersedia. Panel ini terdiri dari satu kelas, sehingga Macro-F1 tidak dihitung.
+- **Triase:** 111 ID dan snapshot sisi latih cocok dengan anotasi manual, meliputi 26 audit latih dan 85 latih. Urutan probabilitas dan `periksa_ulang.csv` belum tersedia. Tidak ada model yang dimuat, dilatih ulang, atau disetel.
+- **Anotasi dan rasio:** 132 label N tetap tercatat. Belum ada keputusan ulang P/R, sehingga jumlah yang dibuang karena periksa ulang adalah 0, terpisah dari 38 irisan historis. Rasio saat ini 249/701 (35,52%) pada seluruh peruntukan dan 228/701 (32,52%) pada sisi latih. Empat domain uji beririsan sudah dikeluarkan. Ke-21 domain uji aktif masih `BELUM_DICEK_PENUH`. Label AI asli tidak ditemukan.
