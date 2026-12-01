@@ -15,10 +15,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.robotparser import RobotFileParser
 
 import tldextract
 from lxml import etree, html
+from protego import Protego
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pengembangan_v4_2026_11_30'))
@@ -26,6 +26,7 @@ import crawl as legacy
 from validasi import challenge, topic
 
 SEED = 19
+BOT = legacy.UA.split('/', 1)[0]
 TYPES = {'berita', 'blog', 'dokumentasi', 'edukasi', 'lainnya'}
 EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None,
                                include_psl_private_domains=True)
@@ -157,21 +158,24 @@ class PublicCrawler:
                                     for item in addresses):
                 raise ValueError('alamat_nonpublik')
             delay = 1.5
-            policy = RobotFileParser()
             try:
                 raw, _, _ = self.request(origin + '/robots.txt', delay)
             except HTTPError as error:
                 if error.code != 404:
                     raise ValueError(f'robots_http_{error.code}') from error
                 raw = b''
-            policy.parse(raw.decode('utf-8', 'replace').splitlines())
-            delay = max(delay, policy.crawl_delay(legacy.UA) or 0)
-            rate = policy.request_rate(legacy.UA)
+            robots = raw.decode('utf-8-sig', 'replace')
+            # Protego expects a unit even when the rate is written as N/seconds.
+            robots = re.sub(r'(?im)^([ \t]*request-rate[ \t]*:[ \t]*\d+/\d+)(?=[ \t#\r]|$)',
+                            r'\1s', robots)
+            policy = Protego.parse(robots)
+            delay = max(delay, policy.crawl_delay(BOT) or 0)
+            rate = policy.request_rate(BOT)
             if rate and rate.requests:
                 delay = max(delay, rate.seconds / rate.requests)
             self.policies[origin] = policy, delay
         policy, delay = self.policies[origin]
-        if not policy.can_fetch(legacy.UA, url):
+        if not policy.can_fetch(url, BOT):
             raise ValueError('robots_melarang')
         if delay > 60:
             raise ValueError('jeda_robots_lebih_dari_60_detik')
