@@ -169,8 +169,8 @@ def gambar_07(d):
 
 def gambar_08(d):
     f,a=figure(4.2);axis(a,'Halaman per domain')
-    a.barh(d.domain,d.nonpromosi,color=N,label='Nonpromosi',height=.72)
-    a.barh(d.domain,d.promosi,left=d.nonpromosi,color=P,hatch='//',edgecolor=INK,lw=.4,label='Promosi',height=.72)
+    a.barh(d.website,d.nonpromosi,color=N,label='Nonpromosi',height=.72)
+    a.barh(d.website,d.promosi,left=d.nonpromosi,color=P,hatch='//',edgecolor=INK,lw=.4,label='Promosi',height=.72)
     for y,n in enumerate(d.total):mark_num(a,n+.05,y,idn(n),va='center')
     a.invert_yaxis();a.set_xlim(0,max(d.total)+.65);a.xaxis.set_major_locator(MaxNLocator(integer=True))
     a.legend(loc='lower right',frameon=False)
@@ -239,7 +239,7 @@ def gambar_13(d):
     threshold=d.batas_probabilitas.iloc[0]
     a.axvline(threshold,color=G,ls='--')
     for yy,xx in zip(y,x):mark_num(a,xx-.012,yy+.16,percent(xx,1),ha='right')
-    a.set(yticks=y,yticklabels=d.domain, xlim=(0,.73),ylim=(-.45,4.6))
+    a.set(yticks=y,yticklabels=d.website, xlim=(0,.73),ylim=(-.45,4.6))
     a.text(threshold+.015,4.48,'Ambang '+percent(threshold,2),fontsize=8.5,va='top')
     a.xaxis.set_major_formatter(FuncFormatter(lambda v,_:percent(v)))
     return f
@@ -387,7 +387,7 @@ def report_preview(images, output, fonts, available):
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.pdfgen import canvas
-    from reportlab.platypus import Paragraph
+    from reportlab.platypus import Paragraph, Table, TableStyle
 
     if available:
         for kind in ('Regular','Bold','Italic'):
@@ -427,6 +427,50 @@ def report_preview(images, output, fonts, available):
         pdf.setFont(regular,9)
         pdf.setFillColor(colors.HexColor(G))
         pdf.drawCentredString(width/2,35,str(index//2+1))
+        pdf.showPage()
+    appendix_style=ParagraphStyle('Table',fontName=regular,fontSize=9,leading=12,
+                                  textColor=colors.HexColor(INK))
+    domain_table=pd.read_csv(HERE/'data/gambar_08.csv',keep_default_na=False)
+    error_table=pd.read_csv(HERE/'data/gambar_13.csv',keep_default_na=False)
+    error_table=error_table.sort_values('probabilitas_promosi',ascending=False)
+    tables=[
+        ('Gambar 8 · Situs, label acuan, dan merek',
+         [('Situs', 'Label acuan', 'Hal.', 'Merek tercatat', 'Asal label')] +
+         [(r.website,r.label_acuan.capitalize(),r.total,r.merek_tercatat or 'Tidak tercatat',r.sumber_label)
+          for r in domain_table.itertuples()],
+         [146,61,31,117,98],
+         'Merek mencatat penanda yang ditemukan pada halaman arsip. Angka dalam kurung adalah jumlah halaman.'),
+        ('Gambar 13 · Rincian lima salah klasifikasi',
+         [('Situs', 'Label manual', 'Prediksi', 'Prob.', 'Merek / domain dirujuk')] +
+         [(r.website,r.label.capitalize(),r.prediksi.capitalize(),percent(r.probabilitas_promosi,2),
+           r.contoh_merek or r.domain_dirujuk or 'Merek eksternal tidak teridentifikasi')
+          for r in error_table.itertuples()],
+         [128,63,66,48,148],
+         'Merek atau domain yang dirujuk berasal dari isi halaman. Label manual berlaku pada halaman yang dievaluasi.')
+    ]
+    for title, rows, columns, note in tables:
+        pdf.setFillColor(colors.HexColor(INK))
+        pdf.setFont(bold,13)
+        pdf.drawString(side,height-49,title)
+        cells=[[Paragraph(('<b>' if i==0 else '')+escape(str(value))+('</b>' if i==0 else ''),appendix_style)
+                for value in row] for i,row in enumerate(rows)]
+        table=Table(cells,colWidths=columns)
+        table.setStyle(TableStyle([
+            ('BACKGROUND',(0,0),(-1,0),colors.HexColor(GRID)),
+            ('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#F8F9F9')]),
+            ('LINEBELOW',(0,0),(-1,0),.7,colors.HexColor(G)),
+            ('LINEBELOW',(0,-1),(-1,-1),.6,colors.HexColor(GRID)),
+            ('VALIGN',(0,0),(-1,-1),'TOP'),
+        ]))
+        _, table_height=table.wrap(image_width,height)
+        bottom=height-66-table_height
+        table.drawOn(pdf,side,bottom)
+        foot=Paragraph(escape(note),appendix_style)
+        _, note_height=foot.wrap(image_width,100)
+        foot.drawOn(pdf,side,bottom-note_height-12)
+        pdf.setFont(regular,9)
+        pdf.setFillColor(colors.HexColor(G))
+        pdf.drawCentredString(width/2,35,str(pdf.getPageNumber()))
         pdf.showPage()
     pdf.save()
 

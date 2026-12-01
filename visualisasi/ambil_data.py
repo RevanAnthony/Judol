@@ -111,7 +111,26 @@ def main():
          ['cakupan','nonpromosi','promosi','rasio','target_rasio','target_minimum'])
     domain_counts=(domains.groupby(['domain','label']).size().unstack(fill_value=0)
                    .assign(total=lambda a:a.sum(axis=1)).sort_values(['total','domain'],ascending=[False,True]))
-    dump(8,domain_counts.head(15).reset_index().assign(domain=lambda d:d.domain.map(aliases)))
+    top=domain_counts.head(15).reset_index()
+    local_review=table(AUDIT/'review_halaman.csv')[['id','versi','merek']]
+    brand_audit=ref.merge(local_review,on=['id','versi'],validate='one_to_one')
+    brand_audit=brand_audit.merge(table(AUDIT/'preprocessing.csv')[['id','versi','url_akhir']],
+                                 on=['id','versi'],validate='one_to_one')
+    brand_audit['website']=brand_audit.url_akhir.map(lambda u:extract(u).top_domain_under_public_suffix)
+    brand_audit.loc[brand_audit.merek.eq('') & brand_audit.judul.str.contains(r'\bSLOT777\b',case=False),
+                    'merek']='SLOT777'
+    def listed_brands(group):
+        counts=Counter(x for x in group.merek if x)
+        return ', '.join(f'{name} ({n})' if n>1 else name for name,n in sorted(
+            counts.items(), key=lambda x:(-x[1],x[0])))
+    brand_by_site={key:listed_brands(group) for key,group in brand_audit.groupby('website')}
+    top['website']=top.domain
+    top['merek_tercatat']=top.website.map(brand_by_site).fillna('')
+    top['label_acuan']=np.where(top.promosi.eq(0),'nonpromosi',np.where(top.nonpromosi.eq(0),'promosi','campuran'))
+    top['sumber_label']=np.where(top.promosi.eq(0),'Manual',
+                                np.where(top.nonpromosi.eq(0),'Audit berbantuan AI','Manual dan audit berbantuan AI'))
+    top['domain']=top.domain.map(aliases)
+    dump(8,top)
     dump(9,domain_counts.total.value_counts().reindex(range(1, int(domain_counts.total.max())+1),fill_value=0).rename_axis('halaman_per_domain').reset_index(name='domain'))
     dump(10,full.assign(karakter=full.teks.str.len(),domain=full.domain.map(aliases))[['domain','label','karakter','peruntukan']])
     binary=base64.b64decode((CRAWL/'baseline_publik/baseline_publik.joblib.b64').read_bytes())
@@ -136,8 +155,26 @@ def main():
     assert len(panel)==70 and panel.label.value_counts().to_dict()=={'nonpromosi':44,'promosi':26}
     assert set(errors.id)<=set(panel.id)
     threshold=1/(1+np.exp(-json.loads((CRAWL/'baseline_publik/metrik.json').read_text())['threshold']))
-    dump(13,errors.assign(domain=errors.domain.map(aliases),batas_probabilitas=threshold)[
-        ['domain','probabilitas_promosi','batas_probabilitas']])
+    # Curated example brands must appear literally in the stored page snapshot.
+    examples={
+        'cbssports.com': ('DraftKings','FanDuel','Fanatics Sportsbook','BetMGM'),
+        'si.com': ('BetMGM','Fanatics','bet365','Kalshi'),
+        'topendsports.com': ('FanDuel','DraftKings','BetMGM'),
+    }
+    error_rows=errors.merge(full[['id','domain','teks']],on=['id','domain'],validate='one_to_one')
+    error_rows['website']=error_rows.domain
+    def checked_examples(row):
+        names=examples.get(row.website,())
+        if any(name.casefold() not in row.teks.casefold() for name in names):
+            raise ValueError(f'Merek tidak ditemukan pada snapshot: {row.id}')
+        return ', '.join(names)
+    error_rows['contoh_merek']=[checked_examples(row) for row in error_rows.itertuples()]
+    error_rows['domain_dirujuk']=np.where(error_rows.website.eq('scamadviser.com'),
+                                         'situs-judi-online-hebat.net','')
+    target=error_rows[error_rows.domain_dirujuk.ne('')]
+    assert all(r.domain_dirujuk in r.teks for r in target.itertuples())
+    dump(13,error_rows.assign(domain=error_rows.domain.map(aliases),batas_probabilitas=threshold)[
+        ['domain','website','label','prediksi','probabilitas_promosi','batas_probabilitas','contoh_merek','domain_dirujuk']])
     dump(14,[(f'Fold {j}',r['train_anchor_f1'],r['held_f1']) for j,r in enumerate(v9['fold'],1)] +
             [('Rata-rata',v9['mean_train_anchor_f1'],v9['mean_held_f1'])],['fold','dalam_fold','ditahan'])
     labels=['Nonpromosi','Promosi']

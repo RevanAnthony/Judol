@@ -1,6 +1,6 @@
-domain,probabilitas_promosi,batas_probabilitas
-Domain 137,0.3542358605765607,0.5621765008857981
-Domain 23,0.5310124447282781,0.5621765008857981
-Domain 143,0.4026693031620507,0.5621765008857981
-Domain 47,0.31579385231054846,0.5621765008857981
-Domain 167,0.49624142764993373,0.5621765008857981
+domain,website,label,prediksi,probabilitas_promosi,batas_probabilitas,contoh_merek,domain_dirujuk
+Domain 137,scamadviser.com,promosi,nonpromosi,0.3542358605765607,0.5621765008857981,,situs-judi-online-hebat.net
+Domain 23,cbssports.com,promosi,nonpromosi,0.5310124447282781,0.5621765008857981,"DraftKings, FanDuel, Fanatics Sportsbook, BetMGM",
+Domain 143,si.com,promosi,nonpromosi,0.4026693031620507,0.5621765008857981,"BetMGM, Fanatics, bet365, Kalshi",
+Domain 47,honestbettingreviews.com,promosi,nonpromosi,0.31579385231054846,0.5621765008857981,,
+Domain 167,topendsports.com,promosi,nonpromosi,0.49624142764993373,0.5621765008857981,"FanDuel, DraftKings, BetMGM",

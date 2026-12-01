@@ -1,6 +1,6 @@
 # Kandidat diagram laporan klasifikasi
 
-Buka [pratinjau A4 dengan caption](pratinjau_laporan.pdf), [galeri 20 gambar](galeri.png) atau [caption dan sumber data](captions.csv). PNG dan SVG tersedia di [pilihan/](pilihan/), sedangkan tabel untuk Tableau tersedia di [data/](data/).
+Buka [pratinjau A4 dengan caption](pratinjau_laporan.pdf), [galeri 20 gambar](galeri.png) atau [caption dan sumber data](captions.csv). PNG dan SVG tersedia di [pilihan/](pilihan/), sedangkan tabel untuk Tableau tersedia di [data/](data/). [Tabel nama situs, label, dan merek](situs_dan_merek.md) mendampingi gambar 08 dan 13.
 
 ## Rekomendasi untuk laporan
 
@@ -30,7 +30,7 @@ python visualisasi/ambil_data.py \
   --snapshot-ronde2 /lokal/snapshot_ronde2.csv
 ```
 
-Untuk membuka nama domain, gunakan `python visualisasi/buat_gambar.py --tampilkan_domain`. Mode ini memerlukan `visualisasi/_private/peta_domain.csv` dan menyimpan hasil di `_private/`.
+Gambar 08 dan 13 menampilkan nama situs yang diterbitkan pada tabel pendamping. Untuk membuka pemetaan lokal lainnya, gunakan `python visualisasi/buat_gambar.py --tampilkan_domain`. Mode ini memerlukan `visualisasi/_private/peta_domain.csv` dan menyimpan hasil di `_private/`.
 
 ## Font dan asumsi
 
