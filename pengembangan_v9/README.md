@@ -12,7 +12,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Ekstrak paket privat V6 ke `input_privat/v6/` dengan nama asli `partition_PRIVATE.csv` dan `label_AI_V6_PRIVATE.csv`. Direktori input dan hasil diabaikan Git. Bagikan metrik agregat setelah pemeriksaan privasi. Rute privat alternatif dapat ditentukan dengan `--v6` dan `--out`.
+Ekstrak paket privat V6 ke `input_privat/Judol_V6_Rekonstruksi/` dengan nama asli `partition_PRIVATE.csv` dan `label_AI_V6_PRIVATE.csv`. Direktori input dan hasil diabaikan Git. Bagikan metrik agregat setelah pemeriksaan privasi. Rute privat alternatif dapat ditentukan dengan `--v6` dan `--out`.
 
 ## 1. Crawling dan audit label
 
@@ -25,12 +25,27 @@ Untuk memperluas pilot, isi manifest berkolom `url,sumber,izin` dengan URL publi
 
 Crawler berjalan secara serial, menyelingi sumber dengan seed 42, membatasi percobaan per domain terdaftar, dan mengikuti robots.txt. Alihan HTTP serta respons 403, 429, CAPTCHA dan paywall dilewati ketika pembatasan terdeteksi. Untuk meneruskan checkpoint, gunakan direktori hasil yang sama dan naikkan batas total secara bertahap. Batas mencakup percobaan lama. URL yang gagal tetap tercatat. Setelah masalah akses teratasi, percobaan ulang yang diizinkan dapat menggunakan direktori pilot baru. Gunakan satu proses per direktori hasil.
 
-Periksa isi dan tujuan halaman satu per satu di `hasil/audit_label.csv`. Set `status_verifikasi` ke `terverifikasi_manusia` dan isi `pemeriksa` hanya setelah telaah. Isi `penilaian_manual` dengan `general_negative` bila halaman bebas promosi dan tidak membahas judi daring, atau `hard_negative` bila membahas judi daring tanpa ajakan atau rujukan untuk bermain. Gunakan `review_required` untuk isi ambigu. Tandai halaman yang ternyata menawarkan judi sebagai `promosi`. Hanya dua kategori negatif terverifikasi masuk train. Kolom isi snapshot dibangun kembali dari hasil crawl. Entri telaah sebelumnya dipertahankan jika URL dan hash snapshot cocok.
+Crawler V3.1 dan tesnya tersedia dari handoff publik. Dekode aset dan jalankan tes tanpa akses web:
+
+```bash
+python handoff.py dekode-crawler --out hasil/crawler_v3_1
+python hasil/crawler_v3_1/test_crawl_nonpromosi_v3_1.py
+```
+
+Jalankan pilot V3.1 lokal untuk empat seed jurnal dari handoff. Pilot memakai referensi publik untuk deduplikasi awal, satu URL per domain, tanpa pengulangan otomatis. Keluaran tercatat di `hasil/crawl_v31/`. Perluasan koleksi V3.1 memakai audit lengkap V6 sebagai `--existing` di launcher Kaggle. Impor hasil ke antrean audit V9:
+
+```bash
+python handoff.py pilot-v31
+python handoff.py impor-kandidat --kandidat hasil/crawl_v31/nonpromosi_candidates.csv
+python data_v9.py audit
+```
+
+Periksa isi dan tujuan halaman di `hasil/audit_label.csv`. Kandidat yang disahkan peneliti sebagai nonpromosi memakai `manual_label=nonpromosi`, `keputusan_audit=approve`, `approved_for_training=yes`, dan `penilai` yang terisi. Isi `penilaian_manual` dengan `general_negative` untuk halaman bebas promosi yang tidak membahas judi daring, atau `hard_negative` untuk pembahasan judi daring tanpa ajakan/rujukan bermain. Gunakan `manual_label=review_required` untuk isi ambigu, atau `manual_label=promosi` untuk halaman yang menawarkan judi. Entri telaah manusia dipertahankan berdasarkan ID kandidat yang mengikat URL dan snapshot. Kandidat asal V3.1 diperiksa terhadap daftar domain stress hasil reproduksi V8 sebelum bisa masuk train.
 
 ## 2. Preprocessing dan target
 
 ```bash
-python data_v9.py siapkan --v6 input_privat/v6
+python data_v9.py siapkan --v6 input_privat/Judol_V6_Rekonstruksi
 ```
 
 Periksa `audit_preprocessing.json` untuk jumlah anchor, weak positive, dan kebutuhan negatif. Kesenjangan dihitung dari baris yang benar-benar dipakai pelatihan. Selisih anchor dan bobot awal weak positive dilaporkan terpisah. Batas jumlah crawling ditambah sesuai perolehan kandidat valid setelah review. Pertahankan cap per domain.
@@ -40,20 +55,21 @@ URL, hash isi, domain terdaftar, judul dan kemiripan teks diperiksa terhadap V6.
 ## 3. Reproduksi dan pelatihan
 
 ```bash
-python model_v9.py repro-v6 --v6 input_privat/v6
-python model_v9.py latih --v6 input_privat/v6
+python model_v9.py repro-v6 --v6 input_privat/Judol_V6_Rekonstruksi
+python handoff.py repro-v8 --input-root input_privat
+python model_v9.py latih --v6 input_privat/Judol_V6_Rekonstruksi
 ```
 
 Reproduksi menjalankan kode asli V6 pada salinan sementara input. V9 memakai fitur TF-IDF historis pada kata (1–2 gram) dan karakter (`char_wb`, 2–5 gram), dikombinasikan dengan tiga estimator linear. Bobot awal weak positive adalah 0,20. Pembobotan grup dan kelas mengikuti logika V6. Enam fit CPU menghasilkan grid 30 kombinasi model dan threshold. Model dipilih menurut Macro-F1 validasi, recall nonpromosi, recall promosi, kemudian jarak threshold dari nol. Eksperimen undersampling publik V6 memberi hasil di bawah model beku sehingga V9 memprioritaskan pembobotan.
 
-Jalankan V8 menggunakan kode, dataset, konfigurasi dan partisi V8 asli setelah tersedia. Simpan prediksi untuk ID panel V6 berupa `id,label_AI,prediksi,skor_keputusan` dan dokumentasikan sumber kode, dataset, seed serta threshold. Skor keputusan opsional dan harus naik menuju kelas promosi. File prediksi dapat diperiksa kesesuaian ID dan labelnya oleh evaluator. Verifikasi cara pelatihan V8 memerlukan artefak V8.
+Perintah reproduksi V8 memakai skrip asli dari handoff. Siapkan input V8 di `input_privat/` mengikuti struktur [handoff](../pengembangan_v9_2026_12_01/HANDOFF_CODEX.md). Setelah memvalidasi hash V6, perintah menjalankan dua model beku V6/V8, membandingkan matriks dengan hasil historis, dan menyiapkan prediksi V8 untuk evaluator. Skor keputusan V8 opsional dan harus naik menuju kelas promosi. Evaluator memeriksa ID, label, dan versi jika kolom versi tersedia.
 
 ## 4. Evaluasi beku
 
 ```bash
-python model_v9.py evaluasi --v6 input_privat/v6
+python model_v9.py evaluasi --v6 input_privat/Judol_V6_Rekonstruksi
 # Saat hasil reproduksi V8 dan audit tipe negatif test tersedia:
-python model_v9.py evaluasi --v6 input_privat/v6 \
+python model_v9.py evaluasi --v6 input_privat/Judol_V6_Rekonstruksi \
   --prediksi-v8 input_privat/prediksi_v8.csv --audit-test input_privat/audit_test.csv
 ```
 

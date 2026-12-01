@@ -15,6 +15,7 @@ from siapkan import sanitized, skeleton
 POS, NEG = "promosi", "nonpromosi"
 V6 = REPO / "pengembangan_v6_2026_12_01"
 CATEGORIES = {"general_negative", "hard_negative"}
+HUMAN_FIELDS = ["penilaian_manual", "manual_label", "keputusan_audit", "penilai", "tanggal_audit", "approved_for_training", "catatan"]
 PARTITION = "partition_PRIVATE.csv"
 LABELS = "label_AI_V6_PRIVATE.csv"
 
@@ -60,12 +61,30 @@ def frozen_v6(directory):
 def audit(out):
     candidates = read(out / "dataset_nonpromosi_baru.csv")
     path = out / "audit_label.csv"
+    candidates["candidate_id"] = [digest(canonical(url) + "|" + snapshot)
+                                  for url, snapshot in zip(candidates.url, candidates.snapshot_id)]
+    candidates["jenis_kandidat"] = candidates.kategori_kandidat
+    candidates["label_ai_recommendation"] = np.where(candidates.kategori_kandidat.eq("review_required"),
+                                                      "review_required", NEG)
+    candidates["split"] = "candidate_train"
     if path.exists():
-        old = read(path)
-        fields = ["url", "snapshot_id", "status_verifikasi", "penilaian_manual", "pemeriksa"]
-        candidates = candidates.drop(columns=fields[2:]).merge(
-            old[fields], on=fields[:2], how="left", validate="one_to_one")
-        candidates = candidates.fillna({"status_verifikasi": "weak_label", "penilaian_manual": "", "pemeriksa": ""})
+        prior = read(path)
+        if "candidate_id" in prior:
+            fields = ["candidate_id", *HUMAN_FIELDS]
+            for field in HUMAN_FIELDS:
+                if field not in prior:
+                    prior[field] = ""
+            candidates = candidates.drop(columns=HUMAN_FIELDS, errors="ignore").merge(
+                prior[fields], on="candidate_id", how="left", validate="one_to_one")
+            candidates[HUMAN_FIELDS] = candidates[HUMAN_FIELDS].fillna("")
+        else:
+            fields = ["url", "snapshot_id", "status_verifikasi", "penilaian_manual", "pemeriksa"]
+            candidates = candidates.drop(columns=fields[2:]).merge(
+                prior[fields], on=fields[:2], how="left", validate="one_to_one")
+            candidates = candidates.fillna({"status_verifikasi": "weak_label", "penilaian_manual": "", "pemeriksa": ""})
+    for field in HUMAN_FIELDS:
+        if field not in candidates:
+            candidates[field] = ""
     candidates.to_csv(path, index=False)
     return candidates
 
@@ -108,7 +127,8 @@ def prepare(directory, out):
         raise ValueError("Distribusi train berbeda dari konfigurasi V6.")
     target = max(0, positive + weak_positive - negative)
     current = audit(out)
-    ok = (current.status_verifikasi.eq("terverifikasi_manusia") & current.pemeriksa.str.strip().ne("")
+    ok = (current.manual_label.eq(NEG) & current.keputusan_audit.eq("approve")
+          & current.approved_for_training.eq("yes") & current.penilai.str.strip().ne("")
           & current.penilaian_manual.isin(CATEGORIES))
     selected = current[ok].copy()
     urls, hashes = reference_keys()
@@ -116,6 +136,10 @@ def prepare(directory, out):
     hashes.update(data.clean.map(norm).map(digest))
     hashes.update(data.hash_teks_rekonstruksi)
     domains = set(data.url_akhir.map(site)) | set(data.site_group)
+    stress_domains = set()
+    reproduced = out / "repro_v8/metrik.json"
+    if reproduced.is_file():
+        stress_domains.update(json.loads(reproduced.read_text())["held_domains"])
     rejected = {}
     eligible = []
     for r in selected.itertuples():
@@ -126,6 +150,10 @@ def prepare(directory, out):
             reason = "metadata_tidak_valid"
         elif url in urls or text_hash in hashes or digest(norm(sanitized(r.isi))) in hashes:
             reason = "url_atau_hash_lama"
+        elif getattr(r, "asal_import", "") == "crawler_v3_1" and not reproduced.is_file():
+            reason = "domain_stress_v8_belum_tersedia"
+        elif r.domain in stress_domains:
+            reason = "domain_stress_v8"
         elif r.domain in domains:
             reason = "domain_v6"
         if reason:
@@ -170,7 +198,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tahap", choices=["audit", "siapkan"])
-    parser.add_argument("--v6", type=Path, default=Path("input_privat/v6"))
+    parser.add_argument("--v6", type=Path, default=Path("input_privat/Judol_V6_Rekonstruksi"))
     parser.add_argument("--out", type=Path, default=Path("hasil"))
     args = parser.parse_args()
     try:

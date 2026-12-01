@@ -144,6 +144,8 @@ def baseline(path, test):
             or not data.prediksi.isin(CLASSES).all()):
         raise ValueError(f"Prediksi {path.name} harus mencakup tepat seluruh ID panel test berlabel V6.")
     data = data.set_index("id").loc[test.id]
+    if "versi" in data and not np.array_equal(data.versi.to_numpy(), test.versi.to_numpy()):
+        raise ValueError(f"Versi snapshot panel di {path.name} berbeda.")
     if not np.array_equal(data.label_AI.to_numpy(), test.label_AI.to_numpy()):
         raise ValueError(f"Label acuan panel di {path.name} berbeda.")
     scores = None
@@ -210,6 +212,9 @@ def evaluate(directory, out, v8, test_audit):
     v6 = out / "repro_v6_prediksi_test_PRIVATE.csv"
     if v6.exists():
         predictions["V6"] = baseline(v6, test)
+    if v8 is None:
+        generated_v8 = out / "repro_v8_prediksi_test_PRIVATE.csv"
+        v8 = generated_v8 if generated_v8.is_file() else None
     if v8:
         predictions["V8"] = baseline(v8, test)
     known_domains = set(read(merged).query("split == 'train'").site_group)
@@ -252,7 +257,7 @@ def evaluate(directory, out, v8, test_audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tahap", choices=["repro-v6", "latih", "evaluasi"])
-    parser.add_argument("--v6", type=Path, default=Path("input_privat/v6"))
+    parser.add_argument("--v6", type=Path, default=Path("input_privat/Judol_V6_Rekonstruksi"))
     parser.add_argument("--out", type=Path, default=Path("hasil"))
     parser.add_argument("--prediksi-v8", type=Path)
     parser.add_argument("--audit-test", type=Path)

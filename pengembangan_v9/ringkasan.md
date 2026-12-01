@@ -1,6 +1,6 @@
 # Audit penelitian dan pilot V9
 
-Audit dilakukan terhadap GitHub `RevanAnthony/Judol` pada commit `2e55e1d17bd7eb2b5c7f70574e8b0734633e9198`. Repositori publik menampilkan branch `main`, dua tag laporan, dan tidak menampilkan aset rilis atau artefak Actions berisi data V6/V8. Pengembangan dipisahkan ke branch lokal `pengembangan/v9`.
+Audit dilakukan terhadap GitHub `RevanAnthony/Judol` pada commit `2e55e1d17bd7eb2b5c7f70574e8b0734633e9198`. Audit lanjutan mengambil branch GitHub `codex/v9-handoff-20261201` pada commit `d54d98a7851ce3cb0e32aad674f3ec78ffd2e042`, lalu menerapkan pipeline awal ke branch lokal `pengembangan/v9-handoff`. Handoff menyediakan crawler V3.1, 65 seed URL, 33 sumber arsip, tes crawler, kode V8, metrik agregat, dan template audit dengan nol baris penilaian. Paket riset privat disebut dalam dokumentasi handoff dan disediakan lewat jalur terpisah.
 
 ## Kondisi awal dan data
 
@@ -40,7 +40,7 @@ Pilot pada 1 Desember 2026 memakai tiga sumber Wikimedia dengan ketentuan penggu
 
 Halaman hukum tentang perjudian umum masuk antrean tinjau karena konteks daring kurang jelas. Semua kategori awal adalah weak label. Confidence adalah indikator aturan yang rendah. Audit menyimpan URL, domain, judul, isi, kategori, alasan, confidence, status, penilaian dan pemeriksa. Isi sumber dan data per halaman disimpan lokal di `hasil/`.
 
-Crawler mempertahankan normalisasi URL dan kebijakan HTTP V3 yang tersedia, serta menambahkan checkpoint SQLite, cap domain, round-robin deterministik, pencatatan status HTTP dan penanganan blok abstrak OJS. Ekstraksi OJS lulus uji HTML sintetis. Pilot ini tidak mencakup OJS, berita, universitas atau institusi pemerintah. Gunakan sumber tersebut dalam tahap berikutnya setelah memeriksa akses dan lisensi.
+Crawler pilot mempertahankan normalisasi URL dan kebijakan HTTP V3, serta menambahkan checkpoint SQLite, cap domain, round-robin deterministik, pencatatan status HTTP dan penanganan blok abstrak OJS. Ekstraksi OJS lulus uji HTML sintetis. Pilot Wikimedia mencakup halaman ensiklopedia dan dokumen hukum. Crawler V3.1 kemudian lulus 20 tes bawaannya, termasuk deteksi lisensi, deduplikasi, ekstraksi dan round-robin. Pilot V3.1 mencoba empat seed artikel akademik, satu per domain, dengan referensi publik dan tanpa pengulangan otomatis. Keempatnya berhasil sebagai kandidat hard negative. Tiga halaman memakai ekstraksi `.obj_article_details`, satu memakai `main article`. Tiga mencantumkan CC BY 4.0 dan satu CC BY-SA 4.0. Log dan checkpoint tersimpan di `hasil/crawl_v31/`. Antrean gabungan berisi tujuh snapshot, yaitu lima kandidat hard negative, satu general negative dan satu perlu ditinjau. Belum ada persetujuan manusia. Baris stress dikeluarkan dan kandidat asal V3.1 memerlukan daftar domain stress sebelum masuk training.
 
 ## Preprocessing dan pemodelan
 
@@ -51,11 +51,13 @@ Pemeriksaan V9 membandingkan input V6 dengan hash label dan hash ID/grup/split d
 | Model | Macro-F1 pada panel V6 | Status |
 |---|---:|---|
 | V6 | 0,8778 | Dihitung ulang dari matriks historis yang dipublikasikan. Pelatihan ulang menunggu file privat V6. |
-| V8 | — | Angka 0,9127 dan penurunan validasi yang disebut dalam brief belum terverifikasi. Kode, konfigurasi, partisi, data V8 dan notebook crawler V3.1 tidak ditemukan. |
+| V8 | 0,9127 | Dihitung ulang dari matriks historis dalam handoff. Pelatihan ulang menunggu data privat. |
 | V9 | — | Alur diverifikasi dengan data sintetis. Pelatihan penelitian menunggu paket V6 dan kandidat negatif terverifikasi manusia. |
 
 Panel V6 historis berisi 99 halaman, yaitu 90 promosi dan 9 nonpromosi. Matriks model SGD adalah TN 7, FP 2, FN 2 dan TP 88. Accuracy 0,9596, precision dan recall nonpromosi masing-masing 0,7778, precision dan recall promosi masing-masing 0,9778. Interval bootstrap Macro-F1 95% yang dipublikasikan adalah 0,7119–0,9734. Panel historis tersebut berisi dua gelombang arsip, 71 baris arsip dasar dan 28 baris arsip historis tambahan. Sembilan negatif dan acuan silver membatasi kesimpulan. Keluaran evaluasi V9, prediksi, korpus gabungan, dan visualisasi penelitian menunggu input asli.
 
+Pada validasi 81 halaman, Macro-F1 historis adalah 0,9671 untuk V6 dan 0,8613 untuk V8. Pada uji V6, matriks V8 adalah TN 8, FP 1, FN 2, TP 88. Dengan sembilan negatif, selisih uji berasal dari satu false positive lebih sedikit. CI bootstrap historis uji V8 adalah 0,7894–1,0000 dan bertumpang tindih dengan CI V6. Stress panel berisi 15 negatif saja. V6 mengenali 14 dan V8 mengenali 15, sehingga Macro-F1 dua kelas tidak terdefinisi. Histori V8 mencatat 100 kandidat awal, 68 unik setelah penyaringan, 53 kandidat latih dan 15 stress holdout. Angka ini berasal dari agregat handoff. Label kandidat tambahan V8 belum disahkan manusia.
+
 ## Kelanjutan
 
-Sediakan `partition_PRIVATE.csv` dan `label_AI_V6_PRIVATE.csv` dari paket V6 asli, serta kode atau notebook V8, crawler V3.1, data, partisi dan konfigurasi V8. Tinjau audit kandidat agar rute pelatihan memakai label negatif yang disahkan. Perluas koleksi ke penerbit berbeda dan siapkan panel konfirmasi independen dengan sejumlah negatif yang memadai, termasuk hard negative yang mirip sumber serta templat promosi. Pertahankan hasil dan definisi panel historis V6 sebagai pembanding.
+Lampirkan privat `Judol_V6_Eksperimen_PRIVATE.zip` dan `Judol_V8_Eksperimen_Hasil_PRIVATE.zip`, atau letakkan isi yang diperlukan pada struktur input README. Verifikasi hash partisi V6, jalankan reproduksi V8 terhadap kandidat V3/V3.1, dan pertahankan domain stress di luar train. Kandidat V9 yang masuk model memerlukan persetujuan peneliti. File audit lokal memuat formulir handoff dan tipe negatif yang dapat diisi peneliti.
