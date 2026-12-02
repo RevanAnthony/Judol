@@ -99,7 +99,7 @@ export function TeamReviews() {
                   const r = read().find((i) => i.id === chosen);
                   if (!r) return;
                   await api("/api/reviews", "POST", {
-                    text: r.text,
+                    text: Array.from(r.text).slice(0,3200).join(""),
                     result: r.result,
                   });
                   choose("");
@@ -110,7 +110,7 @@ export function TeamReviews() {
                 }
               }}
             >
-              Salin teks dan hasil ke akun
+              Salin 3.200 karakter pertama dan prediksi baseline ke akun
             </button>
             <button
               onClick={async () => {

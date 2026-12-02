@@ -6,6 +6,7 @@ export const states = [
   "Perlu pemeriksaan ulang",
 ] as const;
 export type Result = {
+  inspection?: {policy:string;label:string;basis:string;decision:number;start:number;end:number;covered:number;passages:number};
   label: string;
   score: number;
   decision: number;
@@ -42,7 +43,7 @@ export function add(text: string, result: Result) {
   if (items.length >= 80) throw Error("Antrean lokal penuh (80 pemeriksaan).");
   items.unshift({
     id: crypto.randomUUID(),
-    text: Array.from(text).slice(0, 3200).join(""),
+    text,
     result,
     history: [],
   });

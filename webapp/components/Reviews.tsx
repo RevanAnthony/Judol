@@ -77,7 +77,7 @@ export function Reviews() {
         .map((r) => (
           <details key={r.id} className="card">
             <summary>
-              {r.result.label} · prioritas{" "}
+              {r.result.inspection?.label ?? r.result.label} · prioritas baseline{" "}
               {r.result.score >= hi
                 ? "tinggi"
                 : r.result.score >= lo
@@ -85,7 +85,7 @@ export function Reviews() {
                   : "rendah"}{" "}
               · {r.history.at(-1)?.status || states[0]}
             </summary>
-            <p>{r.text}</p>
+            <p>{r.text}</p>{r.result.inspection && <p>Baseline: {r.result.label}. Rentang bukti pemeriksaan: karakter {r.result.inspection.start+1}–{r.result.inspection.end}.</p>}
             <form
               onSubmit={(e) => {
                 e.preventDefault();

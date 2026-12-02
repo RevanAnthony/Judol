@@ -155,7 +155,7 @@ export function Scanner() {
               </label>
             )}
             <p className="meta">
-              Model membaca 3.200 karakter pertama. Teks dikirim ke layanan
+              Baseline membaca 3.200 karakter pertama. Aplikasi juga memeriksa bagian lanjutan dan konteks peringatan yang mengutip iklan. Teks dikirim ke layanan
               inferensi untuk pemeriksaan ini.
             </p>
             <button
@@ -178,10 +178,17 @@ export function Scanner() {
           {results.map((r, i) => (
             <details key={i} open={results.length === 1}>
               <summary>
-                Baris {i + 1} · {r.label} · skor {fmt(r.score * 100)}%
+                Baris {i + 1} · {r.inspection?.label ?? r.label} · hasil pemeriksaan
               </summary>
+              {r.inspection && <p>{({
+                teks_singkat:"Masukkan setidaknya satu kalimat agar konteks halaman dapat diperiksa.",
+                baseline:"Dasar hasil: bagian pertama.",
+                bagian_lanjutan:"Dasar hasil: bagian lanjutan.",
+                kalimat_lanjutan:"Dasar hasil: kalimat ajakan pada bagian lanjutan.",
+                konteks_peringatan:"Dasar hasil: penulis memperingatkan pembaca. Skor konteks dihitung kembali dengan mengeluarkan kutipan iklan."
+              } as Record<string,string>)[r.inspection.basis]} Rentang bukti: karakter {r.inspection.start+1}–{r.inspection.end} dari {r.inspection.covered}. Skor keputusan pada bukti: {fmt(r.inspection.decision,4)}.</p>}
               <p>
-                Skor promosi belum terkalibrasi. Skor keputusan{" "}
+                Baseline penelitian: {r.label} ({fmt(r.score*100)}%). Skor promosi belum terkalibrasi. Skor keputusan{" "}
                 {fmt(r.decision, 4)} dengan ambang +{fmt(r.threshold)}.{" "}
                 {r.length} karakter dianalisis
                 {r.truncated ? " (teks terpotong)" : ""}.
@@ -190,7 +197,7 @@ export function Scanner() {
                 {r.model} · {new Date(r.checked).toLocaleString("id-ID")} ·{" "}
                 {r.review}
               </p>
-              <h3>Kontribusi potongan karakter</h3>
+              <h3>Kontribusi karakter pada skor baseline</h3>
               <p>
                 Bobot model dikalikan nilai TF-IDF. Nilai positif mendorong skor
                 ke arah promosi.
@@ -219,6 +226,11 @@ export function Scanner() {
                   results.map((r, i) => ({
                     baris: i + 1,
                     prediksi: r.label,
+                    hasil_pemeriksaan: r.inspection?.label ?? r.label,
+                    dasar: r.inspection?.basis,
+                    skor_keputusan_bukti: r.inspection?.decision,
+                    awal_bukti: (r.inspection?.start ?? 0)+1,
+                    akhir_bukti: r.inspection?.end ?? r.length,
                     skor: r.score,
                     keputusan: r.decision,
                     ambang: r.threshold,

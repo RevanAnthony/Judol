@@ -43,6 +43,20 @@ class Predictions(unittest.TestCase):
         self.assertEqual(rows[-1]["length"],3200)
         self.assertEqual(self.client.post("/api/predict",json={"text":texts[0]},headers=self.headers).json()["label"],rows[0]["label"])
 
+    def test_context_and_remainder(self):
+        warning = "Waspadai pesan ‘daftar slot gacor sekarang, bonus deposit dan jackpot’. Ini contoh iklan judi online dalam pelatihan literasi digital. Jangan ikuti ajakannya."
+        offer = "Daftar untuk bermain judi online dan klaim bonus deposit sekarang."
+        prefix = "Catatan kegiatan warga membahas jadwal pertemuan dan kebutuhan alat tulis. " * 50
+        samples = [warning, prefix + offer, warning + " " + offer, "Bonus"]
+        rows = self.client.post("/api/predict-batch",json={"items":[{"text":s} for s in samples]},headers=self.headers).json()["results"]
+        self.assertEqual([r["inspection"]["label"] for r in rows],
+                         ["nonpromosi","promosi","promosi","konteks belum cukup"])
+        self.assertEqual(rows[0]["inspection"]["basis"],"konteks_peringatan")
+        hit = rows[1]["inspection"]
+        self.assertGreater(hit["start"], 3200)
+        self.assertEqual(samples[1][hit["start"]:hit["end"]].strip(), offer)
+        self.assertEqual(rows[1]["label"], "nonpromosi")
+
     def test_access_and_input(self):
         self.assertEqual(self.client.get("/api/health").status_code,200)
         self.assertEqual(self.client.get("/api/model-info").json()["threshold"],.25)

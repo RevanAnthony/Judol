@@ -17,6 +17,12 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).parent
+# Vercel may import main.py directly from the backend root.
+if __package__:
+    from .inspection import inspect
+else:
+    from inspection import inspect
+
 META = json.loads((ROOT / "model.json").read_text())
 VERSION = "baseline_publik@" + META["sha256"]["model"][:12]
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -84,6 +90,7 @@ def classify(samples):
         terms = sorted(((str(names[j]),float(x*clf.coef_[0,j])) for j,x in zip(row.indices,row.data)),key=lambda t:t[1])
         results.append(dict(label="promosi" if decisions[i]>=META["threshold"] else "nonpromosi",
             score=float(probabilities[i]),decision=float(decisions[i]),threshold=META["threshold"],
+            inspection=inspect(sample.text, vec, clf, META["threshold"], decisions[i]),
             positive=[t for t in reversed(terms) if t[1]>0][:5],negative=[t for t in terms if t[1]<0][:5],
             length=min(len(sample.text),3200),truncated=len(sample.text)>3200,model=VERSION,
             checked=datetime.now(timezone.utc).isoformat(), review="Belum diperiksa"))
