@@ -1,0 +1,15 @@
+__pycache__/
+.cache/
+*.lock
+.panel-*/
+.hasil-*/
+MANIFEST.csv
+/anotasi_buta*.csv
+snapshot.json
+log_crawl.csv
+kunci.json
+hasil/
+mulai_evaluasi.json
+kecocokan_kedua.json
+hasil_ulang_*/
+mulai_ulang_*.json

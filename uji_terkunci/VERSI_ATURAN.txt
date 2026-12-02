@@ -1,0 +1,7 @@
+Tanggal pembekuan: 2026-12-02
+PR: https://github.com/RevanAnthony/Judol/pull/4
+Commit: c374e199d5d9ae4ca7ef2978ca02a69acaabd925
+Status yang diuji: inspection.label (empat status pemeriksaan-konteks-v2)
+Artefak baseline SHA-256: 9c60bc161f0799ed2d3f862b2c1005b0ee37be5a03120c5ba2589ec07e7281da
+Ambang decision_function baseline: +0,25
+Perubahan aturan berdasarkan hasil panel ini dilarang. Penggunaan ulang dengan aturan lain harus berlabel "uji ulang, tidak lagi buta".

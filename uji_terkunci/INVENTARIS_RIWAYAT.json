@@ -1,0 +1,40 @@
+{
+  "domain": 5634,
+  "sumber_terbaca": 613,
+  "teks_unik": 17476,
+  "arsip_terenkripsi": [
+    "data_penelitian_terenkripsi/Checkpoint_V4_AES.zip",
+    "data_penelitian_terenkripsi/Panel_Tambahan_AES.zip",
+    "data_penelitian_terenkripsi/gabungan_PRIVATE_AES.zip",
+    "data_penelitian_terenkripsi/label_dev2_AES.zip",
+    "data_penelitian_terenkripsi/label_dev_AES.zip",
+    "evaluasi_domain_2026_12_01/Checkpoint_Audit_Prospektif_AES.zip",
+    "evaluasi_domain_2026_12_01/Checkpoint_Evaluasi_AES.zip",
+    "evaluasi_domain_2026_12_01/Hasil_30_Penilai_1_AES.zip",
+    "evaluasi_domain_2026_12_01/Riwayat_Parsial_AES.zip",
+    "evaluasi_domain_2026_12_01/Validasi_30_Halaman_AES.zip",
+    "hasil_paket_penyerahan/CSV_Teks_Bersih_V4_AES.zip",
+    "laporan_final_2026_11_30/Paket_Final_Lengkap_AES.zip"
+  ],
+  "refs": [
+    "c374e199d5d9ae4ca7ef2978ca02a69acaabd925",
+    "2c954726f8ef94844a5f7cb8ba400102ac20b4af",
+    "6e30d1dc95d45f0085aea105b8da7fa83eb67cbe",
+    "eb920406f7ef881d55a9ef1178a1a29e7328ee4d",
+    "ee33697369ba53ad63dfc9f85f036f0c0da3c293",
+    "d54d98a7851ce3cb0e32aad674f3ec78ffd2e042"
+  ],
+  "snapshot_lokal": [
+    "batch_snapshot_ronde2.csv",
+    "keempat_snapshot_ronde2.csv",
+    "ketiga_snapshot_ronde2.csv",
+    "lanjutan_snapshot_ronde2.csv",
+    "pilot_40_kandidat.csv",
+    "pilot_40_kandidat_gabungan.csv",
+    "pilot_editorial_kandidat.csv",
+    "pilot_gabungan_kandidat_pilot.csv",
+    "pilot_gelombang2_kandidat.csv",
+    "pilot_judol_kandidat_pilot.csv"
+  ],
+  "cakupan": "BELUM_DICEK_PENUH"
+}
