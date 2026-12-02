@@ -4,21 +4,20 @@ import Link from "next/link";
 import Papa from "papaparse";
 import {
   ShieldCheck,
-  ScanText,
+  TriangleAlert, CircleCheck, CircleHelp, ClipboardList,
   Files,
   ClipboardCheck,
   ChartColumn,
   BookOpen,
   Home,
   Database,
-  LockKeyhole,
+
 } from "lucide-react";
 import { base, downloadCSV, fmt } from "@/lib/shared";
 import "./demo.css";
 
 const pages = [
   ["", "Beranda", Home],
-  ["teks", "Cek teks", ScanText],
   ["csv", "Unggah CSV", Files],
   ["verifikasi", "Verifikasi manual", ClipboardCheck],
   ["dashboard", "Dashboard", ChartColumn],
@@ -38,7 +37,7 @@ const names: Record<Status, string> = {
   "perlu verifikasi": "Perlu verifikasi manual",
 };
 const reasons: Record<string, string> = {
-  baseline: "Model menilai pola bahasa pada bagian awal teks.",
+
   bagian_lanjutan: "Pola bahasa pada bagian lanjutan memengaruhi hasil.",
   kalimat_lanjutan:
     "Model menemukan indikasi ajakan pada kalimat di bagian lanjutan.",
@@ -56,6 +55,7 @@ type Row = {
   status: Status;
   reason: string;
   manual?: Decision;
+  queued?: boolean;
 };
 type Panel = { n: number; f1: number; ci: number[] } | null;
 const key = "contentguard.prototype.v1";
@@ -67,7 +67,8 @@ const excerpt = (s: string) => {
   return chars.length <= 200 ? s : chars.slice(0, 199).join("") + "…";
 };
 function Badge({ s }: { s: Status }) {
-  return <span className={"badge tone" + statuses.indexOf(s)}>{names[s]}</span>;
+  const Icon = [TriangleAlert,CircleCheck,CircleHelp,ClipboardList][statuses.indexOf(s)];
+  return <span className={"badge tone" + statuses.indexOf(s)}><Icon size={19} aria-hidden="true"/>{names[s]}</span>;
 }
 function Summary({ rows }: { rows: Row[] }) {
   return (
@@ -123,6 +124,8 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
     [msg, say] = useState(""),
     [choices, choose] = useState<Record<string, Decision | "">>({});
   const selection = useRef(0);
+  const resultRef = useRef<HTMLElement>(null);
+  useEffect(()=>{if(page==="" && last.length) resultRef.current?.focus()},[page,last]);
   useEffect(() => {
     queueMicrotask(() => {
       try {
@@ -204,8 +207,9 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
             id: crypto.randomUUID(),
             sample: excerpt(texts[i]),
             status: s,
+            queued: isBatch || s !== "perlu verifikasi",
             reason:
-              reasons[item.inspection.basis] || "Baca kembali konteks halaman.",
+              reasons[item.inspection.basis] || (s==="promosi"?"Skor model pada teks mencapai ambang promosi judi online.":"Skor model pada teks berada di bawah ambang promosi judi online."),
           };
         },
       );
@@ -219,7 +223,7 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
       setBusy(false);
     }
   }
-  const pending = rows.filter((r) => uncertain(r) && !r.manual);
+  const pending = rows.filter((r) => uncertain(r) && r.queued !== false && !r.manual);
   function decision(row: Row) {
     setError(false);
     const selected = choices[row.id];
@@ -283,9 +287,7 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
         <Link href="/demo" className="logotype">
           <ShieldCheck size={30} /> ContentGuard
         </Link>
-        <span>
-          <LockKeyhole size={15} /> Sesi lokal
-        </span>
+
       </div>
       <div className="demogrid">
         <div
@@ -305,87 +307,29 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
           ))}
         </div>
         <div className="demobody">
-          <div className="crumb">
-            ContentGuard &nbsp;/&nbsp; {pages.find(([p]) => p === page)?.[1]}
-          </div>
-          {page === "" ? (
+          {page === "" && <>
+            <h1>Periksa teks halaman</h1>
+            <div className="checkgrid">
+              <form className="paper checkform" onSubmit={e=>{e.preventDefault();void scan()}}>
+                <label htmlFor="sample">Teks halaman</label>
+                <textarea id="sample" value={text} disabled={busy} placeholder="Tempel isi halaman di sini…" onChange={e=>{setText(e.target.value);setLast([]);say("")}}/>
+                <div className="tools"><button className="solid" disabled={busy||!text.trim()}>{busy?"Memeriksa…":"Periksa teks"}</button><Link href={url("csv")}>Unggah CSV</Link></div>
+              </form>
+              {last[0] && <section ref={resultRef} tabIndex={-1} aria-labelledby="result-title" className="paper checkresult">
+                <h2 id="result-title">Hasil pemeriksaan</h2>
+                <Badge s={last[0].status}/><p>{last[0].reason}</p><blockquote>{last[0].sample}</blockquote>
+                {last[0].status==="perlu verifikasi" && (rows.find(r=>r.id===last[0].id)?.queued ?
+                  <Link href={url("verifikasi")}>Lihat antrean verifikasi</Link> :
+                  <button onClick={()=>{try{persist(rows.map(r=>r.id===last[0].id?{...r,queued:true}:r));say("Terkirim ke antrean verifikasi.")}catch{setError(true);say("Antrean gagal disimpan.")}}}>Kirim ke antrean verifikasi</button>)}
+              </section>}
+            </div>
+            <p className="caution">Alat ini menyaring indikasi awal dan keputusan akhir memerlukan pemeriksaan manusia.</p>
+            <small>Teks diproses oleh model lokal. Cuplikan dan keputusan disimpan selama sesi di tab ini.</small>
+          </>}
+          {page === "csv" && (
             <>
-              <div className="welcome">
-                <ShieldCheck size={42} />
-                <h1>Pemeriksaan konten web</h1>
-                <p>
-                  Temukan indikasi promosi judi online pada teks halaman dan
-                  tinjau kasus yang memerlukan keputusan manusia.
-                </p>
-                <div className="tools">
-                  <Link className="solid" href={url("teks")}>
-                    Cek satu teks
-                  </Link>
-                  <Link className="outline" href={url("csv")}>
-                    Unggah CSV
-                  </Link>
-                </div>
-              </div>
-              <h2>Alur pemeriksaan</h2>
-              <div className="stepsdemo">
-                {[
-                  [ScanText, "Periksa", "Masukkan teks atau unggah CSV."],
-                  [
-                    ClipboardCheck,
-                    "Verifikasi",
-                    "Tinjau konteks dan simpan keputusan.",
-                  ],
-                  [
-                    ChartColumn,
-                    "Ringkas",
-                    "Lihat proporsi hasil dalam sesi ini.",
-                  ],
-                ].map(([I, t, b]) => {
-                  const Icon = I as typeof ScanText;
-                  return (
-                    <div key={String(t)}>
-                      <Icon size={22} />
-                      <h3>{String(t)}</h3>
-                      <p>{String(b)}</p>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="caution">
-                Alat ini adalah penyaring awal. Keputusan akhir memerlukan
-                pemeriksaan manusia.
-              </p>
-            </>
-          ) : null}
-          {(page === "teks" || page === "csv") && (
-            <>
-              <h1>{page === "teks" ? "Cek satu teks" : "Unggah CSV"}</h1>
-              <p className="lead">
-                {page === "teks"
-                  ? "Salin isi halaman yang ingin diperiksa."
-                  : "Periksa sejumlah halaman sekaligus dan unduh hasilnya."}
-              </p>
+              <h1>Unggah CSV</h1><p className="lead">Periksa sejumlah halaman sekaligus dan unduh hasilnya.</p>
               <div className="paper">
-                {page === "teks" ? (
-                  <>
-                    <label>
-                      Teks halaman
-                      <textarea
-                        value={text}
-                        disabled={busy}
-                        onChange={(e) => {
-                          setText(e.target.value);
-                          setLast([]);
-                          say("");
-                        }}
-                      />
-                    </label>
-                    <small>
-                      Hingga 24.000 karakter. Pengambilan URL dinonaktifkan.
-                    </small>
-                  </>
-                ) : (
-                  <>
                     <label>
                       File CSV
                       <input
@@ -407,8 +351,6 @@ export default function Demo({ page, panel }: { page: string; panel: Panel }) {
                       </button>
                       {fileName && <span>{fileName}</span>}
                     </div>
-                  </>
-                )}
                 <p className="privacy">
                   Teks diproses di server model lokal. Cuplikan dan keputusan
                   disimpan di tab browser ini selama sesi.

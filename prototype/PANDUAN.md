@@ -47,3 +47,5 @@ Hosting statis murni hanya dapat menyajikan berkas dan gambar. Pemeriksaan memer
 ## Reproduksi screenshot
 
 Dengan aplikasi sudah berjalan, pasang Playwright Python dan Chromium. Dari akar repository jalankan `python prototype/bukti.py`. Variabel DEMO_URL dapat mengganti origin default http://127.0.0.1:3000 dan CHROMIUM_EXECUTABLE dapat menunjuk ke Chromium lokal. Berkas bukti berisi halaman penuh pada lebar 1440 dan 390 piksel. Gunakan direktori baru melalui SCREENSHOT_DIR jika ingin menyimpan hasil percobaan terpisah.
+
+Untuk bukti beranda terbaru, jalankan `python prototype/bukti_status.py`. Hasil 07–10 memuat empat status pada lebar 1440 dan 390 piksel. Jika nama file sudah ada, pilih SCREENSHOT_DIR baru. Bukti 01–06 berasal dari rancangan sebelumnya.

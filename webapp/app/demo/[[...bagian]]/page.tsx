@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import Demo from "../Demo";
@@ -26,6 +26,7 @@ export default async function Page({
     )
   )
     notFound();
+  if(bagian.join("/")==="teks")redirect("/demo");
   let panel = null;
   try {
     const json = JSON.parse(

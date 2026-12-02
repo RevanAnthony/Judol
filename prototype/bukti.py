@@ -1,10 +1,11 @@
 """Capture six pages using only the anonymous demo cases."""
 import os
+import tempfile
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 origin = os.getenv("DEMO_URL", "http://127.0.0.1:3000").rstrip("/")
-dest = Path(os.getenv("SCREENSHOT_DIR", Path(__file__).parent / "screenshot"))
+dest = Path(os.getenv("SCREENSHOT_DIR", tempfile.mkdtemp(prefix="contentguard-alur-")))
 dest.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as pw:
@@ -29,8 +30,9 @@ with sync_playwright() as pw:
         visit("")
         save(1, "beranda")
         visit("teks")
+        expect(page).to_have_url(origin + "/demo")
         page.get_by_label("Teks halaman").fill("Perpustakaan menyediakan panduan peminjaman buku untuk siswa.")
-        page.get_by_role("button", name="Periksa sekarang").click()
+        page.get_by_role("button", name="Periksa teks").click()
         expect(page.get_by_role("status")).to_contain_text("1 pemeriksaan selesai")
         save(2, "cek_teks")
         visit("csv")
