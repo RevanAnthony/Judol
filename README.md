@@ -164,3 +164,7 @@ Kedua ekspor web historis saling berkaitan. Seluruh 2.000 baris pada `dataset_we
 4. Untuk melanjutkan penelaahan, pilih halaman pada tabel penelaahan, isi ID, versi, dan koreksinya di `koreksi.csv`, lalu jalankan ulang bagian koreksi hingga diagram. Simpan perubahan tabel koreksi dan hasil pengambilan ke Git agar tersedia di workspace berikutnya.
 
 **Pekerjaan yang masih terbuka** adalah melanjutkan antrean secara bertahap, memeriksa sampel nama merek dan label promosi, serta membaca pasangan teks untuk membedakan pengulangan isi penawaran dari pengulangan menu. Saat melaporkan hasil, bedakan jumlah halaman, pasangan halaman, host, dan situs.
+
+## ContentGuard
+
+Aplikasi web interaktif untuk memeriksa indikasi promosi judi online, membaca bukti kontribusi fitur, menelusuri evaluasi lintas domain, dan mencatat verifikasi manual. Aplikasi memakai baseline publik beku dari PR #2. Grafik penelitian berasal dari PR #3. [Panduan aplikasi dan Vercel](webapp/README.md) · [Status implementasi](webapp/IMPLEMENTATION_STATUS.md).

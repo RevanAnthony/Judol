@@ -1,0 +1,202 @@
+[
+  {
+    "no": "01",
+    "caption": "Gambar 1. Alur *CRISP-DM* dan pemetaan *ETL*",
+    "jenis_chart": "Kotak-panah",
+    "sumber_data": "Pemetaan kegiatan proyek pada README dan alur konteks",
+    "status": "SIAP",
+    "insight": "Alur bergerak dari definisi kelas hingga evaluasi pada panel beku. Pembekuan alokasi per domain ditempatkan sebelum pemodelan.",
+    "catatan": "",
+    "file": "01_crisp_etl.svg"
+  },
+  {
+    "no": "02",
+    "caption": "Gambar 2. Alur penyaringan *URL* pada V11",
+    "jenis_chart": "Corong bercabang",
+    "sumber_data": "pengembangan_v9/uji_kecukupan_v11/metrik_agregat.json · crawl, tambahan (ref ee336973)",
+    "status": "SIAP",
+    "insight": "Dari 32 URL, 19 lolos. Dari 19 tersebut, 13 masuk latih dan 6 ditahan.",
+    "catatan": "",
+    "file": "02_crawl_v11.svg"
+  },
+  {
+    "no": "03",
+    "caption": "Gambar 3. Alur pembentukan kandidat aktif",
+    "jenis_chart": "Kotak-panah",
+    "sumber_data": "crawl_tambahan/TARGET_40_PERSEN.md; anotasi/status_domain_awal.csv; anotasi/anotasi_cepat.csv",
+    "status": "SIAP",
+    "insight": "Gelombang 182 URL menghasilkan 104 kandidat baru. Dari 170 kandidat gabungan, 38 dikeluarkan karena irisan dan 132 tetap aktif.",
+    "catatan": "",
+    "file": "03_crawl_kandidat.svg"
+  },
+  {
+    "no": "04",
+    "caption": "Gambar 4. Alokasi dan irisan per peruntukan",
+    "jenis_chart": "Batang bertumpuk",
+    "sumber_data": "crawl_tambahan/anotasi/status_domain_awal.csv · peruntukan, status",
+    "status": "SIAP",
+    "insight": "Uji baru menyisakan 21 dari 25 domain dan audit latih 26 dari 35. Latih menyisakan 85 dari 110 domain.",
+    "catatan": "",
+    "file": "04_alokasi_domain.svg"
+  },
+  {
+    "no": "05",
+    "caption": "Gambar 5. Proporsi kelas pada dua cakupan",
+    "jenis_chart": "Donat ganda",
+    "sumber_data": "V11 metrik_agregat.json · fit_v11; metrik_ronde2.json · rasio_seluruh, rasio_latih; data_final_gabungan.csv",
+    "status": "SIAP",
+    "insight": "Nonpromosi mencakup 27,95% pada semua peruntukan. Pada sisi latih, nonpromosi mencakup 24,54%.",
+    "catatan": "",
+    "file": "05_proporsi_kelas.svg"
+  },
+  {
+    "no": "06",
+    "caption": "Gambar 6. Jumlah nonpromosi per tahap",
+    "jenis_chart": "Batang bertahap",
+    "sumber_data": "V10 metrik_agregat.json · train_v9, kelas_fit; V11 · fit_v11; anotasi_cepat.csv; data_final_gabungan.csv",
+    "status": "SIAP",
+    "insight": "Jumlah nonpromosi untuk fit yang tercatat adalah 81 pada V9, 104 pada V10, dan 117 pada V11. Angka menjadi 249 setelah ronde pertama dan 272 setelah 23 uji ronde kedua ikut dihitung.",
+    "catatan": "",
+    "file": "06_pertumbuhan_nonpromosi.svg"
+  },
+  {
+    "no": "07",
+    "caption": "Gambar 7. Rasio nonpromosi terhadap promosi",
+    "jenis_chart": "Batang target",
+    "sumber_data": "V11 fit_v11; metrik_ronde2.json · rasio_seluruh, rasio_latih; target angka konteks",
+    "status": "SIAP",
+    "insight": "Sisi latih berisi 228 nonpromosi per 701 promosi (32,52%). Jika uji dihitung, rasionya 272 per 701 (38,80%), dengan target 40%.",
+    "catatan": "",
+    "file": "07_target_rasio.svg"
+  },
+  {
+    "no": "08",
+    "caption": "Gambar 8. Lima belas domain dengan halaman terbanyak pada korpus validasi silang",
+    "jenis_chart": "Batang horizontal",
+    "sumber_data": "anotasi_cepat.csv · domain, peruntukan; audit_deteksi.csv + preprocessing.csv · label_referensi, url_akhir; baseline_publik/oof/metrik_oof.json",
+    "status": "SIAP",
+    "insight": "Domain dengan jumlah terbesar memuat tujuh halaman promosi. Domain lain yang ditampilkan masing-masing memuat satu halaman.",
+    "catatan": "",
+    "file": "08_halaman_per_domain.svg"
+  },
+  {
+    "no": "09",
+    "caption": "Gambar 9. Jumlah halaman per domain pada korpus validasi silang",
+    "jenis_chart": "Histogram diskret",
+    "sumber_data": "Sama dengan Gambar 8; agregasi jumlah halaman per domain",
+    "status": "SIAP",
+    "insight": "Sebanyak 142 domain memuat satu halaman. Satu domain memuat tujuh halaman.",
+    "catatan": "",
+    "file": "09_distribusi_domain.svg"
+  },
+  {
+    "no": "10",
+    "caption": "Gambar 10. Panjang *snapshot* teks per kelas",
+    "jenis_chart": "Kotak-garis log",
+    "sumber_data": "ronde2/evaluasi_uji/data_final_gabungan.csv · id, label; snapshot ronde 1 dan 2 lokal · teks",
+    "status": "SIAP",
+    "insight": "Median panjang nonpromosi adalah 1.487 karakter. Median panjang promosi adalah 11.884 karakter.",
+    "catatan": "",
+    "file": "10_panjang_teks.svg"
+  },
+  {
+    "no": "11",
+    "caption": "Gambar 11. Potongan karakter dengan koefisien terbesar pada baseline",
+    "jenis_chart": "Batang divergen",
+    "sumber_data": "baseline_publik/baseline_publik.joblib.b64 · kosakata vektorisator dan coef_ classifier",
+    "status": "SIAP",
+    "insight": "Sepuluh koefisien positif terbesar mengarah ke kelas promosi. Sepuluh koefisien negatif terbesar menurut magnitudo mengarah ke kelas nonpromosi.",
+    "catatan": "",
+    "file": "11_koefisien_karakter.svg"
+  },
+  {
+    "no": "12",
+    "caption": "Gambar 12. Sumber dan metode pengambilan kandidat nonpromosi ronde 2",
+    "jenis_chart": "Batang bertumpuk",
+    "sumber_data": "ronde2/metadata_ronde2.csv · jalur, sumber_jenis, metode_ambil, hard_negative",
+    "status": "SIAP",
+    "insight": "Berita atau ulasan mencakup 87 kandidat, termasuk 43 dengan penanda hard negative. Pencarian web mencakup 94 kandidat, termasuk 42 dengan penanda itu.",
+    "catatan": "",
+    "file": "12_sumber_nonpromosi.svg"
+  },
+  {
+    "no": "13",
+    "caption": "Gambar 13. Probabilitas promosi pada lima salah klasifikasi",
+    "jenis_chart": "Lollipop",
+    "sumber_data": "ronde2/evaluasi_uji/uji_salah_ronde2.csv · domain, probabilitas_promosi; baseline_publik/metrik.json · threshold",
+    "status": "SIAP",
+    "insight": "Kelima halaman memiliki probabilitas promosi di bawah ambang 56,22%. Probabilitas terbesar di antara kelimanya adalah 53,1%.",
+    "catatan": "",
+    "file": "13_salah_klasifikasi.svg"
+  },
+  {
+    "no": "14",
+    "caption": "Gambar 14. *Macro-F1* dalam *fold* dan pada grup yang ditahan",
+    "jenis_chart": "Dumbbell",
+    "sumber_data": "V11 metrik_agregat.json · varian_cv.kontrol_V9.fold, mean_train_anchor_f1, mean_held_f1",
+    "status": "SIAP",
+    "insight": "Rata-rata Macro-F1 dalam fold adalah 0,973. Rata-rata pada grup ditahan adalah 0,805.",
+    "catatan": "",
+    "file": "14_fold_v9.svg"
+  },
+  {
+    "no": "15",
+    "caption": "Gambar 15. Matriks konfusi pada panel gabungan",
+    "jenis_chart": "Matriks 2 × 2",
+    "sumber_data": "ronde2/evaluasi_uji/metrik_ronde2.json · gabungan.cm; uji_salah_ronde2.csv; data_final_gabungan.csv",
+    "status": "SIAP",
+    "insight": "Panel memuat 44 nonpromosi dan 26 promosi. Lima promosi diprediksi nonpromosi, dan tidak ada nonpromosi yang diprediksi promosi.",
+    "catatan": "",
+    "file": "15_matriks_konfusi.svg"
+  },
+  {
+    "no": "16",
+    "caption": "Gambar 16. *Recall* dan *precision* per kelas pada panel gabungan",
+    "jenis_chart": "Titik dan interval",
+    "sumber_data": "ronde2/evaluasi_uji/metrik_ronde2.json · gabungan.nonpromosi, gabungan.promosi",
+    "status": "SIAP",
+    "insight": "Recall nonpromosi adalah 44 dari 44. Recall promosi adalah 21 dari 26 dan precision promosi adalah 21 dari 21.",
+    "catatan": "",
+    "file": "16_metrik_wilson.svg"
+  },
+  {
+    "no": "17",
+    "caption": "Gambar 17. *Macro-F1* baseline pada panel ronde kedua dan panel gabungan",
+    "jenis_chart": "Titik dan interval plus kartu",
+    "sumber_data": "metrik_ronde2.json · hanya_uji_ronde2, gabungan; V11 metrik_agregat.json · kontrol V9 mean_held_f1",
+    "status": "SIAP",
+    "insight": "Macro-F1 baseline adalah 0,8978 pada ronde 2 dan 0,9199 pada panel gabungan. Skor 0,805 pada kontrol V9 ditampilkan pada panel tersendiri untuk protokol berbeda.",
+    "catatan": "",
+    "file": "17_macro_f1.svg"
+  },
+  {
+    "no": "18",
+    "caption": "Gambar 18. Batas bawah Wilson untuk *recall* sempurna",
+    "jenis_chart": "Kurva",
+    "sumber_data": "Rumus Wilson 95%; n = 9, 21, 44 dari konteks dan metrik",
+    "status": "SIAP",
+    "insight": "Pada n=9, batas bawah sekitar 70,1%. Pada n=21 dan n=44, batas bawah masing-masing sekitar 84,5% dan 92,0%.",
+    "catatan": "",
+    "file": "18_wilson_ukuran_uji.svg"
+  },
+  {
+    "no": "19",
+    "caption": "Gambar 19. Hasil anotasi pada dua alokasi uji ronde kedua",
+    "jenis_chart": "Batang bertumpuk",
+    "sumber_data": "ronde2/peruntukan_terkunci_ronde2.csv; evaluasi_uji/metrik_ronde2.json · alokasi_lolos",
+    "status": "PENGGANTI",
+    "insight": "Pada alokasi nonpromosi, 23 dari 24 halaman masuk panel. Pada alokasi promosi, 26 dari 30 halaman masuk panel.",
+    "catatan": "BUTUH DATA TAMBAHAN: probabilitas per halaman untuk semua kelas pada panel uji; diganti visual alokasi vs label manual.",
+    "file": "19_hasil_anotasi_uji.svg"
+  },
+  {
+    "no": "20",
+    "caption": "Gambar 20. Proyeksi dua dimensi fitur teks menurut kelas dan peruntukan",
+    "jenis_chart": "Sebar PCA dua panel",
+    "sumber_data": "data_final_gabungan.csv; snapshot lokal ronde 1 dan 2; vektorisator baseline publik",
+    "status": "SIAP",
+    "insight": "Komponen pertama menjelaskan 11,4% variasi fitur. Komponen kedua menjelaskan 3,5%, sehingga gambar merangkum sebagian variasi.",
+    "catatan": "",
+    "file": "20_pca_teks.svg"
+  }
+]

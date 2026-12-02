@@ -1,0 +1,7 @@
+backend/
+scripts/
+supabase/
+tests/
+test-results/
+playwright-report/
+.env*
