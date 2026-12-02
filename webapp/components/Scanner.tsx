@@ -124,6 +124,7 @@ export function Scanner() {
                   Judul halaman (opsional)
                   <input
                     maxLength={24000}
+                    disabled={busy}
                     value={title}
                     onChange={(e) => {
                       setTitle(e.target.value);
@@ -134,6 +135,8 @@ export function Scanner() {
                 <label>
                   Teks halaman
                   <textarea
+                    aria-label="Teks halaman"
+                    disabled={busy}
                     value={text}
                     maxLength={24000}
                     onChange={(e) => {
@@ -148,6 +151,7 @@ export function Scanner() {
                 CSV dengan kolom judul atau teks
                 <input
                   type="file"
+                  disabled={busy}
                   accept=".csv,text/csv"
                   onChange={(e) => file(e.target.files?.[0])}
                 />
@@ -181,6 +185,8 @@ export function Scanner() {
                 Baris {i + 1} · {r.inspection?.label ?? r.label} · hasil pemeriksaan
               </summary>
               {r.inspection && <p>{({
+                objek_promosi:"Teks memuat bahasa iklan. Periksa apakah produk yang ditawarkan terkait perjudian.",
+                taruhan_tersirat:"Ada penyebutan pilihan hasil olahraga dan uang dalam konteks berdekatan. Periksa kemungkinan ajakan bertaruh.",
                 teks_singkat:"Masukkan setidaknya satu kalimat agar konteks halaman dapat diperiksa.",
                 baseline:"Dasar hasil: bagian pertama.",
                 bagian_lanjutan:"Dasar hasil: bagian lanjutan.",

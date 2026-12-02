@@ -67,7 +67,7 @@ test("Navigasi, pemindaian CSV dan verifikasi manual", async ({
   await input.setInputFiles({
     name: "sample.csv",
     mimeType: "text/csv",
-    buffer: Buffer.from("teks\npendidikan sekolah\nslot gacor togel bonus"),
+    buffer: Buffer.from('\uFEFFjudul,teks\n"Catatan, sekolah","pendidikan sekolah"\n,"🎉 🎉"'),
   });
   await expect(
     page.getByText("2 baris siap diperiksa", { exact: false }),
@@ -76,6 +76,7 @@ test("Navigasi, pemindaian CSV dan verifikasi manual", async ({
   await expect(
     page.getByRole("button", { name: "Unduh hasil CSV" }),
   ).toBeVisible();
+  await expect(page.locator("summary").nth(1)).toContainText("konteks belum cukup");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Unduh hasil CSV" }).click();
   expect((await download).suggestedFilename()).toBe("hasil-contentguard.csv");
