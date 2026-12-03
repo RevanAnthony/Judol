@@ -1,26 +1,38 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+  type KeyboardEvent,
+} from "react";
 import {
   Radar,
   Upload,
-  FileSpreadsheet,
-  Layers3,
-  TriangleAlert,
-  CircleCheck,
-  CircleHelp,
-  ClipboardList,
-  X,
   Download,
-  CalendarDays,
-  SlidersHorizontal,
+  ChevronRight,
+  X,
+  Check,
+  HelpCircle,
+  TriangleAlert,
   FolderOpen,
+  Undo2,
 } from "lucide-react";
-import { statuses, risks, type Risk, type Status } from "./config.ts";
+import {
+  displayStatus,
+  statuses,
+  risks,
+  choices,
+  advice,
+  type Risk,
+  type Status,
+} from "./config.ts";
 import {
   parseCSV,
+  groups,
   snippet,
   anonymize,
-  groups,
   different,
   exportData,
   download,
@@ -30,272 +42,171 @@ import {
 } from "./core.ts";
 import "./style.css";
 
-const nav = ["Radar", "Tindak lanjut", "Ringkasan", "Muat data", "Tentang"];
-const titles = [
-  "Promosi",
-  "Nonpromosi",
-  "Konteks belum cukup",
-  "Perlu verifikasi",
-];
-const icons = [TriangleAlert, CircleCheck, CircleHelp, ClipboardList];
-const fmt = (v: number, places = 0) =>
-  v.toLocaleString("id-ID", {
-    minimumFractionDigits: places,
-    maximumFractionDigits: places,
-  });
-const reasons: Record<string, string> = {
-  baseline: "Skor keputusan pada bagian awal teks.",
-  bagian_lanjutan: "Pola bahasa pada bagian lanjutan memengaruhi hasil.",
-  kalimat_lanjutan:
-    "Model menemukan indikasi ajakan pada kalimat di bagian lanjutan.",
-  konteks_peringatan:
-    "Penulis mengutip iklan dalam peringatan. Sistem memeriksa kalimat di luar kutipan.",
-  teks_singkat: "Isi teks terlalu sedikit untuk menilai maksud penulis.",
-  objek_promosi: "Ada bahasa iklan. Objek yang dipromosikan perlu diperiksa.",
-  taruhan_tersirat:
-    "Teks menyebut pilihan hasil olahraga dan uang. Hubungannya perlu diperiksa.",
-};
-const sessionKey = "radar-domain.sesi.v1";
-type Config = {
-  show_domains: boolean;
-  metrics: null | { n: number; f1: number; ci: number[] };
-};
-function current() {
+const fmt = (n: number) => n.toLocaleString("id-ID");
+const key = "radar-domain.sesi.v3";
+type Session = { rows: PageRow[]; example: boolean };
+function readSession(): Session {
   try {
-    const s = decodeURIComponent(location.hash.slice(1));
-    return nav.includes(s) ? s : "Radar";
+    const stored = sessionStorage.getItem(key);
+    if (stored) return JSON.parse(stored);
+    const old = JSON.parse(
+      sessionStorage.getItem("radar-domain.sesi.v1") || "[]",
+    ) as (Omit<PageRow, "manual"> & { manual?: Choice | "Nonpromosi" })[];
+    return {
+      rows: old.map((p) => ({
+        ...p,
+        manual: p.manual === "Nonpromosi" ? "Bukan promosi" : p.manual,
+      })),
+      example:
+        old.length === 11 &&
+        old.every((p) => /^contoh-[a-e]\.invalid$/.test(p.domain)),
+    };
   } catch {
-    return "Radar";
+    return { rows: [], example: false };
   }
 }
-function StatusLabel({ i }: { i: number }) {
-  const Icon = icons[i];
+const visual = ["Promosi", "Perlu ditinjau", "Aman"] as const;
+type Label = (typeof visual)[number];
+const icons = {
+  Promosi: TriangleAlert,
+  "Perlu ditinjau": HelpCircle,
+  Aman: Check,
+};
+function Mark({ label, box = false }: { label: Label; box?: boolean }) {
+  const Icon = icons[label];
   return (
-    <span className={"status s" + i}>
-      <Icon size={16} aria-hidden />
-      {titles[i]}
+    <span
+      className={(box ? "box " : "marker ") + "c" + visual.indexOf(label)}
+      role="img"
+      aria-label={label}
+      title={label}
+    >
+      <Icon size={box ? 15 : 18} aria-hidden />
+      {!box && label}
     </span>
   );
 }
-function RiskLabel({ risk }: { risk: Risk }) {
-  return <span className={"risk r" + risks.indexOf(risk)}>{risk}</span>;
-}
 function Composition({ g }: { g: Group }) {
-  const n = g.pages.length;
+  if (g.pages.length <= 24)
+    return (
+      <div className="boxes">
+        {g.pages.map((p) => (
+          <Mark key={p.id} label={displayStatus[p.status]} box />
+        ))}
+      </div>
+    );
+  const values = [g.counts[0], g.counts[2] + g.counts[3], g.counts[1]];
   return (
-    <div className="comp">
+    <div className="aggregate">
       <div className="track" aria-hidden>
-        {g.counts.map(
+        {values.map(
           (v, i) =>
-            v > 0 && (
-              <span className={"seg seg" + i} key={i} style={{ flex: v }} />
-            ),
+            v > 0 && <i className={"fill" + i} key={i} style={{ flex: v }} />,
         )}
       </div>
-      <div className="compositionText">
-        {g.counts.map(
-          (v, i) =>
-            v > 0 && (
-              <span key={i} title={titles[i]}>
-                {n < 3
-                  ? `${v} dari ${n} halaman ${statuses[i]}`
-                  : `${v} ${statuses[i]}`}
-              </span>
-            ),
-        )}
-      </div>
+      {visual.map(
+        (v, i) =>
+          values[i] > 0 && (
+            <span key={v}>
+              {values[i]} {v}
+            </span>
+          ),
+      )}
     </div>
   );
 }
-function Detail({
-  group: g,
-  show,
+type Panel = "data" | "about" | "detail" | null;
+function Modal({
+  title,
   close,
-  save,
+  children,
+  wide = false,
+  onKey,
 }: {
-  group: Group;
-  show: boolean;
+  title: string;
   close: () => void;
-  save: (id: string, c: Choice) => boolean;
+  children: ReactNode;
+  wide?: boolean;
+  onKey?: (e: KeyboardEvent) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [choice, choose] = useState<Record<string, Choice>>({}),
-    [msg, say] = useState("");
   useEffect(() => {
-    const d = ref.current!;
-    d.showModal();
-    return () => d.close();
+    const el = ref.current!;
+    el.showModal();
+    return () => el.close();
   }, []);
-  const dated = g.pages
-    .filter((p) => p.tanggal)
-    .sort((a, b) => a.tanggal.localeCompare(b.tanggal));
   return (
     <dialog
-      className="drawer"
       ref={ref}
-      aria-labelledby="domain-title"
-      onCancel={close}
+      className={wide ? "drawer" : "modal"}
+      aria-labelledby="dialog-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onKeyDown={onKey}
     >
-      <div className="drawerhead">
-        <span>Detail domain</span>
-        <button
-          className="iconbtn"
-          autoFocus
-          aria-label="Tutup detail"
-          onClick={close}
-        >
-          <X />
+      <div className="modalhead">
+        <h2 id="dialog-title">{title}</h2>
+        <button className="iconbtn" onClick={close} aria-label="Tutup (Esc)">
+          <X size={20} />
         </button>
       </div>
-      <div className="drawerbody">
-        <h2 id="domain-title">{g.name}</h2>
-        <div className="inrow">
-          <RiskLabel risk={g.risk} /> {g.pages.length} halaman
-        </div>
-        <Composition g={g} />
-        {dated.length > 0 && (
-          <details>
-            <summary>
-              <CalendarDays size={16} /> Riwayat tanggal halaman
-            </summary>
-            <ol>
-              {dated.map((p) => (
-                <li key={p.id}>
-                  <time>{p.tanggal}</time> · Halaman {g.pages.indexOf(p) + 1}
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-        <h3>Halaman yang diperiksa</h3>
-        {g.pages.map((p, i) => (
-          <article key={p.id} className="pageitem">
-            <div className="inrow spread">
-              <b>Halaman {i + 1}</b>
-              <StatusLabel i={statuses.indexOf(p.status)} />
-            </div>
-            <p>{anonymize(p.teks, show) || "Cuplikan tidak tersedia."}</p>
-            <dl>
-              <dt>Skor keputusan</dt>
-              <dd>{p.skor === null ? "[belum tersedia]" : fmt(p.skor, 4)}</dd>
-              <dt>Alasan aplikasi</dt>
-              <dd>{reasons[p.alasan] || "[belum tersedia]"}</dd>
-            </dl>
-            <div className="actions">
-              <label>
-                Keputusan manusia
-                <select
-                  value={choice[p.id] || p.manual || ""}
-                  onChange={(e) =>
-                    choose({ ...choice, [p.id]: e.target.value as Choice })
-                  }
-                >
-                  <option value="" disabled>
-                    Pilih keputusan
-                  </option>
-                  {["Promosi", "Nonpromosi", "Ragu"].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </label>
-              <button
-                disabled={!choice[p.id] && !p.manual}
-                onClick={() => {
-                  if (save(p.id, choice[p.id] || p.manual!))
-                    say("Keputusan tersimpan");
-                  else say("Penyimpanan penuh. Sediakan ruang pada browser.");
-                }}
-              >
-                Simpan keputusan
-              </button>
-            </div>
-            {p.manual && <small>Keputusan tersimpan · {p.manual}</small>}
-          </article>
-        ))}
-        <p role="status">{msg}</p>
-      </div>
+      {children}
     </dialog>
   );
 }
-function Bars({
-  title,
-  labels,
-  counts,
-  styles,
-}: {
-  title: string;
-  labels: readonly string[];
-  counts: number[];
-  styles: string[];
-}) {
-  return (
-    <section className="chart">
-      <h2>{title}</h2>
-      {labels.map((v, i) => (
-        <div className="barrow" key={v}>
-          <div className="inrow spread">
-            <span>{v}</span>
-            <b>{fmt(counts[i])}</b>
-          </div>
-          <div className="barbg">
-            <div
-              className={styles[i]}
-              style={{
-                width: (100 * counts[i]) / Math.max(1, ...counts) + "%",
-              }}
-            />
-          </div>
-        </div>
-      ))}
-    </section>
-  );
-}
 function App() {
-  const [page, setPage] = useState(current),
-    [data, setData] = useState<PageRow[]>(() => {
-      try {
-        return JSON.parse(sessionStorage.getItem(sessionKey) || "[]");
-      } catch {
-        return [];
-      }
-    }),
-    [config, setConfig] = useState<Config>({
-      show_domains: false,
-      metrics: null,
-    }),
-    [filter, setFilter] = useState("Semua"),
-    [selected, select] = useState(""),
+  const [session, setSession] = useState(readSession),
+    [panel, open] = useState<Panel>(null),
+    [id, select] = useState(""),
+    [filter, setFilter] = useState<Risk | "Semua">("Semua"),
     [msg, say] = useState(""),
     [error, fail] = useState(""),
-    [busy, loading] = useState(false);
+    [busy, loading] = useState(false),
+    [undo, clearUndo] = useState<Pick<
+      PageRow,
+      "id" | "manual" | "waktu"
+    > | null>(null);
+  const [config, setConfig] = useState<{
+    show_domains: boolean;
+    metrics: { n: number; f1: number } | null;
+  }>({ show_domains: false, metrics: null });
   const upload = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    const onHash = () => {
-      setPage(current());
-      select("");
-      fail("");
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", onHash);
     fetch("/api/config")
       .then((r) => r.json())
       .then(setConfig)
       .catch(() =>
         fail(
-          "Konfigurasi tidak terbaca. Jalankan server lokal lalu muat ulang.",
+          "Konfigurasi gagal dimuat. Jalankan server lokal lalu muat ulang.",
         ),
       );
-    return () => window.removeEventListener("hashchange", onHash);
   }, []);
-  const gs = useMemo(
-    () => groups(data, config.show_domains),
-    [data, config.show_domains],
-  );
-  const visible = gs.filter((g) => filter === "Semua" || filter === g.risk);
-  const active = gs.find((g) => g.key === selected);
-  function persist(next: PageRow[]) {
-    sessionStorage.setItem(sessionKey, JSON.stringify(next));
-    setData(next);
+  useEffect(() => {
+    if (msg) {
+      const timer = setTimeout(() => say(""), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [msg]);
+  const data = session.rows,
+    gs = useMemo(
+      () => groups(data, config.show_domains),
+      [data, config.show_domains],
+    );
+  const page = data.find((p) => p.id === id),
+    group = gs.find((g) => g.key === page?.domain);
+  const reviewed = data.filter((p) => p.manual).length;
+  const queue = gs
+    .flatMap((g) => g.pages)
+    .filter((p) => !p.manual && p.status !== "nonpromosi")
+    .sort(
+      (a, b) => Number(b.status === "promosi") - Number(a.status === "promosi"),
+    );
+  function persist(rows: PageRow[], example = session.example) {
+    const next = { rows, example };
+    sessionStorage.setItem(key, JSON.stringify(next));
+    setSession(next);
   }
   async function load(file?: File, example = false) {
     if (!file && !example) return;
@@ -342,10 +253,11 @@ function App() {
         status: p.status!,
         teks: snippet(anonymize(p.teks, config.show_domains)),
       }));
-      persist(next);
+      persist(next, example);
+      clearUndo(null);
       setFilter("Semua");
-      select("");
-      location.hash = encodeURIComponent("Radar");
+      open(null);
+
       say(
         "CSV dimuat: " +
           fmt(new Set(next.map((p) => p.domain)).size) +
@@ -364,363 +276,409 @@ function App() {
       if (upload.current) upload.current.value = "";
     }
   }
-  function save(id: string, c: Choice) {
+  function move(p: PageRow) {
+    select(p.id);
+    say("");
+    open("detail");
+  }
+  function next() {
+    const target = queue.find((p) => p.id !== id);
+    if (target) move(target);
+  }
+  function save(c: Choice) {
+    if (!page) return;
     try {
-      persist(data.map((p) => (p.id === id ? { ...p, manual: c } : p)));
-      return true;
+      persist(
+        data.map((p) =>
+          p.id === id
+            ? { ...p, manual: c, waktu: new Date().toISOString() }
+            : p,
+        ),
+      );
+      clearUndo({ id, manual: page.manual, waktu: page.waktu });
+      say("Keputusan tersimpan");
     } catch {
-      return false;
+      fail("Penyimpanan sesi gagal. Ekspor data sebelum mencoba lagi.");
     }
   }
-  const importButtons = (
-    <div className="actions">
-      <button
-        className="primary"
-        disabled={busy}
-        onClick={() => upload.current?.click()}
-      >
-        <Upload size={17} />
-        Muat CSV
-      </button>
-      <button disabled={busy} onClick={() => void load(undefined, true)}>
-        <FileSpreadsheet size={17} />
-        Muat data contoh
-      </button>
-    </div>
+  function revert() {
+    if (!undo) return;
+    try {
+      persist(data.map((p) => (p.id === undo.id ? { ...p, ...undo } : p)));
+      select(undo.id);
+      clearUndo(null);
+      say("Keputusan diurungkan");
+    } catch {
+      fail("Keputusan gagal diurungkan. Periksa ruang browser.");
+    }
+  }
+  function close() {
+    if (!busy) {
+      open(null);
+      select("");
+      say("");
+      fail("");
+    }
+  }
+  function exportFiles() {
+    const out = exportData(gs);
+    download("ringkasan_domain.csv", out.domains);
+    download("keputusan_halaman.csv", out.pages);
+  }
+  const exportButton = (
+    <button disabled={!gs.length} onClick={exportFiles}>
+      <Download size={17} />
+      Ekspor
+    </button>
   );
-  const exports = exportData(gs);
+  function keypress(e: KeyboardEvent) {
+    if (
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.repeat ||
+      e.target instanceof HTMLSelectElement
+    )
+      return;
+    const k = e.key.toLowerCase();
+    const i = ["p", "b", "r"].indexOf(k);
+    if (i >= 0) {
+      e.preventDefault();
+      save(choices[i]);
+    } else if (k === "n") {
+      e.preventDefault();
+      next();
+    } else if (k === "z") {
+      e.preventDefault();
+      revert();
+    }
+  }
+  const pos = group && page ? group.pages.indexOf(page) : 0;
+  const alert = error && <p role="alert">{error}</p>;
   return (
     <>
       <header>
         <div className="mast">
-          <a className="brand" href="#Radar">
-            <Radar size={32} strokeWidth={1.8} />
-            Radar domain
-          </a>
-          <nav aria-label="Menu utama">
-            {nav.map((n) => (
-              <a
-                key={n}
-                href={"#" + encodeURIComponent(n)}
-                aria-current={page === n ? "page" : undefined}
-              >
-                {n}
-              </a>
-            ))}
-          </nav>
+          <div className="brand">
+            <Radar /> Radar domain
+          </div>
+          <div className="actions">
+            <button onClick={() => open("data")}>
+              <Upload size={17} />
+              Muat data
+            </button>
+            {exportButton}
+          </div>
         </div>
       </header>
       <main>
-        <input
-          ref={upload}
-          type="file"
-          accept=".csv,text/csv"
-          hidden
-          onChange={(e) => void load(e.target.files?.[0])}
-        />
-        {error && <p role="alert">{error}</p>}
-        {page === "Radar" && (
-          <>
-            <div className="heading">
-              <div>
-                <h1>Radar domain</h1>
-                <p>Prioritaskan situs berdasarkan hasil pemeriksaan halaman.</p>
-              </div>
-              {importButtons}
+        <div className="heading">
+          <div>
+            <h1>Domain yang perlu ditinjau</h1>
+            <p>Prioritaskan halaman promosi dan halaman yang perlu ditinjau.</p>
+          </div>
+          <button className="primary" disabled={!queue.length} onClick={next}>
+            Tinjau berikutnya
+          </button>
+        </div>
+        {session.example && (
+          <p className="banner">
+            Data contoh (ilustrasi), bukan hasil pengukuran
+          </p>
+        )}
+        <div className="control">
+          <div className="filters" aria-label="Filter status domain">
+            {(["Semua", ...risks] as const).map((r) => (
+              <button
+                key={r}
+                aria-pressed={filter === r}
+                onClick={() => setFilter(r)}
+              >
+                {r}
+                <strong>
+                  {r === "Semua"
+                    ? gs.length
+                    : gs.filter((g) => g.risk === r).length}
+                </strong>
+              </button>
+            ))}
+          </div>
+          <div className="progress">
+            <b>
+              Ditinjau {reviewed} dari {data.length} halaman
+            </b>
+            <progress
+              value={reviewed}
+              max={data.length || 1}
+              aria-label="Progres tinjauan"
+            />
+          </div>
+        </div>
+        <div className="legend">
+          <b>Status halaman</b>
+          {visual.map((v) => (
+            <Mark label={v} key={v} />
+          ))}
+        </div>
+        {gs.length ? (
+          <section aria-label="Daftar domain">
+            <div className="thead drow" aria-hidden>
+              <span>Domain</span>
+              <span>Halaman</span>
+              <span>Status domain</span>
+              <span />
             </div>
-            <div className="toolbar">
-              <label>
-                <SlidersHorizontal size={17} /> Tingkat risiko
-                <select
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
+            {gs
+              .filter((g) => filter === "Semua" || g.risk === filter)
+              .map((g) => (
+                <button
+                  className="item drow"
+                  key={g.key}
+                  onClick={() =>
+                    move(
+                      g.pages.find((p) => p.status === "promosi") ||
+                        g.pages.find((p) => p.status !== "nonpromosi") ||
+                        g.pages[0],
+                    )
+                  }
                 >
-                  {["Semua", ...risks].map((v) => (
-                    <option key={v}>{v}</option>
+                  <span className="name">
+                    {g.name}
+                    <small>{g.pages.length} halaman</small>
+                  </span>
+                  <Composition g={g} />
+                  <span className={"risk r" + risks.indexOf(g.risk)}>
+                    {g.risk}
+                  </span>
+                  <ChevronRight size={18} aria-hidden />
+                </button>
+              ))}
+            {filter !== "Semua" && !gs.some((g) => g.risk === filter) && (
+              <p>Tidak ada domain dengan status ini. Pilih Semua.</p>
+            )}
+          </section>
+        ) : (
+          <section className="empty">
+            <FolderOpen size={31} />
+            <h2>Mulai dengan daftar halaman</h2>
+            <p>Pilih Muat data untuk membuka CSV atau mencoba data contoh.</p>
+            <button className="primary" onClick={() => open("data")}>
+              Muat data
+            </button>
+          </section>
+        )}
+        <p className="diff">
+          {reviewed < 10
+            ? "Selisih akan dihitung setelah 10 keputusan"
+            : fmt(data.filter(different).length) +
+              " keputusan berbeda dari status aplikasi."}
+        </p>
+        <footer>
+          Data dan keputusan tersimpan di tab ini selama sesi.
+          <button className="link" onClick={() => open("about")}>
+            Tentang dan keterbatasan
+          </button>
+        </footer>
+        {!panel && alert}
+        <p className="toast" role="status">
+          {!panel && msg}
+        </p>
+      </main>
+      {panel === "data" && (
+        <Modal title="Muat data" close={close}>
+          <div className="body">
+            <p>
+              Pilih satu CSV hingga 300 halaman dan 1 MB. Pemuatan berhasil
+              mengganti data dan keputusan sesi ini.
+            </p>
+            <p>
+              Sertakan <b>domain</b> dan <b>teks</b> atau <b>status</b>. Teks
+              tanpa status diperiksa secara lokal.
+            </p>
+            <details>
+              <summary>Format CSV</summary>
+              <p>
+                Status asli yang diterima: {statuses.join(", ")}. Kolom
+                opsional: id, tanggal (YYYY-MM-DD), skor, alasan. Gunakan ID
+                unik tanpa nama situs atau data pribadi.
+              </p>
+            </details>
+            <input
+              ref={upload}
+              hidden
+              type="file"
+              accept=".csv,text/csv"
+              onChange={(e) => void load(e.target.files?.[0])}
+            />
+            <div className="actions">
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => upload.current?.click()}
+              >
+                Pilih CSV
+              </button>
+              <button
+                disabled={busy}
+                onClick={() => void load(undefined, true)}
+              >
+                Muat data contoh
+              </button>
+            </div>
+            {busy && <p role="status">Memeriksa teks…</p>}
+            {alert}
+          </div>
+        </Modal>
+      )}
+      {panel === "about" && (
+        <Modal title="Tentang dan keterbatasan" close={close}>
+          <div className="body">
+            <h3>Prioritas domain</h3>
+            <p>
+              Satu halaman Promosi memberi status Ada promosi. Tanpa promosi,
+              halaman yang perlu ditinjau memberi status Perlu ditinjau. Jika
+              semua halaman Aman, domain berstatus Bersih. Aturan prioritas ini
+              belum diuji independen.
+            </p>
+            <h3>Hasil penelitian</h3>
+            <p>
+              {config.metrics
+                ? "Baseline publik memperoleh Macro-F1 " +
+                  config.metrics.f1.toLocaleString("id-ID", {
+                    maximumFractionDigits: 4,
+                  }) +
+                  " pada panel " +
+                  config.metrics.n +
+                  " domain."
+                : "[belum tersedia]"}{" "}
+              Panel kecil ini bersifat indikatif. Model V11 asli tidak tersedia.
+              Akurasi pada halaman baru belum terbukti.
+            </p>
+            <h3>Keputusan dan privasi</h3>
+            <p>
+              Penilai melihat status sebelum memutuskan. Keputusan tidak buta
+              ini tidak dapat dipakai sebagai bukti akurasi. Teks diproses di
+              komputer lokal. Ekspor menyimpan dua CSV ke perangkat.
+            </p>
+          </div>
+        </Modal>
+      )}
+      {panel === "detail" && group && page && (
+        <Modal title={group.name} wide close={close} onKey={keypress}>
+          <div className="detailbody" key={page.id}>
+            <span className={"risk r" + risks.indexOf(group.risk)}>
+              {group.risk}
+            </span>
+            <p className="advice">
+              <b>Tindakan disarankan</b> · Usulan penulis
+              <br />
+              {advice[group.risk]}
+            </p>
+            <div className="pagebar">
+              <label>
+                Halaman{" "}
+                <select
+                  aria-label="Pilih halaman domain"
+                  value={id}
+                  onChange={(e) => select(e.target.value)}
+                >
+                  {group.pages.map((p, i) => (
+                    <option key={p.id} value={p.id}>
+                      {i + 1} dari {group.pages.length}
+                    </option>
                   ))}
                 </select>
               </label>
-              <span>
-                {fmt(visible.length)} domain ·{" "}
-                {fmt(visible.reduce((n, g) => n + g.pages.length, 0))} halaman
-              </span>
+              <Mark label={displayStatus[page.status]} />
             </div>
-            {!gs.length ? (
-              <section className="empty">
-                <FolderOpen size={36} />
-                <h2>Muat CSV atau data contoh</h2>
-                <p>Daftar domain akan muncul setelah halaman dimuat.</p>
-              </section>
-            ) : !visible.length ? (
-              <p>
-                Tidak ada domain pada tingkat risiko ini. Pilih filter lain.
+            {displayStatus[page.status] === "Perlu ditinjau" && (
+              <p className="why">
+                {page.status === "perlu verifikasi"
+                  ? "Perlu verifikasi manual"
+                  : "Konteks belum cukup"}
               </p>
-            ) : (
-              <div
-                className="domainTable"
-                role="table"
-                aria-label="Prioritas domain"
-              >
-                <div role="row" className="thead drow">
-                  {[
-                    "Domain",
-                    "Komposisi halaman",
-                    "Halaman",
-                    "Tingkat risiko",
-                  ].map((v) => (
-                    <span role="columnheader" key={v}>
-                      {v}
-                    </span>
-                  ))}
-                </div>
-                {visible.map((g) => (
-                  <div
-                    role="row"
-                    className="drow item"
-                    key={g.key}
-                    onClick={() => select(g.key)}
-                  >
-                    <div role="cell" className="domain">
-                      <button onClick={() => select(g.key)}>{g.name}</button>
-                    </div>
-                    <div role="cell" className="composition">
-                      <Composition g={g} />
-                    </div>
-                    <div
-                      role="cell"
-                      className={
-                        g.pages.length < 3 ? "number redundant" : "number"
-                      }
-                    >
-                      {fmt(g.pages.length)}
-                    </div>
-                    <div role="cell" className="riskcell">
-                      <RiskLabel risk={g.risk} />
-                    </div>
-                  </div>
-                ))}
-              </div>
             )}
-            <div className="legend">
-              {statuses.map((s, i) => (
-                <StatusLabel key={s} i={i} />
-              ))}
-            </div>
-          </>
-        )}
-        {page === "Muat data" && (
-          <>
-            <h1>Muat data</h1>
-            <p className="lead">
-              Impor daftar halaman untuk membentuk Radar sesi ini.
-            </p>
-            <div className="importzone">
-              <Upload size={32} />
-              <h2>Pilih file CSV</h2>
-              <p>
-                Hingga 300 halaman dan 1 MB per file. Pemuatan berhasil
-                mengganti data dan keputusan sesi sebelumnya.
-              </p>
-              {importButtons}
-            </div>
-            <h2>Kolom masukan</h2>
-            <dl className="schema">
-              {[
-                ["domain", "Wajib. Nama host, satu halaman per baris."],
-                [
-                  "teks atau status",
-                  "Sertakan setidaknya satu. Teks tanpa status diperiksa oleh model lokal.",
-                ],
-                ["id, tanggal", "Opsional. ID unik dan tanggal YYYY-MM-DD."],
-                [
-                  "skor, alasan",
-                  "Opsional untuk hasil aplikasi yang diimpor. Gunakan skor keputusan dan kode inspection.basis asli.",
-                ],
-              ].map(([a, b]) => (
-                <div key={a}>
-                  <dt>{a}</dt>
-                  <dd>{b}</dd>
-                </div>
-              ))}
-            </dl>
-            <a href="/contoh.csv" download>
-              Unduh CSV contoh
-            </a>
-          </>
-        )}
-        {page === "Ringkasan" && (
-          <>
-            <div className="heading">
-              <div>
-                <h1>Ringkasan</h1>
-                <p>
-                  {gs.length} domain dan {data.length} halaman dalam sesi ini.
-                </p>
-              </div>
-              <div className="actions">
-                <button
-                  disabled={!data.length}
-                  onClick={() =>
-                    download("ringkasan_domain.csv", exports.domains)
-                  }
-                >
-                  <Download size={16} />
-                  Ekspor domain
-                </button>
-                <button
-                  disabled={!data.length}
-                  onClick={() =>
-                    download("keputusan_halaman.csv", exports.pages)
-                  }
-                >
-                  <Download size={16} />
-                  Ekspor keputusan
-                </button>
-              </div>
-            </div>
-            <div className="charts">
-              <Bars
-                title="Domain per tingkat risiko"
-                labels={risks}
-                counts={risks.map((r) => gs.filter((g) => g.risk === r).length)}
-                styles={["seg0", "seg3", "seg1"]}
-              />
-              <Bars
-                title="Halaman per status"
-                labels={titles}
-                counts={statuses.map(
-                  (s) => data.filter((p) => p.status === s).length,
+            <blockquote>
+              {anonymize(page.teks, config.show_domains) ||
+                "Cuplikan belum tersedia."}
+            </blockquote>
+            <details>
+              <summary>Detail teknis</summary>
+              <dl>
+                <dt>Status asli</dt>
+                <dd>{page.status}</dd>
+                <dt>Skor keputusan</dt>
+                <dd>
+                  {page.skor === null
+                    ? "[belum tersedia]"
+                    : page.skor.toLocaleString("id-ID", {
+                        maximumFractionDigits: 4,
+                      })}
+                </dd>
+                {page.alasan &&
+                  group.pages.some((p) => p.alasan !== page.alasan) && (
+                    <>
+                      <dt>Dasar pemeriksaan</dt>
+                      <dd>{page.alasan}</dd>
+                    </>
+                  )}
+                {page.tanggal && (
+                  <>
+                    <dt>Tanggal halaman</dt>
+                    <dd>{page.tanggal}</dd>
+                  </>
                 )}
-                styles={["seg0", "seg1", "seg2", "seg3"]}
-              />
+              </dl>
+            </details>
+            {group.pages.some((p) => p.tanggal) && (
+              <details>
+                <summary>Riwayat tanggal</summary>
+                {group.pages
+                  .map((p, i) => ({ p, i }))
+                  .filter((x) => x.p.tanggal)
+                  .sort((a, b) => a.p.tanggal.localeCompare(b.p.tanggal))
+                  .map(({ p, i }) => (
+                    <p key={p.id}>
+                      {p.tanggal} · Halaman {i + 1}
+                    </p>
+                  ))}
+              </details>
+            )}
+            <div className="actions lower">{exportButton}</div>
+          </div>
+          <div className="decision">
+            <div className="decisionhead">
+              <b>Keputusan manusia</b>
+              <button onClick={revert} disabled={!undo}>
+                <Undo2 size={15} />
+                Urungkan (Z)
+              </button>
             </div>
-            <div className="measure">
-              <b>{data.filter(different).length}</b>
-              <div>
-                <h2>Keputusan berbeda dari status aplikasi</h2>
-                <p>
-                  Dari {data.filter((r) => r.manual).length} keputusan
-                  tersimpan. Perbandingan memakai nama kategori; keputusan ragu
-                  dan keputusan pada status tunda ikut dihitung sebagai berbeda.
-                </p>
-              </div>
+            <div className="choices">
+              {choices.map((c, i) => (
+                <button
+                  aria-pressed={page.manual === c}
+                  onClick={() => save(c)}
+                  key={c}
+                >
+                  {c} <kbd>{["P", "B", "R"][i]}</kbd>
+                </button>
+              ))}
             </div>
-          </>
-        )}
-        {page === "Tindak lanjut" && (
-          <>
-            <h1>Tindak lanjut</h1>
-            <p className="lead">
-              Usulan penulis untuk mengatur urutan pemeriksaan. Keputusan akhir
-              ada pada manusia.
-            </p>
-            {risks.map((r, i) => (
-              <section className="guide" key={r}>
-                <RiskLabel risk={r} />
-                <div>
-                  <h2>
-                    {
-                      [
-                        "Periksa halaman berstatus promosi",
-                        "Lengkapi konteks halaman",
-                        "Tinjau sampel secara berkala",
-                      ][i]
-                    }
-                  </h2>
-                  <p>
-                    {
-                      [
-                        "Baca halaman yang memicu prioritas tinggi. Periksa objek promosi, ajakan dan konteks kutipan.",
-                        "Baca isi lengkap di sumber yang diizinkan. Catat konteks yang hilang atau hubungan komersial yang belum jelas.",
-                        "Pilih sampel halaman nonpromosi dan periksa ajakan tersamar yang mungkin terlewat.",
-                      ][i]
-                    }
-                  </p>
-                  <small>
-                    {
-                      [
-                        "Penilai mencatat bukti. Pengelola memutuskan tindak lanjut.",
-                        "Penilai menyimpan keputusan atau menandai ragu untuk dibahas dengan pengelola.",
-                        "Pengelola menetapkan jadwal dan penilai memeriksa sampel.",
-                      ][i]
-                    }
-                  </small>
-                </div>
-              </section>
-            ))}
-            <p className="note">
-              Panduan ini merupakan rancangan operasional penulis. Kebijakan
-              resmi mengikuti keputusan pengelola masing-masing.
-            </p>
-          </>
-        )}
-        {page === "Tentang" && (
-          <>
-            <h1>Tentang Radar domain</h1>
-            <p className="lead">
-              Penyaring awal untuk menentukan urutan peninjauan banyak situs.
-            </p>
-            <section className="textsection">
-              <h2>Bagaimana prioritas ditetapkan</h2>
-              <p>
-                Minimal satu halaman promosi menempatkan domain pada tingkat
-                Tinggi. Tanpa promosi, status tunda menempatkannya pada Perlu
-                dicek. Semua halaman nonpromosi menghasilkan tingkat Rendah.
-                Aturan penyajian tingkat domain ini belum diuji secara
-                independen.
-              </p>
-              <p>
-                Jumlah halaman mencerminkan file yang dimuat. Satu atau dua
-                halaman belum cukup untuk menyimpulkan tren domain.
-              </p>
-            </section>
-            <section className="textsection">
-              <h2>Evaluasi penelitian</h2>
-              <p>
-                {config.metrics
-                  ? `Baseline publik memperoleh Macro-F1 ${fmt(config.metrics.f1, 4)} pada panel ${fmt(config.metrics.n)} domain (interval bootstrap 95% ${config.metrics.ci.map((n) => fmt(n, 4)).join("–")}).`
-                  : "[belum tersedia]"}
-              </p>
-              <p>
-                Panel kecil ini bersifat indikatif. Model V11 asli tidak
-                tersedia. Akurasi pemeriksaan tambahan pada halaman baru belum
-                terbukti.
-              </p>
-              <small>Sumber: webapp/data/metrics.json · panel.gabungan</small>
-            </section>
-            <section className="textsection">
-              <h2>Keputusan manusia dan privasi</h2>
-              <p>
-                Penilai melihat status aplikasi sebelum memberi keputusan.
-                Keputusan tidak buta ini tidak boleh dipakai sebagai bukti
-                akurasi. Data contoh merupakan simulasi pengelompokan anonim.
-              </p>
-              <p>
-                Nama domain{" "}
-                {config.show_domains
-                  ? "asli diaktifkan lewat flag peluncuran"
-                  : "disamarkan dalam tampilan dan ekspor"}
-                .
-              </p>
-            </section>
-          </>
-        )}
-        <p role="status" className="feedback">
-          {busy ? "Memeriksa halaman…" : page === "Radar" ? msg : ""}
-        </p>
-        <footer>
-          <Layers3 size={16} /> Data dan keputusan tersimpan di tab browser ini
-          selama sesi. Teks tanpa status diproses di server lokal.
-        </footer>
-      </main>
-      {active && (
-        <Detail
-          key={active.key}
-          group={active}
-          show={config.show_domains}
-          close={() => select("")}
-          save={save}
-        />
+            <div className="decisionfoot">
+              <small role="status">
+                {msg ||
+                  (page.manual
+                    ? "Keputusan: " + page.manual
+                    : "Halaman " + (pos + 1) + " belum ditinjau")}
+              </small>
+              <button disabled={!queue.some((p) => p.id !== id)} onClick={next}>
+                Berikutnya (N)
+              </button>
+            </div>
+            {alert}
+          </div>
+        </Modal>
       )}
     </>
   );

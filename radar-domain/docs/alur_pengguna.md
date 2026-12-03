@@ -1,9 +1,9 @@
-# Dari CSV sampai keputusan
+# Dari daftar halaman sampai ekspor
 
-1. Pengelola membuka Radar dan memilih CSV halaman atau data contoh.
-2. Aplikasi memeriksa struktur CSV, lalu mengirim teks yang belum berstatus ke pemeriksa lokal.
-3. Radar mengelompokkan halaman per host dan mengurutkan domain berdasarkan tingkat risiko.
-4. Penilai memilih tingkat risiko yang ingin diperiksa lalu membuka detail domain.
-5. Penilai membaca cuplikan, status, alasan dan skor yang tersedia. Riwayat tanggal muncul jika diisi.
-6. Penilai menyimpan keputusan Promosi, Nonpromosi atau Ragu. Panduan Tindak lanjut menjelaskan peran penilai dan pengelola.
-7. Pengelola membaca Ringkasan dan mengunduh CSV domain serta keputusan per halaman sebelum sesi berakhir.
+1. Penilai membuka **Muat data** dan memilih CSV lokal atau **Muat data contoh**.
+2. Radar memvalidasi file. Teks tanpa status diperiksa di komputer lokal.
+3. Layar utama menampilkan domain, susunan status halaman dan kemajuan tinjauan. Penilai dapat memfilter domain sekali klik.
+4. **Tinjau berikutnya** membuka halaman Promosi yang belum ditinjau, dilanjutkan halaman Perlu ditinjau. Klik baris domain untuk memilih halaman sendiri.
+5. Penilai membaca cuplikan dan tindakan yang disarankan. Detail teknis memuat status asli dan skor yang tersedia.
+6. Penilai memilih **Promosi (P)**, **Bukan promosi (B)** atau **Ragu (R)**. Keputusan tersimpan langsung. **Urungkan (Z)** memulihkan keputusan sebelumnya.
+7. **Berikutnya (N)** melanjutkan tinjauan. **Ekspor** mengunduh ringkasan domain dan keputusan per halaman. **Esc** menutup panel.

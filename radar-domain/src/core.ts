@@ -1,6 +1,13 @@
 import Papa from "papaparse";
-import { riskFor, risks, statuses, type Status } from "./config.ts";
-export type Choice = "Promosi" | "Nonpromosi" | "Ragu";
+import {
+  displayStatus,
+  choices,
+  riskFor,
+  risks,
+  statuses,
+  type Status,
+} from "./config.ts";
+export type Choice = (typeof choices)[number];
 export type PageRow = {
   id: string;
   domain: string;
@@ -10,6 +17,7 @@ export type PageRow = {
   skor: number | null;
   alasan: string;
   manual?: Choice;
+  waktu?: string;
 };
 export type Input = Omit<PageRow, "status"> & { status: Status | null };
 export function parseCSV(raw: string): Input[] {
@@ -120,7 +128,13 @@ export function groups(rows: PageRow[], show: boolean) {
 }
 export type Group = ReturnType<typeof groups>[number];
 export function different(r: PageRow) {
-  return Boolean(r.manual && r.manual.toLowerCase() !== r.status);
+  return Boolean(
+    r.manual &&
+    !(
+      (r.manual === "Promosi" && r.status === "promosi") ||
+      (r.manual === "Bukan promosi" && r.status === "nonpromosi")
+    ),
+  );
 }
 export function exportData(gs: Group[]) {
   return {
@@ -128,21 +142,23 @@ export function exportData(gs: Group[]) {
       domain: g.name,
       jumlah_halaman: g.pages.length,
       jumlah_promosi: g.counts[0],
-      jumlah_nonpromosi: g.counts[1],
-      jumlah_konteks_belum_cukup: g.counts[2],
-      jumlah_perlu_verifikasi: g.counts[3],
-      tingkat_risiko: g.risk,
-      keputusan_manusia: ["Promosi", "Nonpromosi", "Ragu"]
+      jumlah_aman: g.counts[1],
+      jumlah_perlu_ditinjau: g.counts[2] + g.counts[3],
+      status_domain: g.risk,
+      keputusan_manusia: choices
         .map((c) => c + "=" + g.pages.filter((p) => p.manual === c).length)
         .join(" | "),
     })),
     pages: gs.flatMap((g) =>
-      g.pages.map((p, i) => ({
+      g.pages.map((p) => ({
+        id: p.id,
         domain: g.name,
-        halaman: i + 1,
-        status: p.status,
+        status_asli: p.status,
+        status_tampilan: displayStatus[p.status],
         keputusan_manusia: p.manual || "",
+        selisih: p.manual ? (different(p) ? "ya" : "tidak") : "",
         tidak_buta: "ya",
+        waktu: p.waktu || "",
       })),
     ),
   };

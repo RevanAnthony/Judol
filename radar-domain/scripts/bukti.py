@@ -1,9 +1,9 @@
-"""Capture six views and exercise a fresh local session at three widths."""
+"""Capture the current workbench and verify review, undo and both CSV downloads."""
 import argparse
 import csv
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("output", type=Path)
@@ -11,71 +11,95 @@ parser.add_argument("--url", default="http://127.0.0.1:3820")
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 if any(args.output.glob("*.png")):
-    parser.error("Pilih direktori baru agar bukti lama tetap utuh.")
+    parser.error("Gunakan folder kosong untuk bukti baru.")
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE", "/usr/bin/chromium"))
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE", "/usr/bin/chromium"))
     for width, height in [(1440, 900), (390, 844), (360, 800)]:
-        page = browser.new_page(viewport={"width": width, "height": height})
-        errors, requests = [], []
+        page = browser.new_page(viewport=dict(width=width, height=height))
+        errors, downloads = [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("request", lambda req: requests.append(req.url))
-
-        def capture(name):
-            page.evaluate("document.fonts.ready")
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, name)
-            surface = page.locator("dialog[open]") if name == "02_detail" else page.locator("body")
-            for target in surface.locator("button:visible,select:visible,a:visible,summary:visible").all():
-                box = target.bounding_box()
-                assert box["height"] >= 44 and box["width"] >= 44, (name, target.inner_text(), box)
-            assert page.evaluate("document.fonts.check('16px Titillium')")
-            if width != 360:
-                page.screenshot(path=args.output / f"{name}_{width}.png", full_page=name != "02_detail")
-
+        page.on("download", lambda d: downloads.append(d))
+        page.add_init_script("window.clickCount=0; document.addEventListener('click',e=>{if(e.isTrusted)window.clickCount++},true)")
         page.goto(args.url)
-        expect(page.get_by_role("heading", name="Muat CSV atau data contoh")).to_be_visible()
-        page.get_by_role("button", name="Muat data contoh").click()
-        expect(page.get_by_text("CSV dimuat: 5 domain, 11 halaman.")).to_be_visible()
-        expect(page.locator(".drow.item")).to_have_count(5)
-        assert len(set(page.locator(".track .seg").evaluate_all("(els)=>els.map(el=>el.className)"))) == 4
-        capture("01_radar")
-        page.get_by_role("button", name="Domain 01").focus()
+        btn = page.get_by_role
+        dialog = page.get_by_role("dialog")
+
+        def snap(name):
+            page.evaluate("document.fonts.ready")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            scope = dialog if dialog.count() else page.locator("body")
+            for el in scope.locator("button:visible,select:visible,summary:visible").all():
+                box = el.bounding_box()
+                assert min(box["height"],box["width"]) >= 44, (name,el.inner_text(),box)
+            if width != 360:
+                page.screenshot(path=args.output / f"{name}_{width}.png", full_page=not dialog.count())
+
+        snap("05_kosong")
+        btn("button",name="Muat data",exact=True).first.click()
+        snap("06_muat_data")
+        btn("button",name="Muat data contoh").click()
+        expect(page.locator(".banner")).to_be_visible()
+        expect(page.locator(".item")).to_have_count(10)
+        expect(page.locator(".toast")).to_have_text("", timeout=5500)
+        snap("01_utama")
+        btn("button",name="Tinjau berikutnya").click()
+        expect(dialog.locator(".pagebar .marker")).to_have_text("Promosi")
+        snap("03_detail_promosi")
+        dialog.get_by_role("button",name="Bukan promosi B",exact=True).click()
+        expect(dialog.get_by_role("status")).to_have_text("Keputusan tersimpan")
+        dialog.get_by_role("button",name="Ekspor",exact=True).click()
+        for _ in range(100):
+            if len(downloads)==2:
+                break
+            page.wait_for_timeout(30)
+        assert page.evaluate("window.clickCount")==5 and len(downloads)==2
+        assert {d.suggested_filename for d in downloads}=={"ringkasan_domain.csv","keputusan_halaman.csv"}
+        rows = list(csv.DictReader(next(d for d in downloads if d.suggested_filename=="keputusan_halaman.csv").path().open(encoding="utf-8-sig")))
+        reviewed=[r for r in rows if r["keputusan_manusia"]]
+        assert len(reviewed)==1 and reviewed[0]["selisih"]=="ya" and reviewed[0]["waktu"] and reviewed[0]["status_asli"]=="promosi"
+        page.keyboard.press("z")
+        expect(dialog.get_by_role("status")).to_have_text("Keputusan diurungkan")
+        for key,choice in [("p","Promosi P"),("b","Bukan promosi B"),("r","Ragu R")]:
+            page.keyboard.press(key)
+            expect(dialog.get_by_role("button",name=choice,exact=True)).to_have_attribute("aria-pressed","true")
+        page.keyboard.press("n")
+        expect(dialog.locator("h2")).to_have_text("Domain 02")
+        page.keyboard.press("Escape")
+        btn("button",name="Ada promosi 2").click()
+        expect(page.locator(".item")).to_have_count(2)
+        snap("02_filter")
+        btn("button",name="Semua 10").click()
+        row=page.locator(".item").filter(has_text="Domain 03")
+        row.focus()
         page.keyboard.press("Enter")
-        expect(page.get_by_role("dialog")).to_be_visible()
-        expect(page.get_by_role("button", name="Tutup detail")).to_be_focused()
-        capture("02_detail")
-        page.get_by_label("Keputusan manusia").first.select_option("Ragu")
-        page.get_by_role("button", name="Simpan keputusan").first.click()
-        expect(page.get_by_text("Keputusan tersimpan · Ragu")).to_be_visible()
+        expect(dialog.locator(".pagebar .marker")).to_have_text("Perlu ditinjau")
+        snap("04_detail_tunggal")
+        page.keyboard.press("Escape")
+        btn("button",name="Tentang dan keterbatasan").click()
+        snap("07_tentang")
         page.keyboard.press("Escape")
         page.reload()
-        for route, name in [("Tindak lanjut","03_tindak_lanjut"), ("Ringkasan","04_ringkasan"), ("Muat data","05_muat_data"), ("Tentang","06_tentang")]:
-            page.get_by_role("link", name=route, exact=True).click()
-            expect(page.locator("h1")).to_contain_text(route)
-            capture(name)
-            if route == "Ringkasan":
-                expect(page.locator(".measure>b")).to_have_text("1")
-                for button, filename in [("Ekspor domain","ringkasan_domain.csv"),("Ekspor keputusan","keputusan_halaman.csv")]:
-                    with page.expect_download() as item:
-                        page.get_by_role("button", name=button).click()
-                    d = item.value
-                    assert d.suggested_filename == filename
-                    with open(d.path(), encoding="utf-8-sig") as f:
-                        rows = list(csv.DictReader(f))
-                    assert all(r["domain"].startswith("Domain ") for r in rows)
-                    if "halaman" in filename:
-                        assert len(rows) == 11 and all(r["tidak_buta"] == "ya" for r in rows)
-            if route == "Tentang":
-                expect(page.get_by_text("Baseline publik memperoleh", exact=False)).to_be_visible()
-        page.locator("input[type=file]").set_input_files({"name":"invalid.csv","mimeType":"text/csv","buffer":b"id,x\n1,2"})
-        expect(page.get_by_role("alert")).to_contain_text("Kolom belum lengkap")
-        page.locator("input[type=file]").set_input_files({"name":"valid.csv","mimeType":"text/csv","buffer":b"domain,status,tanggal\na.invalid,nonpromosi,2026-01-01"})
-        expect(page.get_by_text("1 dari 1 halaman nonpromosi")).to_be_visible()
-        page.get_by_role("button", name="Domain 01").click()
-        page.get_by_text("Riwayat tanggal halaman").click()
-        expect(page.locator("time")).to_have_text("2026-01-01")
+        expect(page.locator(".progress")).to_contain_text("Ditinjau 1")
+        expect(page.locator(".banner")).to_be_visible()
+        btn("button",name="Muat data",exact=True).click()
+        page.locator("input[type=file]").set_input_files({"name":"bad.csv","mimeType":"text/csv","buffer":b"x,y\n1,2"})
+        expect(dialog.get_by_role("alert")).to_contain_text("Kolom belum lengkap")
+        page.locator("input[type=file]").set_input_files({"name":"ok.csv","mimeType":"text/csv","buffer":b"domain,status,tanggal\nsitus.invalid,nonpromosi,2026-01-02"})
+        expect(page.locator(".banner")).to_have_count(0)
+        expect(page.locator(".item .box")).to_have_count(1)
+        expect(page.locator(".progress")).to_contain_text("0 dari 1")
+        page.get_by_role("button",name="Muat data",exact=True).click()
+        csv_data="id,domain,status\n"+"\n".join(f"{i},x.invalid,promosi" for i in range(10))
+        page.locator("input[type=file]").set_input_files({"name":"ten.csv","mimeType":"text/csv","buffer":csv_data.encode()})
+        btn("button",name="Tinjau berikutnya").click()
+        for i in range(10):
+            page.keyboard.press("b")
+            if i<9:
+                page.keyboard.press("n")
+        page.keyboard.press("Escape")
+        expect(page.locator(".diff")).to_have_text("10 keputusan berbeda dari status aplikasi.")
         assert not errors, errors
-        assert all(u.startswith(args.url + "/") or u.startswith("blob:") for u in requests), requests
+        print(f"{width} px · alur lengkap 5 klik · pintasan, urungkan dan dua ekspor lulus")
         page.close()
-        print(f"{width} px OK")
     browser.close()

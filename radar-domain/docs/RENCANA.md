@@ -1,28 +1,25 @@
-# Rencana sebelum implementasi
-
-Radar domain berfungsi sebagai meja kerja pengelola banyak situs. Navigasi horizontal menempatkan Radar, Tindak lanjut, Ringkasan, Muat data dan Tentang dalam satu baris pada desktop. Identitas berupa simbol sapuan radar dengan lingkaran konsentris dan satu titik. Tabel dan bilah komposisi menjadi fokus.
+# Putaran 3 · satu layar kerja
 
 Desktop
 ```
-[simbol Radar domain]     Radar | Tindak lanjut | Ringkasan | Muat data | Tentang
-Radar domain                                      [Muat CSV] [Muat data contoh]
-Filter risiko        jumlah domain dan halaman
-Domain   Komposisi halaman   Halaman   Risiko    | Detail domain terpilih [Tutup]
-...                                               | Status / bukti / keputusan
+Radar domain                               Muat data   Ekspor
+Domain yang perlu ditinjau                   Tinjau berikutnya
+[Semua] [Ada promosi] [Perlu ditinjau] [Bersih]    Progres
+Legenda status halaman
+Domain         Kotak per halaman     Status domain          ›
+                                            | Detail domain
+                                            | Saran, halaman, cuplikan
+                                            | Keputusan dan urungkan
 ```
-
 Ponsel
 ```
-Radar domain
-Radar   Tindak lanjut   Ringkasan   Muat data   Tentang
-Radar domain
-Muat CSV   Muat data contoh
-Filter risiko
-Domain 01                 Tinggi
-[bilah]                  jumlah
-Detail menggantikan layar hingga pengguna menutup.
+Radar domain       Muat data   Ekspor
+Domain yang perlu ditinjau
+Tinjau berikutnya
+Filter dan progres
+Domain      Status            ›
+Kotak per halaman
+Detail layar penuh / keputusan tetap di bawah
 ```
 
-Pakai Titillium Web lokal, latar terang, teks gelap, garis tabel halus. Hijau tua #0F5C3A untuk merek/nonpromosi, oranye #F28C28 untuk promosi, kuning #F2C811 untuk konteks pendek, abu-biru untuk verifikasi. Merah khusus error. Ikon, label dan arsiran membedakan status. Angka berformat Indonesia. Untuk n < 3 tampilkan pembilang dan jumlah halaman, tanpa persentase.
-
-Tinjauan awal mengubah deretan kartu KPI menjadi satu tabel dan dua daftar batang berlabel. Tidak menggunakan gradien, bayangan kartu, panah tombol, penomoran dekoratif atau animasi masuk. Dua putaran bukti menilai tampilan nyata pada lebar 1440 dan 390 piksel.
+Titillium Web lokal, teks utama 16–18 px, teks sekunder minimal 14 px. Hijau #0F5C3A, oranye #F28C28, kuning #F2C811 dan merah #D9232E khusus kesalahan. Ikon dan label menyertai warna. Satu permukaan daftar, tanpa kartu bayangan, gradien atau animasi masuk. Kotak menyatakan jumlah halaman sampai 24. Di atasnya gunakan jumlah dan bilah datar. Urutan tindakan mengikuti halaman promosi, lalu halaman yang perlu ditinjau. Panel mempertahankan akses ke halaman aman. Buktikan alur lima klik dengan tombol ekspor yang dapat dijangkau dari panel.
