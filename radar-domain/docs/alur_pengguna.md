@@ -1,9 +1,9 @@
-# Dari daftar halaman sampai ekspor
+# Alur pengguna desktop
 
-1. Penilai membuka **Muat data** dan memilih CSV lokal atau **Muat data contoh**.
-2. Radar memvalidasi file. Teks tanpa status diperiksa di komputer lokal.
-3. Layar utama menampilkan domain, susunan status halaman dan kemajuan tinjauan. Penilai dapat memfilter domain sekali klik.
-4. **Tinjau berikutnya** membuka halaman Promosi yang belum ditinjau, dilanjutkan halaman Perlu ditinjau. Klik baris domain untuk memilih halaman sendiri.
-5. Penilai membaca cuplikan dan tindakan yang disarankan. Detail teknis memuat status asli dan skor yang tersedia.
-6. Penilai memilih **Promosi (P)**, **Bukan promosi (B)** atau **Ragu (R)**. Keputusan tersimpan langsung. **Urungkan (Z)** memulihkan keputusan sebelumnya.
-7. **Berikutnya (N)** melanjutkan tinjauan. **Ekspor** mengunduh ringkasan domain dan keputusan per halaman. **Esc** menutup panel.
+1. Buka **Muat CSV**, pilih file atau data contoh. Periksa jumlah halaman diterima dan peringatan baris dilewati.
+2. Daftar dibuka dengan filter **Perlu perhatian**. Cari alias domain atau ganti filter. Gunakan tombol pemuatan lanjutan untuk melihat lebih banyak domain.
+3. Pilih domain atau tekan **N**. Lihat daftar dan panel tinjau secara berdampingan. Panah atas/bawah memilih domain, kiri/kanan memilih halaman.
+4. Baca cuplikan. Klik kotak halaman lain, **Perluas cuplikan**, atau buka **Detail teknis** bila diperlukan.
+5. Tekan **P**, **B** atau **R** untuk menyimpan keputusan dan berpindah otomatis. **Z** memulihkan keputusan terakhir. **Esc** mengosongkan pilihan.
+6. Pilih **Periksa sampel** untuk meninjau halaman dari domain Tidak terindikasi. Catat ukuran dan seed agar pemilihan dapat diulang.
+7. Baca hitungan keputusan pada Ringkasan sampel. Pilih **Ekspor** di header untuk mengunduh CSV domain serta keputusan per halaman dengan sumber antreannya.

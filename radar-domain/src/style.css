@@ -245,10 +245,9 @@ progress::-webkit-progress-value {
 }
 .drow {
   display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(200px, 2.6fr) minmax(
-      120px,
-      1fr
-    ) 22px;
+  grid-template-columns:
+    minmax(120px, 1fr) minmax(200px, 2.6fr) minmax(120px, 1fr)
+    22px;
   align-items: center;
   gap: 14px;
   padding: 10px 14px;
@@ -584,4 +583,263 @@ body:has(dialog[open]) {
 }
 .toast:not(:empty) {
   bottom: 10px;
+}
+/* Ruang kerja desktop */
+.mast,
+main {
+  width: calc(100% - 64px);
+  max-width: 1860px;
+}
+.mast {
+  min-height: 62px;
+}
+main {
+  padding: 16px 0 4px;
+  height: calc(100dvh - 63px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.heading {
+  justify-content: flex-start;
+  margin: 0;
+}
+.heading h1 {
+  font-size: 35px;
+}
+.heading .banner {
+  margin: 0;
+  font-size: 14px;
+  padding: 4px 9px;
+}
+.control {
+  padding: 9px 0;
+  gap: 12px;
+  border-top: 1px solid #becdbf;
+  align-items: center;
+}
+.filters {
+  gap: 5px;
+}
+.filters button {
+  padding: 6px 10px;
+}
+.progres {
+  display: grid;
+  grid-template-columns: auto 100px;
+  align-items: center;
+  column-gap: 12px;
+}
+.progres small {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.workspace {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  border: 1px solid #c3d1c4;
+  background: white;
+}
+.listpane,
+.review {
+  overflow: auto;
+  min-width: 0;
+}
+.listpane {
+  border-right: 1px solid #c3d1c4;
+}
+.listhead,
+.reviewhead,
+.reading,
+.reviewfoot,
+.panelhint {
+  padding: 14px 18px;
+}
+.listhead label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 600;
+}
+.listhead input {
+  min-width: 0;
+  flex: 1;
+}
+input {
+  font: inherit;
+  border: 1px solid #94a99c;
+  border-radius: 5px;
+  padding: 6px 10px;
+  min-height: 40px;
+  color: inherit;
+}
+.listhead .legend {
+  margin: 8px 0 0;
+  gap: 8px 16px;
+}
+.drow {
+  grid-template-columns: minmax(105px, 0.9fr) minmax(125px, 1.7fr) minmax(
+      100px,
+      0.85fr
+    );
+  gap: 10px;
+  padding: 9px 16px;
+}
+.name {
+  font-size: 18px;
+}
+.item {
+  min-height: 58px;
+}
+.item[aria-pressed="true"] {
+  background: #e7f1e8;
+  box-shadow: inset 4px 0 #0f5c3a;
+}
+.box {
+  height: 21px;
+  width: 21px;
+}
+.box.c2 {
+  background: #dfeae2;
+  color: #254b34;
+}
+.box.c2 svg {
+  width: 12px;
+  height: 12px;
+}
+.reviewhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d2ded4;
+  gap: 9px;
+}
+.reviewhead button,
+.pagebar button {
+  min-width: 40px;
+  justify-content: center;
+}
+.panelhint {
+  color: #465d50;
+}
+.reviewfoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #d2ded4;
+}
+.reading .advice {
+  margin: 10px 0;
+}
+.pagetiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 6px 0 14px;
+  max-height: 145px;
+  overflow: auto;
+  padding: 3px;
+}
+.pagetiles button {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid transparent;
+  position: relative;
+}
+.pagetiles button[aria-pressed="true"] {
+  outline: 2px solid #183c2b;
+  outline-offset: -2px;
+}
+.pagetiles .done:after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: #172e25;
+  right: 0;
+  bottom: 0;
+}
+.reading blockquote {
+  font-size: 20px;
+  margin: 8px 0;
+  max-height: 145px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.reading details {
+  margin: 8px 0;
+}
+.decision {
+  padding: 9px 0 0;
+}
+.choices {
+  margin-top: 8px;
+}
+.samplebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edf4eb;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+.warning {
+  font-size: 15px;
+  color: #634516;
+}
+.body label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.risk {
+  white-space: nowrap;
+}
+footer {
+  padding: 0;
+}
+
+.reviewhead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+}
+.reading .pagebar {
+  margin-top: 6px;
+}
+.pagetiles button {
+  width: 30px;
+  min-height: 30px;
+  border-color: #dce5dd;
+}
+.pagetiles {
+  gap: 3px;
+}
+.listhead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid #d3ded4;
+}
+.reviewfoot {
+  justify-content: space-between;
+}
+.reviewhead button:disabled {
+  opacity: 0.42;
+}
+.item:focus-visible {
+  outline-offset: -3px;
+}
+.progres small {
+  color: #425647;
+}
+.item {
+  scroll-margin-top: 105px;
 }

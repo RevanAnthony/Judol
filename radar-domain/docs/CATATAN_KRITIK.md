@@ -31,3 +31,19 @@ Bukti awal dan final tersedia di [folder putaran 3](../screenshot/putaran-3/). S
 Uji tugas Chromium menghitung klik tepercaya dari halaman kosong: **Muat data → Muat data contoh → Tinjau berikutnya → Bukan promosi → Ekspor**. Kedua CSV diterima setelah **lima klik**, dengan penanda tidak buta, selisih, ID dan waktu di berkas halaman. Ini pengujian alur dengan skrip. Kemudahan penggunaan oleh penilai baru belum diukur melalui studi pengguna.
 
 Build, tipe, lint, empat tes logika dan tiga tes API Radar lulus. Skenario browser mencakup perbedaan kategori sebelum dan sesudah sepuluh keputusan, buka baris melalui Enter, tombol P/B/R/N/Z, Esc, dan pemulihan sesi setelah reload. Rasio kontras terkecil di antara pasangan warna teks sekunder, label dan ikon status yang diperiksa adalah 6,42:1. Tes lama mencakup alur Radar pada versi tag serta build, tipe, lint, API, isolasi akses dan dua skenario browser ContentGuard.
+
+## Putaran 4 · meja tinjau desktop
+
+Kedua iterasi merekam tujuh keadaan pada lebar 1440 dan 1920 px. Pengujian tambahan menjalankan alur pada 1280 px. Data nyata diambil dari file crawling lokal melalui dialog Muat CSV; panel tinjau dikosongkan saat pengambilan gambar.
+
+| Temuan iterasi awal | Revisi final |
+|---|---|
+| Garis hijau kecil sebelum judul panel menduplikasi penanda baris aktif. | Hapus garis dekoratif. Pertahankan garis pada baris terpilih dan kotak halaman aktif. |
+| Kotak panel tampak sebagai ikon yang tersebar. | Dekatkan kotak dan beri batas tipis pada target klik, dengan bingkai lebih tegas untuk halaman aktif. |
+| Dengan ribuan domain, pencarian hilang ketika daftar digulir. | Pertahankan pencarian di atas daftar dan header di atas panel. Pilihan keyboard dibawa ke area terlihat. |
+| Tombol Urungkan dan Lewati berdempetan walau akibat tindakannya berbeda. | Tempatkan di dua sisi bawah panel. Tombol keputusan tetap selebar sepertiga baris. |
+| Ketika inferensi berjalan pada ribuan halaman, pengguna belum mengetahui kemajuannya. | Tampilkan jumlah halaman yang sudah diproses per batch. Jumlah dan alasan baris dilewati tetap terlihat setelah impor. |
+
+Uji Chromium mencakup dua kolom tanpa luapan horizontal di tiga lebar desktop; 19 dan 28 kotak; domain tunggal; navigasi panah, P/B/R, N, Esc, Z; penyimpanan, pindah otomatis dan pemulihan keputusan; seed sampel; ekspor dua CSV; cuplikan 200/1.000 karakter; dan pembacaan recall dari file hasil. Teks nyata tidak disalin ke repo. Bukti dan waktu final ada dalam [uji data nyata](UJI_DATA_NYATA.md).
+
+Build produksi, pemeriksaan tipe, lint, enam tes logika dan tiga tes API Radar lulus. Tes alur Radar lama dijalankan terhadap versi yang ditandai sebelum perubahan desktop. Regresi ContentGuard meliputi build, tipe, lint, enam tes API, tes isolasi akses, dua tes browser dan skrip bukti prototype lama. Penilaian kegunaan oleh pengguna nyata masih terbuka.

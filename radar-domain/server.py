@@ -23,7 +23,7 @@ def create_app(show_domains=False):
     def config():
         try:
             m = json.loads((ROOT.parent/"webapp/data/metrics.json").read_text())["panel"]["gabungan"]
-            metrics = {"n": m["grup"], "f1": m["macro_f1"], "ci": m["ci_macro"]}
+            metrics = {"n": m["grup"], "f1": m["macro_f1"], "ci": m["ci_macro"], "recall": m["promosi"]["recall"]}
         except (OSError, ValueError, KeyError, TypeError):
             metrics = None
         return {"show_domains": show_domains, "metrics": metrics}

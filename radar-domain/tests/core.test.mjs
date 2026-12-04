@@ -32,10 +32,10 @@ test("risk precedence and anonymous exports", () => {
   const ranked = groups(rows, false);
   assert.deepEqual(
     ranked.map((g) => g.risk),
-    ["Ada promosi", "Perlu ditinjau", "Bersih"],
+    ["Ada promosi", "Perlu ditinjau", "Tidak terindikasi"],
   );
   assert.deepEqual(ranked[0].counts, [1, 1, 0, 0]);
-  assert.equal(ranked[0].name, "Domain 02");
+  assert.equal(ranked[0].name, "Domain 002");
   assert.equal(groups(rows, true)[0].name, "b.id");
   assert.equal(riskFor(["perlu verifikasi", "promosi"]), "Ada promosi");
   const exports = exportData(ranked);
@@ -56,7 +56,7 @@ test("empat status asli menjadi tiga istilah dan tetap dapat ditelusuri per ID",
   const { displayStatus } = await import("../src/config.ts");
   assert.deepEqual(Object.values(displayStatus), [
     "Promosi",
-    "Aman",
+    "Tidak terindikasi",
     "Perlu ditinjau",
     "Perlu ditinjau",
   ]);
@@ -72,15 +72,49 @@ test("empat status asli menjadi tiga istilah dan tetap dapat ditelusuri per ID",
     out.find((p) => p.id === "a"),
     {
       id: "a",
-      domain: "Domain 01",
+      domain: "Domain 001",
       status_asli: "nonpromosi",
-      status_tampilan: "Aman",
+      status_tampilan: "Tidak terindikasi",
       keputusan_manusia: "Bukan promosi",
       selisih: "tidak",
       tidak_buta: "ya",
       waktu: rows[0].waktu,
+      sumber_antrean: "prioritas",
     },
   );
   assert.equal(out.find((p) => p.id === "b").selisih, "");
   assert.equal(out.find((p) => p.id === "b").status_asli, "perlu verifikasi");
+});
+
+test("alias crawler, encoding BOM, URL duplikat dan baris bermasalah", () => {
+  const skipped = {};
+  const rows = parseCSV(
+    "\uFEFFurl,doc,checked\nhttps://a.invalid/x,Isi,2026-01-01T09:00:00Z\nhttps://a.invalid/x#bagian,Isi,\n,Isi,\nhttps://b.invalid/y,Isi,,lebih",
+    skipped,
+  );
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].domain, "a.invalid");
+  assert.equal(rows[0].teks, "Isi");
+  assert.equal(rows[0].tanggal, "2026-01-01");
+  assert.equal(
+    Object.values(skipped).reduce((a, b) => a + b),
+    3,
+  );
+});
+test("sampel berulang pada seed dan populasi sama, tanpa pengembalian", async () => {
+  const { samplePages } = await import("../src/core.ts");
+  const rows = parseCSV(
+    "id,domain,status\n" +
+      Array.from(
+        { length: 30 },
+        (_, i) =>
+          i + ",d" + i + ".invalid," + (i < 2 ? "promosi" : "nonpromosi"),
+      ).join("\n"),
+  );
+  const gs = groups(rows, false);
+  const sample = samplePages(gs, 12, 42);
+  assert.equal(new Set(sample).size, 12);
+  assert.deepEqual(sample, samplePages(gs.toReversed(), 12, 42));
+  assert.notDeepEqual(sample, samplePages(gs, 12, 43));
+  assert.ok(!sample.includes("0") && !sample.includes("1"));
 });
