@@ -1,0 +1,56 @@
+kelompok,kategori,nilai,sumber
+latih,promosi,701,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_05.csv
+latih,nonpromosi,228,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_05.csv
+nonpromosi,V9,81,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_06.csv
+nonpromosi,V10,104,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_06.csv
+nonpromosi,V11,117,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_06.csv
+crawl_1,URL dicoba,32,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_02.csv
+crawl_1,Lolos,19,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_02.csv
+crawl_1,Latih,13,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_02.csv
+crawl_1,Panel ditahan,6,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_02.csv
+crawl_2,URL dicoba,182,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_03.csv
+crawl_2,Kandidat baru,104,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_03.csv
+crawl_2,Kandidat gabungan,170,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_03.csv
+crawl_2,Irisan,38,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_03.csv
+crawl_2,Kandidat aktif,132,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_03.csv
+matriks,Nonpromosi → Nonpromosi,44,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_15.csv
+matriks,Nonpromosi → Promosi,0,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_15.csv
+matriks,Promosi → Nonpromosi,5,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_15.csv
+matriks,Promosi → Promosi,21,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_15.csv
+macro_nilai,Ronde 2 saja,0.8977889027951607,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+macro_bawah,Ronde 2 saja,0.8083441981747066,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+macro_atas,Ronde 2 saja,0.979032948224219,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+macro_nilai,Panel gabungan,0.9199267902081903,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+macro_bawah,Panel gabungan,0.8444444444444444,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+macro_atas,Panel gabungan,0.9832174538479981,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_17.csv
+v9,Dalam-fold,0.9732749870557738,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_14.csv
+v9,Grup ditahan,0.8053305871343845,https://github.com/RevanAnthony/Judol/blob/eb920406f7ef881d55a9ef1178a1a29e7328ee4d/visualisasi/data/gambar_14.csv
+total,latih,929.0,Hitung dari data_dashboard.csv: jumlah kedua kelas latih
+komposisi_latih,Promosi,701.0,Hitung dari data_dashboard.csv: total kelas latih
+proporsi_latih,Promosi,0.7545748116254036,Hitung dari data_dashboard.csv: jumlah kelas / total latih
+komposisi_latih,Nonpromosi,228.0,Hitung dari data_dashboard.csv: total kelas latih
+proporsi_latih,Nonpromosi,0.24542518837459634,Hitung dari data_dashboard.csv: jumlah kelas / total latih
+total,uji,70.0,Hitung dari data_dashboard.csv: jumlah kedua kelas uji
+komposisi_uji,Promosi,26.0,Hitung dari data_dashboard.csv: total kelas uji
+proporsi_uji,Promosi,0.37142857142857144,Hitung dari data_dashboard.csv: jumlah kelas / total uji
+komposisi_uji,Nonpromosi,44.0,Hitung dari data_dashboard.csv: total kelas uji
+proporsi_uji,Nonpromosi,0.6285714285714286,Hitung dari data_dashboard.csv: jumlah kelas / total uji
+proporsi_crawl_1,Lolos,0.59375,Hitung dari data_dashboard.csv: crawl_1: Lolos / URL dicoba
+proporsi_crawl_1,Latih,0.6842105263157895,Hitung dari data_dashboard.csv: crawl_1: Latih / Lolos
+proporsi_crawl_1,Panel ditahan,0.3157894736842105,Hitung dari data_dashboard.csv: crawl_1: Panel ditahan / Lolos
+proporsi_crawl_2,Kandidat baru,0.5714285714285714,Hitung dari data_dashboard.csv: crawl_2: Kandidat baru / URL dicoba
+proporsi_crawl_2,Irisan,0.2235294117647059,Hitung dari data_dashboard.csv: crawl_2: Irisan / Kandidat gabungan
+proporsi_crawl_2,Kandidat aktif,0.7764705882352941,Hitung dari data_dashboard.csv: crawl_2: Kandidat aktif / Kandidat gabungan
+metrik_kelas,Recall promosi,0.8076923076923077,Hitung dari data_dashboard.csv: matriks: pembilang / penyebut
+wilson_bawah,Recall promosi,0.6212374288068301,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+wilson_atas,Recall promosi,0.9149293885105758,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+metrik_kelas,Precision promosi,1.0,Hitung dari data_dashboard.csv: matriks: pembilang / penyebut
+wilson_bawah,Precision promosi,0.8453609810751531,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+wilson_atas,Precision promosi,1,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+metrik_kelas,Recall nonpromosi,1.0,Hitung dari data_dashboard.csv: matriks: pembilang / penyebut
+wilson_bawah,Recall nonpromosi,0.9197043962415192,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+wilson_atas,Recall nonpromosi,1,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+metrik_kelas,Precision nonpromosi,0.8979591836734694,Hitung dari data_dashboard.csv: matriks: pembilang / penyebut
+wilson_bawah,Precision nonpromosi,0.7824363845080409,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+wilson_atas,Precision nonpromosi,0.9556204532552373,Hitung dari data_dashboard.csv: matriks: interval Wilson 95%
+selisih_v9,Dalam-fold − grup ditahan,0.1679443999213892,Hitung dari data_dashboard.csv: v9: selisih kedua skor
